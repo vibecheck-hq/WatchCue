@@ -1,2373 +1,1043 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="feelcue">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0D9488" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="VibeCheck R&D" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230D9488'/%3E%3Cstop offset='1' stop-color='%232DD4BF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='36' fill='white'%3EV%3C/text%3E%3C/svg%3E" />
-  <title>VibeCheck R&amp;D · Archival Paper-Glass Studio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F8FC" />
+  <title>WatchCue — 3 Picks. Zero Scroll.</title>
+  <meta name="description" content="Express your mood, pick your streaming services, and get 3 sharp picks across Netflix, Prime Video, and BBC iPlayer." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F97316'/%3E%3Cstop offset='100%25' stop-color='%23EF4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpolygon points='25,19 48,32 25,45' fill='%23FFFFFF'/%3E%3C/svg%3E" />
   <style>
-    :root,
-    [data-theme="feelcue"] {
-      --bg-canvas: #ECF5F4;
-      --bg-mesh-1: rgba(45, 212, 191, 0.18);
-      --bg-mesh-2: rgba(13, 148, 136, 0.11);
-      --bg-mesh-3: rgba(246, 241, 230, 0.55);
-      --glass-surface: rgba(255, 255, 255, 0.75);
-      --glass-strong: rgba(252, 251, 247, 0.96);
-      --glass-border: rgba(13, 148, 136, 0.16);
-      --glass-shadow: 0 14px 38px rgba(15, 23, 42, 0.06), 0 2px 10px rgba(13, 148, 136, 0.05);
-
-      /* Luxury 120 GSM Archival Cotton Stationery */
-      --paper-top: #FCFBF7;
-      --paper-bottom: #F5F0E4;
-      --paper-edge: #E6DFCE;
-      --paper-stack-1: #EFEADF;
-      --paper-stack-2: #E5DFD0;
-      --paper-header-bg: rgba(244, 239, 227, 0.62);
-      --paper-rule: rgba(71, 108, 128, 0.14);
-      --margin-red-1: rgba(208, 69, 69, 0.42);
-      --margin-red-2: rgba(208, 69, 69, 0.22);
-      --paper-grain-opacity: 0.045;
-      --fountain-ink: #1A2433;
-      --stylus-ink: #14223B;
-
-      --ink-primary: #0F172A;
-      --ink-secondary: #334155;
-      --ink-muted: #64748B;
-      --accent-teal: #0D9488;
-      --accent-mint: #2DD4BF;
-      --accent-soft: rgba(13, 148, 136, 0.10);
-      --chip-bg: rgba(240, 247, 246, 0.92);
-      --warn-amber: #B45309;
-      --warn-bg: rgba(245, 158, 11, 0.13);
-      --danger-red: #DC2626;
-      --danger-bg: rgba(239, 68, 68, 0.10);
-      --dock-bg: rgba(255, 255, 255, 0.88);
+    :root {
+      --bg: #F3F7FC;
+      --g1: rgba(56, 189, 248, 0.20);
+      --g2: rgba(249, 115, 22, 0.14);
+      --g3: rgba(168, 85, 247, 0.14);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.09);
+      --text: #0F172A;
+      --muted: #475569;
+      --pill: rgba(15, 23, 42, 0.05);
+      --accent: #0EA5E9;
+      --accent-2: #F97316;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+      --canvas-bg: rgba(248, 250, 252, 0.9);
+      --netflix: #E50914;
+      --prime: #00A8E1;
+      --iplayer: #FF4C98;
     }
 
-    [data-theme="obsidian"] {
-      --bg-canvas: #070D14;
-      --bg-mesh-1: rgba(45, 212, 191, 0.14);
-      --bg-mesh-2: rgba(13, 148, 136, 0.10);
-      --bg-mesh-3: rgba(15, 23, 42, 0.85);
-      --glass-surface: rgba(15, 23, 42, 0.72);
-      --glass-strong: rgba(15, 23, 42, 0.94);
-      --glass-border: rgba(45, 212, 191, 0.18);
-      --glass-shadow: 0 16px 42px rgba(0, 0, 0, 0.48);
-
-      --paper-top: #111A2B;
-      --paper-bottom: #0B1220;
-      --paper-edge: rgba(45, 212, 191, 0.22);
-      --paper-stack-1: #0E1726;
-      --paper-stack-2: #0A111D;
-      --paper-header-bg: rgba(15, 23, 42, 0.70);
-      --paper-rule: rgba(45, 212, 191, 0.11);
-      --margin-red-1: rgba(248, 113, 113, 0.44);
-      --margin-red-2: rgba(248, 113, 113, 0.20);
-      --paper-grain-opacity: 0.035;
-      --fountain-ink: #E8EFF8;
-      --stylus-ink: #2DD4BF;
-
-      --ink-primary: #F1F5F9;
-      --ink-secondary: #CBD5E1;
-      --ink-muted: #94A3B8;
-      --accent-teal: #2DD4BF;
-      --accent-mint: #00F5D4;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --chip-bg: rgba(30, 41, 59, 0.78);
-      --warn-amber: #FBBF24;
-      --warn-bg: rgba(245, 158, 11, 0.16);
-      --danger-red: #F87171;
-      --danger-bg: rgba(239, 68, 68, 0.16);
-      --dock-bg: rgba(15, 23, 42, 0.88);
+    [data-theme="dark"] {
+      --bg: #08090C;
+      --g1: rgba(45, 212, 191, 0.14);
+      --g2: rgba(249, 115, 22, 0.12);
+      --g3: rgba(139, 92, 246, 0.13);
+      --surface: rgba(18, 22, 29, 0.78);
+      --surface-strong: rgba(24, 30, 40, 0.94);
+      --border: rgba(255, 255, 255, 0.10);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --pill: rgba(255, 255, 255, 0.07);
+      --accent: #2DD4BF;
+      --accent-2: #FB923C;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      --canvas-bg: rgba(11, 15, 20, 0.85);
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      color: var(--ink-primary);
-      background-color: var(--bg-canvas);
+      background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 6%, var(--bg-mesh-1), transparent 44%),
-        radial-gradient(circle at 88% 18%, var(--bg-mesh-2), transparent 48%),
-        radial-gradient(circle at 50% 90%, var(--bg-mesh-3), transparent 55%);
+        radial-gradient(circle at 10% 8%, var(--g1), transparent 42%),
+        radial-gradient(circle at 90% 12%, var(--g2), transparent 40%),
+        radial-gradient(circle at 50% 92%, var(--g3), transparent 46%);
       background-attachment: fixed;
-      padding-bottom: 98px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .serif-prose {
-      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
     }
 
-    .mono-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      margin-bottom: 18px;
     }
 
-    .glass-card {
-      background: var(--glass-surface);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #F97316, #EF4444);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.25);
+    }
+
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 6px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 5vw, 2.55rem);
+      font-weight: 850;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
 
-    .glass-pill {
-      background: var(--chip-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border);
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .sender-pill {
-      background: var(--chip-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--ink-secondary);
-      transition: all 0.16s ease;
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .sender-pill.active {
-      background: var(--accent-teal);
-      border-color: var(--accent-teal);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.26);
+    .plat-btn {
+      flex: 1 1 130px;
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--pill);
+      color: var(--muted);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 750;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
     }
 
-    .stationery-pad {
+    .plat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    .plat-btn.active {
+      color: var(--text);
+      background: var(--surface-strong);
+      transform: translateY(-1px);
+    }
+
+    .plat-btn.active .plat-dot { opacity: 1; }
+    .plat-btn[data-platform="netflix"].active { border-color: var(--netflix); box-shadow: 0 6px 18px rgba(229, 9, 20, 0.16); }
+    .plat-btn[data-platform="netflix"].active .plat-dot { background: var(--netflix); }
+
+    .plat-btn[data-platform="prime"].active { border-color: var(--prime); box-shadow: 0 6px 18px rgba(0, 168, 225, 0.18); }
+    .plat-btn[data-platform="prime"].active .plat-dot { background: var(--prime); }
+
+    .plat-btn[data-platform="iplayer"].active { border-color: var(--iplayer); box-shadow: 0 6px 18px rgba(255, 76, 152, 0.18); }
+    .plat-btn[data-platform="iplayer"].active .plat-dot { background: var(--iplayer); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--pill);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-strong);
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .mood-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mood-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--pill);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mood-chip.active {
+      background: linear-gradient(135deg, #F97316, #EF4444);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--canvas-bg);
+      color: var(--text);
+      padding: 13px 14px;
+      font: inherit;
+      font-size: 0.96rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus { border-color: var(--accent); }
+
+    .canvas-wrap {
       position: relative;
-      border-radius: 14px 14px 16px 16px;
-      background: linear-gradient(180deg, var(--paper-top) 0%, var(--paper-bottom) 100%);
-      border: 1px solid var(--paper-edge);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        inset 0 18px 28px -22px rgba(15, 23, 42, 0.14),
-        0 4px 0 -1px var(--paper-stack-1),
-        0 5px 0 -1px var(--paper-edge),
-        0 9px 0 -2px var(--paper-stack-2),
-        0 10px 0 -2px var(--paper-edge),
-        0 22px 44px -12px rgba(15, 23, 42, 0.14);
+      border-radius: 16px;
+      border: 1px dashed var(--border);
+      background: var(--canvas-bg);
       overflow: hidden;
-      transition: all 0.22s ease;
     }
 
-    .stationery-pad::after {
+    canvas {
+      display: block;
+      width: 100%;
+      height: 155px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .canvas-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .sliders-grid { grid-template-columns: 1fr; }
+    }
+
+    .seg-group {
+      background: var(--pill);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+    }
+
+    .seg-title {
+      font-size: 0.76rem;
+      font-weight: 750;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface-strong);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .go-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .go-btn {
+      flex: 1;
+      appearance: none;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #F97316, #EF4444);
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(239, 68, 68, 0.28);
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+
+    .go-btn:hover { filter: brightness(1.06); }
+    .go-btn:active { transform: scale(0.985); }
+
+    #results {
+      display: none;
+      margin-top: 22px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    #results.show { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .results-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .vibe-readout {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .vibe-readout strong { color: var(--text); }
+
+    .reroll-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .picks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .picks-grid { grid-template-columns: 1fr; }
+    }
+
+    .pick-card {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pick-card::before {
       content: "";
       position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 4;
-      opacity: var(--paper-grain-opacity);
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--plat-color);
     }
 
-    .stationery-head {
-      position: relative;
-      z-index: 5;
+    .pick-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 18px 9px 56px;
-      background: var(--paper-header-bg);
-      border-bottom: 1.5px solid var(--paper-rule);
+      margin-bottom: 10px;
     }
 
-    .stationery-ruled-body {
-      position: relative;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 33px,
-        var(--paper-rule) 33px,
-        var(--paper-rule) 34px
-      );
-      background-position: 0 14px;
+    .role-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
     }
 
-    .stationery-ruled-body::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 42px;
-      width: 5px;
-      border-left: 1.25px solid var(--margin-red-1);
-      border-right: 1px solid var(--margin-red-2);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .paper-textarea {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      resize: vertical;
-      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-      font-size: 17px;
-      line-height: 34px;
-      letter-spacing: 0.006em;
-      padding: 14px 22px 24px 60px;
-      color: var(--fountain-ink);
-      min-height: clamp(440px, 58vh, 720px);
-      position: relative;
-      z-index: 3;
-      transition: min-height 0.22s ease;
-    }
-
-    .paper-textarea.expanded {
-      min-height: 76vh;
-    }
-
-    .paper-textarea::placeholder {
-      color: var(--ink-muted);
-      font-style: italic;
-      opacity: 0.78;
-    }
-
-    .ink-canvas {
-      display: block;
-      width: 100%;
-      height: clamp(400px, 54vh, 660px);
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-      cursor: crosshair;
-      position: relative;
-      z-index: 3;
-      transition: height 0.22s ease;
-    }
-
-    .ink-canvas.expanded {
-      height: 75vh;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0D9488 0%, #14B8A6 55%, #2DD4BF 100%);
-      color: #FFFFFF;
-      font-weight: 600;
-      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.28);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 26px rgba(13, 148, 136, 0.34);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.985);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .results-stale {
-      opacity: 0.45;
-      filter: saturate(0.65);
-      pointer-events: none;
-      transition: opacity 0.2s ease, filter 0.2s ease;
-    }
-
-    .dock-bar {
-      position: fixed;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      z-index: 40;
-      background: var(--dock-bg);
-      backdrop-filter: blur(22px) saturate(170%);
-      -webkit-backdrop-filter: blur(22px) saturate(170%);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+    .plat-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--plat-color);
+      padding: 4px 9px;
       border-radius: 999px;
-      padding: 5px;
+    }
+
+    .pick-title {
+      font-size: 1.2rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .pick-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .pick-why {
+      font-size: 0.88rem;
+      color: var(--text);
+      opacity: 0.92;
+      background: var(--pill);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .open-btn {
       display: flex;
       align-items: center;
-      gap: 4px;
-      max-width: calc(100vw - 20px);
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--plat-color);
+      color: #fff;
+      transition: filter 0.16s ease, transform 0.14s ease;
     }
 
-    .dock-btn {
-      border-radius: 999px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: all 0.18s ease;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .open-btn:hover { filter: brightness(1.08); }
+    .open-btn:active { transform: scale(0.98); }
 
-    .dock-btn.active {
-      background: var(--accent-teal);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
-    }
-
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.35);
-      backdrop-filter: blur(4px);
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .drawer-sheet {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 102%);
-      width: min(820px, 100vw);
-      max-height: 84vh;
-      z-index: 60;
-      background: var(--glass-strong);
-      backdrop-filter: blur(24px) saturate(170%);
-      -webkit-backdrop-filter: blur(24px) saturate(170%);
-      border-top: 1px solid var(--glass-border);
-      border-left: 1px solid var(--glass-border);
-      border-right: 1px solid var(--glass-border);
-      border-radius: 26px 26px 0 0;
-      box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.20);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .drawer-sheet.open {
-      transform: translate(-50%, 0);
-    }
-
-    .meter-track {
-      position: relative;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.4s ease;
-    }
-
-    .cap-marker {
-      position: absolute;
-      top: -2px;
-      bottom: -2px;
-      width: 2px;
-      background: var(--danger-red);
-      z-index: 4;
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <!-- COMPACT EDITORIAL GLASS HEADER -->
-  <header class="sticky top-0 z-30 px-3 sm:px-5 pt-2.5 pb-2">
-    <div class="max-w-5xl mx-auto glass-card px-4 py-2.5 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
-             style="background: linear-gradient(135deg, #0D9488, #2DD4BF); color: #fff; font-family: Georgia, serif; font-weight: 700; font-size: 17px;">
-          V
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">VibeCheck R&amp;D Studio</h1>
-            <span class="mono-num text-[10px] font-semibold px-2 py-0.5 rounded-full"
-                  style="background: var(--accent-soft); color: var(--accent-teal);">
-              CLEPM · BAYESIAN GATE v2.1
-            </span>
-          </div>
-          <p class="mono-num text-[11px] truncate" style="color: var(--ink-muted);">
-            qnnnnvlissdqdwmkgrao · /functions/v1/<span id="activeFnLabel">telemetry-api-index-ts</span>
-          </p>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-icon">&#9654;</span>
+        <span>WatchCue</span>
+      </div>
+      <div class="hdr-right">
+        <a class="mini-btn" href="https://vibecheck-hq.github.io/Choice/">Choice Hub</a>
+        <button class="mini-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Kill the 40-minute scroll.</h1>
+      <p>Pick your apps, show how your head feels right now, and get 3 sharp picks — nothing else.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-label">
+        <span>1. Your streaming apps</span>
+        <span id="platCount">3 active</span>
+      </div>
+      <div class="platforms">
+        <button class="plat-btn active" type="button" data-platform="netflix">
+          <span class="plat-dot"></span> Netflix
+        </button>
+        <button class="plat-btn active" type="button" data-platform="prime">
+          <span class="plat-dot"></span> Prime Video
+        </button>
+        <button class="plat-btn active" type="button" data-platform="iplayer">
+          <span class="plat-dot"></span> BBC iPlayer
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-label">
+        <span>2. How's your headspace?</span>
+        <span id="captureHint">Tap a mood</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="tap">Quick Tap</button>
+        <button class="tab-btn" type="button" data-tab="type">Type</button>
+        <button class="tab-btn" type="button" data-tab="write">Write</button>
+        <button class="tab-btn" type="button" data-tab="draw">Draw</button>
+      </div>
+
+      <div class="tab-pane active" id="pane-tap">
+        <div class="mood-grid">
+          <button class="mood-chip active" type="button" data-mood="exhausted">Brain fried</button>
+          <button class="mood-chip" type="button" data-mood="laugh">Need a laugh</button>
+          <button class="mood-chip" type="button" data-mood="gripped">Hook me in</button>
+          <button class="mood-chip" type="button" data-mood="cozy">Cozy &amp; warm</button>
+          <button class="mood-chip" type="button" data-mood="wired">Wired / intense</button>
+          <button class="mood-chip" type="button" data-mood="escapist">Take me away</button>
+          <button class="mood-chip" type="button" data-mood="nostalgic">Familiar comfort</button>
+          <button class="mood-chip" type="button" data-mood="restless">Restless / edge</button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="themeToggleBtn"
-                class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold transition"
-                style="color: var(--ink-secondary);">
-          Paper-Glass
-        </button>
-        <button id="openDrawerTopBtn"
-                class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5"
-                style="color: var(--accent-teal);">
-          <span class="w-2 h-2 rounded-full inline-block" id="statusDot" style="background: #10B981;"></span>
-          Diagnostics
-        </button>
+      <div class="tab-pane" id="pane-type">
+        <textarea id="moodText" placeholder="e.g. Long day, zero brainpower, just want something funny or weirdly gripping..."></textarea>
       </div>
-    </div>
-  </header>
 
-  <!-- MAIN WORKSPACE -->
-  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-1.5 space-y-5">
-
-    <!-- MODE 1: FULL-HEIGHT ARCHIVAL STATIONERY CALIBRATOR -->
-    <section id="panelSingle" class="space-y-4">
-      <div class="glass-card p-3.5 sm:p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold tracking-tight">Capture Studio · Universal Syntax Calibrator</h2>
-            <p class="text-xs" style="color: var(--ink-muted);">
-              Type or paste any message (multi-line WhatsApp headers auto-strip). For S-Pen handwriting, use the <strong>Ink &amp; Photo</strong> pad.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button id="pasteBtn"
-                    class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-90"
-                    style="color: var(--accent-teal);">
-              Paste
-            </button>
-            <button id="expandTextBtn"
-                    class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-90"
-                    style="color: var(--ink-secondary);">
-              Expand Sheet
-            </button>
-            <button id="clearTextBtn"
-                    class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold hover:opacity-90"
-                    style="color: var(--ink-muted);">
-              Clear
-            </button>
+      <div class="tab-pane" id="pane-write">
+        <div class="canvas-wrap">
+          <canvas id="writeCanvas"></canvas>
+          <div class="canvas-bar">
+            <span id="writeStatus">Jot a word or two with your stylus or finger</span>
+            <button class="mini-btn" type="button" data-clear="write">Clear</button>
           </div>
         </div>
+      </div>
 
-        <!-- Luxury 120 GSM Archival Cotton Stationery Pad -->
-        <div class="stationery-pad">
-          <div class="stationery-head">
-            <span class="mono-num text-[10px] tracking-[0.14em] uppercase font-semibold" style="color: var(--ink-muted);">
-              120 GSM ARCHIVAL COTTON · FOLIO SHEET
-            </span>
-            <span id="liveWordCounter" class="mono-num text-[11px]" style="color: var(--ink-muted);">
-              0 words
-            </span>
-          </div>
-          <div class="stationery-ruled-body">
-            <textarea id="messageInput"
-                      class="paper-textarea"
-                      placeholder="Write or paste any message, transcript, or email onto the archival sheet..."></textarea>
-          </div>
-        </div>
-
-        <!-- Action & Multimodal Fusion Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div class="flex flex-wrap items-center gap-3 text-xs" style="color: var(--ink-secondary);">
-            <label class="flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="runLlmToggle" type="checkbox" checked class="accent-teal-600 w-4 h-4 rounded" />
-              <span>Stage 2 Gemini + Gate</span>
-            </label>
-            <label class="flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="attachInkToggle" type="checkbox" class="accent-teal-600 w-4 h-4 rounded" />
-              <span>Fuse S-Pen (<span id="inkBadgeCount" class="mono-num">0</span>)</span>
-            </label>
-            <label class="flex items-center gap-1.5 cursor-pointer select-none">
-              <input id="attachPhotoToggle" type="checkbox" class="accent-teal-600 w-4 h-4 rounded" />
-              <span>Fuse Photo (<span id="photoBadgeStatus" class="mono-num">none</span>)</span>
-            </label>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button id="runSingleBtn" class="btn-primary px-6 py-2.5 rounded-full text-sm flex items-center gap-2">
-              <span id="runSingleLabel">Run 3-Tier Calibration</span>
-            </button>
+      <div class="tab-pane" id="pane-draw">
+        <div class="canvas-wrap">
+          <canvas id="drawCanvas"></canvas>
+          <div class="canvas-bar">
+            <span id="drawStatus">Doodle your mood — speed &amp; strokes tune your picks</span>
+            <button class="mini-btn" type="button" data-clear="draw">Clear</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MODE 2: MULTI-CHAT WHATSAPP STREAM -->
-    <section id="panelStream" class="hidden space-y-4">
-      <div class="glass-card p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold tracking-tight">Chronological WhatsApp Stream</h2>
-            <p class="text-xs" style="color: var(--ink-muted);">
-              Non-destructive multi-file ingestion with sender pills and 1:1 aligned temporal windows.
-            </p>
-          </div>
-          <button id="clearAllWaBtn"
-                  class="hidden glass-pill px-3 py-1.5 rounded-full text-xs font-semibold"
-                  style="color: var(--danger-red);">
-            Clear All Chats
-          </button>
-        </div>
+    <section class="panel">
+      <div class="section-label">
+        <span>3. Quick energy check</span>
+        <span>3 taps</span>
+      </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <label class="sm:col-span-2 glass-pill rounded-2xl p-5 flex flex-col items-center justify-center text-center cursor-pointer border-dashed border-2 hover:opacity-95"
-                 style="border-color: var(--glass-border);">
-            <span class="text-sm font-semibold" style="color: var(--accent-teal);">+ Add WhatsApp .txt Export(s)</span>
-            <span class="text-xs mt-1" style="color: var(--ink-muted);">
-              Adding or testing invalid files never wipes already loaded valid chats
-            </span>
-            <input id="waFileInput" type="file" accept=".txt,text/plain" multiple class="hidden" />
-          </label>
-
-          <div class="glass-pill rounded-2xl p-4 flex flex-col justify-between space-y-2">
-            <label class="block text-xs font-semibold" style="color: var(--ink-secondary);">
-              Aligned Stream Window
-            </label>
-            <select id="windowLimitSelect"
-                    class="w-full px-3 py-2 rounded-xl text-xs mono-num outline-none"
-                    style="background: var(--paper-top); border: 1px solid var(--glass-border); color: var(--ink-primary);">
-              <option value="100">Last 100 messages</option>
-              <option value="250">Last 250 messages</option>
-              <option value="400" selected>Last 400 messages</option>
-              <option value="1000">Full window (≤ 1000)</option>
-            </select>
-            <div id="windowSpanLabel" class="mono-num text-[10px]" style="color: var(--ink-muted);">
-              Window span: —
-            </div>
+      <div class="sliders-grid">
+        <div class="seg-group">
+          <div class="seg-title">Brain Load</div>
+          <div class="seg-row" data-group="brain">
+            <button class="seg-btn active" type="button" data-val="low">Switch off</button>
+            <button class="seg-btn" type="button" data-val="mid">Easy watch</button>
+            <button class="seg-btn" type="button" data-val="high">Hook me in</button>
           </div>
         </div>
 
-        <div id="waValidationAlerts" class="hidden space-y-1.5"></div>
-        <div id="waLoadedFilesBar" class="hidden flex flex-wrap gap-1.5"></div>
-
-        <div id="senderPillsCard" class="hidden glass-pill rounded-2xl p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold" style="color: var(--ink-secondary);">
-              Detected Senders (Tap to Filter Aligned Window)
-            </span>
-            <input id="senderSearchInput"
-                   type="text"
-                   placeholder="Filter pills..."
-                   class="px-2.5 py-1 rounded-full text-xs outline-none w-36 sm:w-44"
-                   style="background: var(--paper-top); border: 1px solid var(--glass-border); color: var(--ink-primary);" />
-          </div>
-          <div id="senderPillsList" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div id="streamPreviewGrid" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Aligned Window Msgs</div>
-            <div id="spMsgs" class="mono-num text-lg font-bold">0</div>
-            <div id="spTotalSub" class="mono-num text-[10px]" style="color: var(--ink-muted);">of 0 filtered</div>
-          </div>
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Chat Threads</div>
-            <div id="spThreads" class="mono-num text-lg font-bold">0</div>
-            <div id="spSenderSub" class="mono-num text-[10px] truncate" style="color: var(--ink-muted);">All senders</div>
-          </div>
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Cross-Chat Jumps</div>
-            <div id="spJumps" class="mono-num text-lg font-bold">0</div>
-            <div id="spGapsSub" class="mono-num text-[10px]" style="color: var(--ink-muted);">0 intervals</div>
-          </div>
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Kim-Jo Burstiness</div>
-            <div id="spBurst" class="mono-num text-lg font-bold">—</div>
-            <div id="spCycleSub" class="mono-num text-[10px]" style="color: var(--ink-muted);">24h cycle locked</div>
+        <div class="seg-group">
+          <div class="seg-title">Company</div>
+          <div class="seg-row" data-group="company">
+            <button class="seg-btn active" type="button" data-val="solo">Solo</button>
+            <button class="seg-btn" type="button" data-val="partner">Partner</button>
+            <button class="seg-btn" type="button" data-val="group">Group</button>
           </div>
         </div>
 
-        <div class="flex justify-end">
-          <button id="runStreamBtn" class="btn-primary px-6 py-2.5 rounded-full text-sm" disabled>
-            Calibrate Aligned Stream
-          </button>
+        <div class="seg-group">
+          <div class="seg-title">Time</div>
+          <div class="seg-row" data-group="time">
+            <button class="seg-btn active" type="button" data-val="ep">Quick ep</button>
+            <button class="seg-btn" type="button" data-val="film">Full film</button>
+            <button class="seg-btn" type="button" data-val="series">Mini-series</button>
+          </div>
         </div>
+      </div>
+
+      <div class="go-row">
+        <button class="go-btn" id="findBtn" type="button">Give Me 3 Picks &rarr;</button>
       </div>
     </section>
 
-    <!-- MODE 3: S-PEN INK PAD (PALM REJECTION + CANVAS-TO-VISION) & PHOTO UPLOAD -->
-    <section id="panelInk" class="hidden space-y-4">
-      <!-- Live S-Pen Ink Pad (Primary Writing Surface — No Samsung S-Pen-to-Text Vanishing) -->
-      <div class="glass-card p-3.5 sm:p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold tracking-tight">S-Pen Archival Ink Pad · Palm-Rejected Studio</h2>
-            <p class="text-xs" style="color: var(--ink-muted);">
-              Write naturally in permanent ink with high-frequency <span class="mono-num">getCoalescedEvents()</span> capture. One tap transcribes &amp; calibrates both ink + kinematics.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <label class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-                   title="Ignores accidental palm/wrist touch contacts while allowing S-Pen and mouse">
-              <input id="palmRejectToggle" type="checkbox" checked class="accent-teal-600" />
-              <span>Stylus-Only (Palm Reject)</span>
-            </label>
-            <label class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-              <input id="leftHandOffset" type="checkbox" checked class="accent-teal-600" />
-              <span>15.5° Left-Hand</span>
-            </label>
-            <button id="expandInkBtn"
-                    class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold"
-                    style="color: var(--ink-secondary);">
-              Expand Pad
-            </button>
-            <button id="undoInkBtn"
-                    class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold"
-                    style="color: var(--ink-secondary);">
-              Undo
-            </button>
-            <button id="clearInkBtn"
-                    class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold"
-                    style="color: var(--danger-red);">
-              Clear
-            </button>
-          </div>
-        </div>
-
-        <div class="stationery-pad">
-          <div class="stationery-head">
-            <span class="mono-num text-[10px] tracking-[0.14em] uppercase font-semibold" style="color: var(--ink-muted);">
-              120 GSM ARCHIVAL COTTON · S-PEN INK SURFACE
-            </span>
-            <span id="inkHeaderStat" class="mono-num text-[11px]" style="color: var(--ink-muted);">
-              Palm rejection ON · Ready for S-Pen
-            </span>
-          </div>
-          <div class="stationery-ruled-body">
-            <canvas id="inkCanvas" class="ink-canvas"></canvas>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Strokes</div>
-            <div id="inkStrokes" class="mono-num text-base font-bold">0</div>
-          </div>
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Mean Velocity</div>
-            <div id="inkVel" class="mono-num text-base font-bold">0.00</div>
-          </div>
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Mean Pressure</div>
-            <div id="inkPress" class="mono-num text-base font-bold">0.00</div>
-          </div>
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Adj Tilt X</div>
-            <div id="inkTiltX" class="mono-num text-base font-bold">0.0°</div>
-          </div>
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px]" style="color: var(--ink-muted);">Tilt Y</div>
-            <div id="inkTiltY" class="mono-num text-base font-bold">0.0°</div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <button id="fuseAndSwitchBtn"
-                  class="glass-pill px-4 py-2.5 rounded-full text-xs font-semibold"
-                  style="color: var(--accent-teal);">
-            Fuse Kinematics into Text Sheet
-          </button>
-          <button id="transcribeInkSheetBtn" class="btn-primary px-5 py-2.5 rounded-full text-xs" disabled>
-            Transcribe &amp; Calibrate S-Pen Sheet
-          </button>
-        </div>
+    <section id="results" aria-live="polite">
+      <div class="results-head">
+        <div class="vibe-readout" id="vibeReadout"></div>
+        <button class="reroll-btn" id="rerollBtn" type="button">&#8635; Reroll 3</button>
       </div>
-
-      <!-- Handwriting Photo Upload Card -->
-      <div class="glass-card p-4 sm:p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-bold tracking-tight">Handwriting Photo Upload · Multimodal Vision</h2>
-            <p class="text-xs" style="color: var(--ink-muted);">
-              Upload a notebook or letter photo for Gemini Vision transcription, stroke anchors &amp; Bayesian-capped traits.
-            </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <label class="btn-primary px-4 py-2 rounded-full text-xs cursor-pointer">
-              Upload / Take Photo
-              <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
-            </label>
-            <button id="removePhotoBtn"
-                    class="hidden glass-pill px-3 py-2 rounded-full text-xs font-semibold"
-                    style="color: var(--danger-red);">
-              Remove Photo
-            </button>
-          </div>
-        </div>
-
-        <div id="photoValidationAlert" class="hidden text-xs p-3 rounded-xl mono-num"
-             style="background: var(--warn-bg); color: var(--warn-amber);"></div>
-
-        <div id="photoPreviewShell" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
-          <div class="stationery-pad p-2">
-            <img id="photoPreviewImg" alt="Uploaded handwriting preview"
-                 class="w-full max-h-56 object-contain rounded-lg" />
-          </div>
-          <div class="sm:col-span-2 space-y-2.5">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div class="glass-pill rounded-xl p-2.5">
-                <div class="text-[10px]" style="color: var(--ink-muted);">Dimensions</div>
-                <div id="photoDimVal" class="mono-num text-xs font-bold mt-0.5">—</div>
-              </div>
-              <div class="glass-pill rounded-xl p-2.5">
-                <div class="text-[10px]" style="color: var(--ink-muted);">Compressed Size</div>
-                <div id="photoSizeVal" class="mono-num text-xs font-bold mt-0.5">—</div>
-              </div>
-              <div class="glass-pill rounded-xl p-2.5">
-                <div class="text-[10px]" style="color: var(--ink-muted);">Ink Coverage</div>
-                <div id="photoInkCovVal" class="mono-num text-xs font-bold mt-0.5">—</div>
-              </div>
-              <div class="glass-pill rounded-xl p-2.5">
-                <div class="text-[10px]" style="color: var(--ink-muted);">Row Rhythm Var.</div>
-                <div id="photoRowVarVal" class="mono-num text-xs font-bold mt-0.5">—</div>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button id="runHandwritingNowBtn" class="btn-primary px-5 py-2 rounded-full text-xs">
-                Calibrate Handwriting Photo Now
-              </button>
-              <button id="fusePhotoAndSwitchBtn"
-                      class="glass-pill px-4 py-2 rounded-full text-xs font-semibold"
-                      style="color: var(--accent-teal);">
-                Fuse with Text Sheet
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="picks-grid" id="picksGrid"></div>
     </section>
 
-    <!-- ACTIVE REQUEST PROGRESS / CANCEL BAR -->
-    <div id="inflightBar" class="hidden glass-card px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full animate-pulse shrink-0" style="background: var(--accent-teal);"></span>
-        <span id="inflightMsg" class="text-xs font-semibold truncate">Calibrating via Supabase...</span>
-        <span id="inflightTimer" class="mono-num text-xs shrink-0" style="color: var(--ink-muted);">0.0s</span>
-      </div>
-      <button id="cancelRequestBtn"
-              class="glass-pill px-3 py-1 rounded-full text-xs font-semibold shrink-0"
-              style="color: var(--danger-red);">
-        Cancel
-      </button>
-    </div>
-
-    <!-- ERROR BANNER -->
-    <div id="errorBanner" class="hidden glass-card p-4 text-sm font-medium"
-         style="border-color: var(--danger-red); background: var(--danger-bg); color: var(--danger-red);">
-    </div>
-
-    <!-- LIVE RESULTS STACK (3-TIER ARCHITECTURE) -->
-    <section id="resultsSection" class="hidden space-y-4">
-      <div id="staleNoticeBanner" class="hidden glass-pill px-4 py-2 rounded-full text-xs font-semibold text-center mono-num"
-           style="color: var(--warn-amber); background: var(--warn-bg);">
-        Showing previous calibration — run calibration to refresh for current input
-      </div>
-
-      <!-- Executive Read, Handwriting Transcription & Optional Reply -->
-      <div class="glass-card p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full" id="llmHealthDot" style="background: var(--accent-teal);"></span>
-            <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-teal);">
-              Executive Synthesis
-            </h3>
-          </div>
-          <div id="metaBadges" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
-
-        <p id="executiveReadText" class="serif-prose text-base sm:text-[17px] leading-relaxed"></p>
-
-        <div id="llmDiagHint" class="hidden text-xs p-3 rounded-xl mono-num"
-             style="background: var(--warn-bg); color: var(--warn-amber);"></div>
-
-        <div id="transcriptionBox" class="hidden pt-3 border-t" style="border-color: var(--glass-border);">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-semibold" style="color: var(--accent-teal);">
-              Vision Handwriting Transcription
-            </span>
-            <div class="flex items-center gap-1.5">
-              <button id="sendTranscriptionToSheetBtn"
-                      class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold"
-                      style="color: var(--accent-teal);">
-                Send to Text Sheet
-              </button>
-              <button id="copyTranscriptionBtn"
-                      class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold"
-                      style="color: var(--ink-secondary);">
-                Copy
-              </button>
-            </div>
-          </div>
-          <p id="transcriptionText" class="serif-prose text-sm leading-relaxed p-3 rounded-xl whitespace-pre-wrap"
-             style="background: var(--chip-bg); color: var(--ink-primary);"></p>
-        </div>
-
-        <div id="suggestedReplyBox" class="hidden pt-3 border-t" style="border-color: var(--glass-border);">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-xs font-semibold" style="color: var(--ink-muted);">Tone-Matched Reply Draft</span>
-            <button id="copyReplyBtn"
-                    class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold"
-                    style="color: var(--accent-teal);">
-              Copy Reply
-            </button>
-          </div>
-          <p id="suggestedReplyText" class="serif-prose text-sm leading-relaxed p-3 rounded-xl"
-             style="background: var(--chip-bg); color: var(--ink-secondary);"></p>
-        </div>
-      </div>
-
-      <!-- TIER 1: DETERMINISTIC ANCHORS -->
-      <div class="glass-card p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="mono-num text-[11px] font-bold px-2.5 py-0.5 rounded-full"
-                    style="background: var(--accent-soft); color: var(--accent-teal);">
-                TIER 1 · 100% VERIFIED
-              </span>
-              <h3 class="text-sm font-bold">Deterministic Anchors</h3>
-            </div>
-            <p class="text-xs mt-0.5" style="color: var(--ink-muted);">
-              Computed in pure Deno TypeScript prior to any LLM call. Verified zero counts included cleanly.
-            </p>
-          </div>
-          <div id="sampleLockPills" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div id="tier1Grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-        <div id="tier1Matches" class="flex flex-wrap gap-1.5 pt-1"></div>
-      </div>
-
-      <!-- TIER 2: ALIGNED SUBTEXT -->
-      <div class="glass-card p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="mono-num text-[11px] font-bold px-2.5 py-0.5 rounded-full"
-                    style="background: rgba(16, 185, 129, 0.14); color: #059669;">
-                TIER 2 · COUPLED SUBTEXT
-              </span>
-              <h3 class="text-sm font-bold">Anchor-Aligned Psychological Read</h3>
-            </div>
-            <p class="text-xs mt-0.5" style="color: var(--ink-muted);">
-              Every claim is audited against Tier 1 keys; unsupported citations automatically penalize confidence.
-            </p>
-          </div>
-          <span id="gateAuditBadge" class="mono-num text-[11px] px-2.5 py-1 rounded-full glass-pill"></span>
-        </div>
-
-        <div id="tier2List" class="space-y-3"></div>
-      </div>
-
-      <!-- TIER 3: CAPPED EXTRAPOLATIONS -->
-      <div class="glass-card p-5 space-y-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="mono-num text-[11px] font-bold px-2.5 py-0.5 rounded-full"
-                  style="background: var(--warn-bg); color: var(--warn-amber);">
-              TIER 3 · CAPPED COUPLING
-            </span>
-            <h3 class="text-sm font-bold">Situational Register ("Worksonality") &amp; Uncoupled Bounds</h3>
-          </div>
-          <p class="text-xs mt-0.5" style="color: var(--ink-muted);">
-            Hard mathematical ceilings separate context-specific register from fixed personality or demographic leaps.
-          </p>
-        </div>
-
-        <div id="tier3List" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FLOATING BOTTOM COMMAND DOCK -->
-  <nav class="dock-bar" aria-label="Studio Modes">
-    <button class="dock-btn active" data-mode="single"><span>Calibrator</span></button>
-    <button class="dock-btn" data-mode="stream"><span>WhatsApp</span></button>
-    <button class="dock-btn" data-mode="ink"><span>Ink &amp; Photo</span></button>
-    <button class="dock-btn" id="dockDrawerBtn" title="Open Diagnostics Drawer"><span>JSON</span></button>
-  </nav>
-
-  <!-- SLIDE-UP DIAGNOSTICS DRAWER -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="drawerSheet" class="drawer-sheet" aria-label="Diagnostics Drawer">
-    <div class="px-5 py-3.5 flex items-center justify-between border-b" style="border-color: var(--glass-border);">
-      <div>
-        <h3 class="text-sm font-bold">System Diagnostics &amp; Raw JSON</h3>
-        <p class="mono-num text-[11px]" style="color: var(--ink-muted);">
-          Live Endpoint: https://qnnnnvlissdqdwmkgrao.supabase.co/functions/v1/<span id="drawerFnLabel">telemetry-api-index-ts</span>
-        </p>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="copyJsonBtn"
-                class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold"
-                style="color: var(--accent-teal);">
-          Copy JSON
-        </button>
-        <button id="closeDrawerBtn"
-                class="glass-pill px-3 py-1.5 rounded-full text-xs font-semibold"
-                style="color: var(--ink-secondary);">
-          Close
-        </button>
-      </div>
-    </div>
-
-    <div class="p-5 overflow-y-auto space-y-4">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
-        <div class="glass-pill rounded-xl p-2.5">
-          <div style="color: var(--ink-muted);">Verified</div>
-          <div id="diagVerified" class="mono-num text-base font-bold mt-0.5">—</div>
-        </div>
-        <div class="glass-pill rounded-xl p-2.5">
-          <div style="color: var(--ink-muted);">Rejected</div>
-          <div id="diagRejected" class="mono-num text-base font-bold mt-0.5">—</div>
-        </div>
-        <div class="glass-pill rounded-xl p-2.5">
-          <div style="color: var(--ink-muted);">Locks Hit</div>
-          <div id="diagLocks" class="mono-num text-base font-bold mt-0.5">—</div>
-        </div>
-        <div class="glass-pill rounded-xl p-2.5">
-          <div style="color: var(--ink-muted);">Conf. Shift</div>
-          <div id="diagShift" class="mono-num text-base font-bold mt-0.5">—</div>
-        </div>
-        <div class="glass-pill rounded-xl p-2.5">
-          <div style="color: var(--ink-muted);">Latency</div>
-          <div id="diagLatency" class="mono-num text-base font-bold mt-0.5">—</div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--ink-secondary);">
-            Target Edge Function
-          </label>
-          <select id="endpointSelect"
-                  class="w-full px-3 py-2 rounded-xl text-xs mono-num outline-none"
-                  style="background: var(--paper-top); border: 1px solid var(--glass-border); color: var(--ink-primary);">
-            <option value="telemetry-api-index-ts" selected>telemetry-api-index-ts (3-Tier Bayesian Gate v2.1)</option>
-            <option value="telemetry-api">telemetry-api (Alt / Legacy Slug)</option>
-            <option value="decode-subtext">decode-subtext (Raw Production Compare)</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold mb-1.5" style="color: var(--ink-secondary);">
-            Optional Local Gemini Key Override (Device Only)
-          </label>
-          <div class="flex gap-1.5">
-            <input id="localGeminiKeyInput"
-                   type="password"
-                   placeholder="Leave blank to use Supabase Secret"
-                   class="w-full px-3 py-2 rounded-xl text-xs mono-num outline-none"
-                   style="background: var(--paper-top); border: 1px solid var(--glass-border); color: var(--ink-primary);" />
-            <button id="saveLocalKeyBtn"
-                    class="glass-pill px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0"
-                    style="color: var(--accent-teal);">
-              Save
-            </button>
-          </div>
-          <p class="text-[10px] mt-1" style="color: var(--ink-muted);">
-            Stored only in this browser's localStorage — never committed to GitHub.
-          </p>
-        </div>
-      </div>
-
-      <pre id="rawJsonOut"
-           class="mono-num text-[11px] leading-relaxed p-4 rounded-2xl overflow-x-auto max-h-80"
-           style="background: var(--chip-bg); border: 1px solid var(--glass-border); color: var(--ink-secondary);">Run a calibration to inspect live Supabase JSON output here.</pre>
-    </div>
-  </aside>
+    <footer>
+      WatchCue &middot; Part of the Choice suite &middot; Runs 100% locally on your device
+    </footer>
+  </div>
 
   <script>
-    // -----------------------------------------------------------------------
-    // 1. SUPABASE PRODUCTION CONFIG (qnnnnvlissdqdwmkgrao)
-    // -----------------------------------------------------------------------
-    const SUPABASE_URL = "https://qnnnnvlissdqdwmkgrao.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SJObgU1fCCpVANkZIaETxw_ZbPua7Ky";
-    const SUPABASE_ANON_KEY =
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFubm5udmxpc3NkcWR3bWtncmFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0MjY5MjcsImV4cCI6MjEwMzAwMjkyN30.LesQ_v4RJD5Gc4zOxociV8wl-fbSXnIerahwenYGv4k";
-
-    let lastResponseJson = null;
-    let activeAbortController = null;
-    let inflightTimerId = null;
-
-    // Non-destructive WhatsApp file store
-    const waFileStore = new Map();
-    let activeSender = "";
-    let alignedStreamWindow = [];
-
-    // Non-destructive Handwriting Photo store
-    let loadedHandwritingPhoto = null;
-
-    // -----------------------------------------------------------------------
-    // 2. THEME, STALE STATE, SHEET EXPANSION & NAVIGATION
-    // -----------------------------------------------------------------------
-    const htmlEl = document.documentElement;
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
-    themeToggleBtn.addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "feelcue" ? "obsidian" : "feelcue";
-      htmlEl.setAttribute("data-theme", next);
-      themeToggleBtn.textContent = next === "feelcue" ? "Paper-Glass" : "Obsidian Glass";
-      redrawInkHistory();
-    });
-
-    const panels = {
-      single: document.getElementById("panelSingle"),
-      stream: document.getElementById("panelStream"),
-      ink: document.getElementById("panelInk"),
-    };
-
-    function markResultsStale(isStale) {
-      const sec = document.getElementById("resultsSection");
-      const banner = document.getElementById("staleNoticeBanner");
-      if (sec.classList.contains("hidden")) return;
-      sec.classList.toggle("results-stale", isStale);
-      banner.classList.toggle("hidden", !isStale);
-    }
-
-    function switchMode(mode) {
-      Object.entries(panels).forEach(([k, el]) => el.classList.toggle("hidden", k !== mode));
-      document.querySelectorAll(".dock-btn[data-mode]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.mode === mode);
-      });
-      if (mode === "ink") requestAnimationFrame(resizeCanvas);
-    }
-
-    document.querySelectorAll(".dock-btn[data-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => switchMode(btn.dataset.mode));
-    });
-
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
-    const drawerSheet = document.getElementById("drawerSheet");
-    function setDrawer(open) {
-      drawerBackdrop.classList.toggle("open", open);
-      drawerSheet.classList.toggle("open", open);
-    }
-    document.getElementById("openDrawerTopBtn").addEventListener("click", () => setDrawer(true));
-    document.getElementById("dockDrawerBtn").addEventListener("click", () => setDrawer(true));
-    document.getElementById("closeDrawerBtn").addEventListener("click", () => setDrawer(false));
-    drawerBackdrop.addEventListener("click", () => setDrawer(false));
-
-    const endpointSelect = document.getElementById("endpointSelect");
-    endpointSelect.addEventListener("change", () => {
-      document.getElementById("activeFnLabel").textContent = endpointSelect.value;
-      document.getElementById("drawerFnLabel").textContent = endpointSelect.value;
-    });
-
-    const localKeyInput = document.getElementById("localGeminiKeyInput");
-    localKeyInput.value = localStorage.getItem("vc_rd_gemini_override") || "";
-    document.getElementById("saveLocalKeyBtn").addEventListener("click", () => {
-      const val = localKeyInput.value.trim();
-      if (val) localStorage.setItem("vc_rd_gemini_override", val);
-      else localStorage.removeItem("vc_rd_gemini_override");
-      const btn = document.getElementById("saveLocalKeyBtn");
-      btn.textContent = val ? "Saved" : "Cleared";
-      setTimeout(() => (btn.textContent = "Save"), 1400);
-    });
-
-    const messageInput = document.getElementById("messageInput");
-    const liveWordCounter = document.getElementById("liveWordCounter");
-    function updateWordCounter() {
-      const words = messageInput.value.trim().match(/[A-Za-z0-9'’£$€]+/g) || [];
-      liveWordCounter.textContent = `${words.length} ${words.length === 1 ? "word" : "words"}`;
-    }
-    messageInput.addEventListener("input", () => {
-      showError("");
-      updateWordCounter();
-    });
-
-    document.getElementById("expandTextBtn").addEventListener("click", (e) => {
-      const isExp = messageInput.classList.toggle("expanded");
-      e.currentTarget.textContent = isExp ? "Compact Sheet" : "Expand Sheet";
-    });
-
-    document.getElementById("clearTextBtn").addEventListener("click", () => {
-      messageInput.value = "";
-      showError("");
-      updateWordCounter();
-    });
-
-    document.getElementById("pasteBtn").addEventListener("click", async () => {
-      try {
-        const clip = await navigator.clipboard.readText();
-        if (clip) {
-          messageInput.value = clip;
-          showError("");
-          updateWordCounter();
-        }
-      } catch {
-        showError("Tap inside the archival sheet and hold to paste manually.");
-      }
-    });
-
-    // -----------------------------------------------------------------------
-    // 3. WHATSAPP PARSER — NON-DESTRUCTIVE VALIDATION, SENDER PILLS & ALIGNED WINDOW
-    // -----------------------------------------------------------------------
-    const WA_LINE_RE =
-      /(?:^|\n)[\u200e\u200f]*(?:\[(\d{1,2}\/\d{1,2}\/\d{2,4},\s*\d{1,2}:\d{2}(?::\d{2})?(?:[\s\u202f]?[ap]m)?)\]\s+([^:\n]{1,50}?):\s*|(\d{1,2}\/\d{1,2}\/\d{2,4},\s*\d{1,2}:\d{2}(?::\d{2})?(?:[\s\u202f]?[ap]m)?)\s*[-–]\s*([^:\n]{1,50}?):\s*)/gi;
-
-    const NON_TEXT_MARKERS = new Set([
-      "<media omitted>",
-      "image omitted",
-      "audio omitted",
-      "video omitted",
-      "sticker omitted",
-      "gif omitted",
-      "document omitted",
-      "video note omitted",
-      "this message was deleted",
-      "you deleted this message",
-      "missed voice call",
-      "missed video call",
-      "missed voice call, tap to call back",
-      "missed video call, tap to call back",
-      "call failed, try again",
-      "silenced video call, focus mode",
-      "silenced voice call, focus mode",
-      "null",
-    ]);
-    const CALL_LOG_RE =
-      /^(voice call|video call|missed (?:voice|video) call),?\s*(\d+\s*(sec|min)|ended|no answer|tap to call back)?$/i;
-    const SYSTEM_NOTICE_RE =
-      /(messages and calls are end-to-end encrypted|changed the subject|changed this group|created group|added you|left$|security code changed)/i;
-
-    function isSubstantiveClient(text) {
-      const s = (text || "").replace(/[\u200e\u200f]/g, "").trim();
-      if (!s) return false;
-      const low = s.toLowerCase();
-      if (NON_TEXT_MARKERS.has(low) || CALL_LOG_RE.test(low) || SYSTEM_NOTICE_RE.test(low)) {
-        return false;
-      }
-      return true;
-    }
-
-    function parseWaDate(tsStr) {
-      const cleaned = tsStr.replace(/[\u200e\u200f\u202f]/g, " ").replace(/\s+/g, " ").trim();
-      const m = cleaned.match(
-        /^(\d{1,2})\/(\d{1,2})\/(\d{2,4}),\s*(\d{1,2}):(\d{2})(?::(\d{2}))?(?:\s*([ap]m))?$/i,
-      );
-      if (!m) return null;
-      let [, dStr, moStr, yStr, hStr, miStr, sStr, ampm] = m;
-      let day = parseInt(dStr, 10);
-      let month = parseInt(moStr, 10);
-      let year = parseInt(yStr, 10);
-      if (year < 100) year += 2000;
-
-      if (month > 12 && day <= 12) {
-        [day, month] = [month, day];
-      }
-
-      let hour = parseInt(hStr, 10);
-      if (ampm) {
-        const low = ampm.toLowerCase();
-        if (low === "pm" && hour < 12) hour += 12;
-        if (low === "am" && hour === 12) hour = 0;
-      }
-
-      const dt = new Date(
-        Date.UTC(year, month - 1, day, hour, parseInt(miStr, 10), parseInt(sStr || "0", 10)),
-      );
-      return Number.isNaN(dt.getTime()) ? null : dt.toISOString();
-    }
-
-    function localKimJo(intervals) {
-      const x = intervals.filter((v) => Number.isFinite(v) && v > 0);
-      const n = x.length;
-      if (n < 2) return null;
-      const mu = x.reduce((a, b) => a + b, 0) / n;
-      const sd = Math.sqrt(x.reduce((a, v) => a + Math.pow(v - mu, 2), 0) / (n - 1));
-      if (mu + sd === 0) return 0;
-      const r = sd / mu;
-      const num = Math.sqrt(n + 1) * r - Math.sqrt(n - 1);
-      const den = (Math.sqrt(n + 1) - 2) * r + Math.sqrt(n - 1);
-      if (Math.abs(den) < 1e-12) return 0;
-      return Math.max(-1, Math.min(1, num / den));
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function showWaValidationNotes(notes) {
-      const box = document.getElementById("waValidationAlerts");
-      if (!notes.length) {
-        box.classList.add("hidden");
-        box.innerHTML = "";
-        return;
-      }
-      box.classList.remove("hidden");
-      box.innerHTML = notes
-        .map(
-          (n) => `
-          <div class="text-xs px-3 py-2 rounded-xl mono-num flex items-center justify-between gap-2"
-               style="background: var(--warn-bg); color: var(--warn-amber);">
-            <span>⚠ ${escapeHtml(n)}</span>
-          </div>`,
-        )
-        .join("");
-    }
-
-    async function handleWaFiles(fileList) {
-      const notes = [];
-      let addedValid = false;
-      for (const file of fileList) {
-        const isTxtName = /\.txt$/i.test(file.name);
-        const isTxtMime = !file.type || file.type === "text/plain";
-        if (!isTxtName && !isTxtMime) {
-          notes.push(`${file.name} skipped (not a .txt WhatsApp export; existing chats preserved).`);
-          continue;
-        }
-        if (file.size === 0) {
-          notes.push(`${file.name} skipped (empty file; existing chats preserved).`);
-          continue;
-        }
-        try {
-          const raw = (await file.text()).replace(/\r\n/g, "\n");
-          if (raw.includes("\u0000")) {
-            notes.push(`${file.name} skipped (binary content detected; existing chats preserved).`);
-            continue;
-          }
-          const chatLabel = file.name
-            .replace(/^WhatsApp Chat with /i, "")
-            .replace(/\.txt$/i, "")
-            .trim();
-          const matches = [...raw.matchAll(WA_LINE_RE)];
-          const rows = [];
-          for (let i = 0; i < matches.length; i++) {
-            const m = matches[i];
-            const tsRaw = (m[1] || m[3] || "").trim();
-            const sender = (m[2] || m[4] || "").replace(/[\u200e\u200f]/g, "").trim();
-            const start = m.index + m[0].length;
-            const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
-            const text = raw.slice(start, end).replace(/[\u200e\u200f]/g, "").trim();
-            const iso = parseWaDate(tsRaw);
-            if (iso && sender && isSubstantiveClient(text)) {
-              rows.push({ dt: iso, sender, text, chat: chatLabel });
-            }
-          }
-          if (rows.length === 0) {
-            notes.push(
-              `${file.name} skipped (0 substantive WhatsApp messages found; existing chats preserved).`,
-            );
-            continue;
-          }
-          waFileStore.set(file.name, { fileName: file.name, chatLabel, messages: rows });
-          addedValid = true;
-        } catch {
-          notes.push(`${file.name} could not be read — skipped safely.`);
-        }
-      }
-      showWaValidationNotes(notes);
-      if (addedValid) markResultsStale(true);
-      rebuildStreamState();
-    }
-
-    function getAllMergedMessages() {
-      const all = [];
-      for (const entry of waFileStore.values()) {
-        all.push(...entry.messages);
-      }
-      all.sort((a, b) => Date.parse(a.dt) - Date.parse(b.dt));
-      return all;
-    }
-
-    function renderLoadedFileChips() {
-      const bar = document.getElementById("waLoadedFilesBar");
-      const clearBtn = document.getElementById("clearAllWaBtn");
-      if (waFileStore.size === 0) {
-        bar.classList.add("hidden");
-        bar.innerHTML = "";
-        clearBtn.classList.add("hidden");
-        return;
-      }
-      bar.classList.remove("hidden");
-      clearBtn.classList.remove("hidden");
-      bar.innerHTML = Array.from(waFileStore.values())
-        .map(
-          (f) => `
-          <span class="mono-num text-[11px] px-3 py-1 rounded-full glass-pill flex items-center gap-2">
-            <span style="color: #059669;">✓</span>
-            <span>${escapeHtml(f.chatLabel)} (${f.messages.length})</span>
-            <button type="button" data-remove-file="${escapeHtml(f.fileName)}"
-                    class="font-bold opacity-70 hover:opacity-100" style="color: var(--danger-red);">×</button>
-          </span>`,
-        )
-        .join("");
-
-      bar.querySelectorAll("button[data-remove-file]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          waFileStore.delete(btn.getAttribute("data-remove-file"));
-          markResultsStale(true);
-          rebuildStreamState();
-        });
-      });
-    }
-
-    function renderSenderPills(allMsgs) {
-      const card = document.getElementById("senderPillsCard");
-      const listEl = document.getElementById("senderPillsList");
-      if (allMsgs.length === 0) {
-        card.classList.add("hidden");
-        listEl.innerHTML = "";
-        activeSender = "";
-        return;
-      }
-
-      const counts = new Map();
-      for (const m of allMsgs) {
-        counts.set(m.sender, (counts.get(m.sender) || 0) + 1);
-      }
-      if (activeSender && !counts.has(activeSender)) {
-        activeSender = "";
-      }
-
-      const query = document.getElementById("senderSearchInput").value.trim().toLowerCase();
-      const sortedSenders = Array.from(counts.entries())
-        .sort((a, b) => b[1] - a[1])
-        .filter(([name]) => !query || name.toLowerCase().includes(query));
-
-      card.classList.remove("hidden");
-      const pillsHtml = [
-        `<button type="button" data-sender="" class="sender-pill ${activeSender === "" ? "active" : ""} px-3 py-1.5 rounded-full text-xs font-semibold">
-          All Senders <span class="mono-num opacity-80">(${allMsgs.length})</span>
-        </button>`,
-        ...sortedSenders.map(
-          ([name, cnt]) => `
-          <button type="button" data-sender="${escapeHtml(name)}"
-                  class="sender-pill ${activeSender === name ? "active" : ""} px-3 py-1.5 rounded-full text-xs font-semibold">
-            ${escapeHtml(name)} <span class="mono-num opacity-80">(${cnt})</span>
-          </button>`,
-        ),
-      ].join("");
-
-      listEl.innerHTML = pillsHtml;
-      listEl.querySelectorAll("button[data-sender]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeSender = btn.getAttribute("data-sender") || "";
-          markResultsStale(true);
-          rebuildStreamState();
-        });
-      });
-    }
-
-    function rebuildStreamState() {
-      renderLoadedFileChips();
-      const allMsgs = getAllMergedMessages();
-      renderSenderPills(allMsgs);
-
-      const gridEl = document.getElementById("streamPreviewGrid");
-      const runBtn = document.getElementById("runStreamBtn");
-      const spanEl = document.getElementById("windowSpanLabel");
-
-      if (allMsgs.length === 0) {
-        alignedStreamWindow = [];
-        gridEl.classList.add("hidden");
-        runBtn.disabled = true;
-        spanEl.textContent = "Window span: —";
-        return;
-      }
-
-      const filtered = activeSender
-        ? allMsgs.filter((m) => m.sender === activeSender)
-        : allMsgs;
-
-      const limit = parseInt(document.getElementById("windowLimitSelect").value, 10) || 400;
-      alignedStreamWindow = filtered.slice(-limit);
-
-      const threads = new Set(alignedStreamWindow.map((r) => r.chat));
-      let jumps = 0;
-      const gaps = [];
-      for (let i = 1; i < alignedStreamWindow.length; i++) {
-        const g =
-          (Date.parse(alignedStreamWindow[i].dt) - Date.parse(alignedStreamWindow[i - 1].dt)) /
-          60000;
-        if (g > 0) gaps.push(g);
-        if (alignedStreamWindow[i].chat !== alignedStreamWindow[i - 1].chat) jumps++;
-      }
-      const bn = localKimJo(gaps);
-
-      if (alignedStreamWindow.length > 0) {
-        const startStr = alignedStreamWindow[0].dt.slice(0, 10);
-        const endStr = alignedStreamWindow[alignedStreamWindow.length - 1].dt.slice(0, 10);
-        spanEl.textContent = `Aligned: ${startStr} → ${endStr}`;
-      } else {
-        spanEl.textContent = "Window span: —";
-      }
-
-      document.getElementById("spMsgs").textContent = String(alignedStreamWindow.length);
-      document.getElementById("spTotalSub").textContent = `of ${filtered.length} filtered`;
-      document.getElementById("spThreads").textContent = String(threads.size);
-      document.getElementById("spSenderSub").textContent = activeSender || "All senders";
-      document.getElementById("spJumps").textContent = String(jumps);
-      document.getElementById("spGapsSub").textContent = `${gaps.length} intervals`;
-      document.getElementById("spBurst").textContent = bn === null ? "Locked" : bn.toFixed(3);
-      document.getElementById("spCycleSub").textContent =
-        alignedStreamWindow.length >= 10 ? "24h cycle unlocked" : "24h cycle locked (n<10)";
-
-      gridEl.classList.remove("hidden");
-      runBtn.disabled = alignedStreamWindow.length === 0;
-    }
-
-    const waFileInput = document.getElementById("waFileInput");
-    waFileInput.addEventListener("change", async (e) => {
-      if (e.target.files && e.target.files.length > 0) {
-        await handleWaFiles(e.target.files);
-      }
-      waFileInput.value = "";
-    });
-
-    document.getElementById("senderSearchInput").addEventListener("input", () => {
-      renderSenderPills(getAllMergedMessages());
-    });
-    document.getElementById("windowLimitSelect").addEventListener("change", () => {
-      markResultsStale(true);
-      rebuildStreamState();
-    });
-    document.getElementById("clearAllWaBtn").addEventListener("click", () => {
-      waFileStore.clear();
-      activeSender = "";
-      showWaValidationNotes([]);
-      markResultsStale(true);
-      rebuildStreamState();
-    });
-
-    // -----------------------------------------------------------------------
-    // 4. SHARED DETERMINISTIC IMAGE DENSITY ANALYZER (PHOTO + S-PEN SHEET)
-    // -----------------------------------------------------------------------
-    function computeCanvasDensityMetrics(sourceCanvas) {
-      const sampleW = Math.min(240, sourceCanvas.width);
-      const sampleH = Math.max(1, Math.round((sourceCanvas.height / sourceCanvas.width) * sampleW));
-      const sCan = document.createElement("canvas");
-      sCan.width = sampleW;
-      sCan.height = sampleH;
-      const sctx = sCan.getContext("2d", { willReadFrequently: true });
-      sctx.drawImage(sourceCanvas, 0, 0, sampleW, sampleH);
-      const pix = sctx.getImageData(0, 0, sampleW, sampleH).data;
-
-      let lumSum = 0;
-      const totalPx = sampleW * sampleH;
-      const lums = new Float32Array(totalPx);
-      for (let idx = 0, p = 0; p < totalPx; p++, idx += 4) {
-        const lum = 0.299 * pix[idx] + 0.587 * pix[idx + 1] + 0.114 * pix[idx + 2];
-        lums[p] = lum;
-        lumSum += lum;
-      }
-      const meanLum = lumSum / totalPx;
-      const inkThresh = Math.min(185, meanLum * 0.8);
-
-      let darkPx = 0;
-      const rowDensities = [];
-      for (let y = 0; y < sampleH; y++) {
-        let rowDark = 0;
-        const rowStart = y * sampleW;
-        for (let x = 0; x < sampleW; x++) {
-          if (lums[rowStart + x] < inkThresh) {
-            darkPx++;
-            rowDark++;
-          }
-        }
-        rowDensities.push(rowDark / sampleW);
-      }
-      const inkCoverageRatio = Number((darkPx / totalPx).toFixed(4));
-      const meanRow = rowDensities.reduce((a, b) => a + b, 0) / rowDensities.length;
-      const rowVar =
-        rowDensities.reduce((acc, v) => acc + Math.pow(v - meanRow, 2), 0) /
-        Math.max(1, rowDensities.length - 1);
-
-      return {
-        inkCoverageRatio,
-        horizontalDensityVariance: Number(rowVar.toFixed(5)),
+    (function () {
+      const PLATFORMS = {
+        netflix: { name: 'Netflix', color: '#E50914', url: (q) => `https://www.netflix.com/search?q=${encodeURIComponent(q)}` },
+        prime: { name: 'Prime Video', color: '#00A8E1', url: (q) => `https://www.amazon.co.uk/s?k=${encodeURIComponent(q)}&i=instant-video` },
+        iplayer: { name: 'BBC iPlayer', color: '#FF4C98', url: (q) => `https://www.bbc.co.uk/iplayer/search?q=${encodeURIComponent(q)}` }
       };
-    }
 
-    // -----------------------------------------------------------------------
-    // 5. HANDWRITING PHOTO UPLOAD (NON-DESTRUCTIVE)
-    // -----------------------------------------------------------------------
-    function setPhotoAlert(msg) {
-      const el = document.getElementById("photoValidationAlert");
-      if (!msg) {
-        el.classList.add("hidden");
-        el.textContent = "";
-      } else {
-        el.textContent = `⚠ ${msg}`;
-        el.classList.remove("hidden");
+      const CATALOG = [
+        { title: "Schitt's Creek", platform: "netflix", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["exhausted","laugh","cozy","nostalgic"], meta: "22m eps · Comedy", comfort: 10, pitch: "Zero-stakes warmth and razor-sharp deadpan jokes that melt a rough day away." },
+        { title: "Derry Girls", platform: "netflix", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","nostalgic","cozy"], meta: "24m eps · Comedy", comfort: 9, pitch: "Relentlessly funny, brisk 24-minute chaos with massive heart." },
+        { title: "Brooklyn Nine-Nine", platform: "netflix", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","cozy"], meta: "22m eps · Comedy", comfort: 10, pitch: "Instant dopamine sitcom you can drop into half-asleep and still laugh out loud." },
+        { title: "The Good Place", platform: "netflix", format: "ep", brain: "mid", company: ["solo","partner","group"], moods: ["laugh","cozy","escapist"], meta: "22m eps · Smart Comedy", comfort: 9, pitch: "Clever, bright, and genuinely surprising without ever feeling heavy." },
+        { title: "Beef", platform: "netflix", format: "ep", brain: "high", company: ["solo","partner"], moods: ["wired","gripped","restless","laugh"], meta: "35m eps · Dark Comedy", comfort: 4, pitch: "A road-rage spark turns into an unhinged, unputdownable spiral." },
+        { title: "The Queen's Gambit", platform: "netflix", format: "series", brain: "mid", company: ["solo","partner"], moods: ["gripped","escapist","cozy"], meta: "7 eps · Prestige Drama", comfort: 7, pitch: "Lush, absorbing storytelling that hooks you cleanly from episode one." },
+        { title: "Black Mirror", platform: "netflix", format: "series", brain: "high", company: ["solo","partner","group"], moods: ["gripped","wired","restless","escapist"], meta: "Anthology · Sci-Fi Thriller", comfort: 3, pitch: "Standalone near-future gut punches that hijack your whole brain." },
+        { title: "Baby Reindeer", platform: "netflix", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","wired","restless"], meta: "7 eps · Thriller Drama", comfort: 2, pitch: "Raw, hypnotic, and impossible to stop watching once it starts." },
+        { title: "Dark", platform: "netflix", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","escapist","restless"], meta: "Series · Sci-Fi Mystery", comfort: 3, pitch: "Mind-bending German puzzle-box thriller for when you want total immersion." },
+        { title: "Stranger Things", platform: "netflix", format: "series", brain: "mid", company: ["solo","partner","group"], moods: ["nostalgic","escapist","gripped"], meta: "Series · 80s Sci-Fi", comfort: 8, pitch: "Big nostalgic adventure energy with instant hooks and crowd-pleasing pace." },
+        { title: "Knives Out", platform: "netflix", format: "film", brain: "mid", company: ["solo","partner","group"], moods: ["laugh","gripped","cozy"], meta: "2h 10m · Whodunit", comfort: 9, pitch: "Cozy manor murder mystery with snappy twists and zero dull minutes." },
+        { title: "Glass Onion", platform: "netflix", format: "film", brain: "mid", company: ["partner","group","solo"], moods: ["laugh","escapist","gripped"], meta: "2h 19m · Mystery Comedy", comfort: 8, pitch: "Sun-drenched island whodunit built for loud reactions and easy fun." },
+        { title: "Superbad", platform: "netflix", format: "film", brain: "low", company: ["group","partner","solo"], moods: ["laugh","nostalgic","exhausted"], meta: "1h 53m · Comedy", comfort: 8, pitch: "Turn-your-brain-off classic comedy that still lands every joke." },
+        { title: "Extraction", platform: "netflix", format: "film", brain: "low", company: ["solo","group"], moods: ["wired","restless","escapist"], meta: "1h 56m · Action", comfort: 5, pitch: "Pure adrenaline stunt-work with zero homework required." },
+        { title: "The Mitchells vs. the Machines", platform: "netflix", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","exhausted","escapist"], meta: "1h 54m · Animated Comedy", comfort: 10, pitch: "Wildly inventive, warm, and genuinely hilarious comfort watch." },
+
+        { title: "Clarkson's Farm", platform: "prime", format: "series", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","exhausted","escapist"], meta: "45m eps · Reality Doc", comfort: 10, pitch: "Effortlessly funny Cotswolds chaos that feels like a deep exhale." },
+        { title: "Fleabag", platform: "prime", format: "ep", brain: "mid", company: ["solo","partner"], moods: ["laugh","gripped","restless"], meta: "26m eps · Comedy Drama", comfort: 6, pitch: "Wickedly sharp, fast, and disarmingly real in bite-sized episodes." },
+        { title: "The Office (US)", platform: "prime", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","exhausted","nostalgic"], meta: "22m eps · Sitcom", comfort: 10, pitch: "Ultimate low-energy safety blanket with endless rewatchable cringe gold." },
+        { title: "Parks and Recreation", platform: "prime", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","exhausted"], meta: "22m eps · Sitcom", comfort: 10, pitch: "Pure optimism and absurd town-hall comedy when you need good vibes." },
+        { title: "Fallout", platform: "prime", format: "series", brain: "mid", company: ["solo","partner","group"], moods: ["escapist","wired","gripped","laugh"], meta: "8 eps · Sci-Fi Adventure", comfort: 6, pitch: "Darkly funny wasteland world-building that pulls you right out of reality." },
+        { title: "Reacher", platform: "prime", format: "series", brain: "low", company: ["solo","partner"], moods: ["wired","gripped","restless","exhausted"], meta: "8 eps · Action Thriller", comfort: 7, pitch: "Punchy, satisfying old-school justice that demands very little effort." },
+        { title: "The Boys", platform: "prime", format: "series", brain: "high", company: ["solo","partner","group"], moods: ["wired","gripped","restless"], meta: "Series · Satire Action", comfort: 3, pitch: "High-voltage, outrageous anti-superhero ride for restless nights." },
+        { title: "The Night Manager", platform: "prime", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","escapist"], meta: "6 eps · Spy Thriller", comfort: 6, pitch: "Slick, sunlit espionage tension with top-tier British acting." },
+        { title: "Good Omens", platform: "prime", format: "series", brain: "mid", company: ["solo","partner"], moods: ["cozy","laugh","escapist"], meta: "6 eps · Fantasy Comedy", comfort: 9, pitch: "Whimsical apocalypse buddy-comedy with huge charm and easy pacing." },
+        { title: "The Marvelous Mrs. Maisel", platform: "prime", format: "series", brain: "mid", company: ["solo","partner"], moods: ["laugh","cozy","escapist","nostalgic"], meta: "Series · Period Comedy", comfort: 8, pitch: "Fast-talking 1950s New York sparkle that lifts a flat mood fast." },
+        { title: "Palm Springs", platform: "prime", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","escapist","exhausted"], meta: "1h 30m · Sci-Fi Rom-Com", comfort: 9, pitch: "Breezy 90-minute time-loop comedy with zero filler." },
+        { title: "The Grand Tour", platform: "prime", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","cozy","escapist"], meta: "Specials · Motor Adventure", comfort: 9, pitch: "Big-scenery road-trip banter made for switching your brain completely off." },
+        { title: "Everything Everywhere All at Once", platform: "prime", format: "film", brain: "high", company: ["solo","partner","group"], moods: ["wired","escapist","gripped"], meta: "2h 19m · Multiverse", comfort: 5, pitch: "Maximalist, emotional rollercoaster that rewards full attention." },
+        { title: "Road House", platform: "prime", format: "film", brain: "low", company: ["solo","group"], moods: ["wired","restless","exhausted"], meta: "2h 01m · Action", comfort: 6, pitch: "Sun-soaked bar-brawl popcorn movie that knows exactly what it is." },
+        { title: "Sound of Metal", platform: "prime", format: "film", brain: "high", company: ["solo","partner"], moods: ["gripped","restless"], meta: "2h 00m · Drama", comfort: 4, pitch: "Deeply immersive, quiet-fire drama with unforgettable sound design." },
+
+        { title: "Mortimer & Whitehouse: Gone Fishing", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner"], moods: ["cozy","exhausted","nostalgic","laugh"], meta: "30m eps · Gentle Comedy", comfort: 10, pitch: "Like a warm cup of tea by a riverbank — zero stress, gentle laughs." },
+        { title: "Detectorists", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner"], moods: ["cozy","nostalgic","exhausted"], meta: "30m eps · Comedy Drama", comfort: 10, pitch: "Quiet, sunlit British perfection about friendship and slowing down." },
+        { title: "Ghosts", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","exhausted"], meta: "30m eps · Comedy", comfort: 10, pitch: "Warm, silly haunted-house sitcom that works for literally anyone." },
+        { title: "Gavin & Stacey", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","nostalgic","exhausted"], meta: "30m eps · Classic Sitcom", comfort: 10, pitch: "Instant familiar comfort with quotes you already know by heart." },
+        { title: "This Country", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","nostalgic"], meta: "25m eps · Mockumentary", comfort: 9, pitch: "Bone-dry Cotswolds comedy that hits harder than it has any right to." },
+        { title: "Would I Lie to You?", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","cozy"], meta: "30m eps · Panel Show", comfort: 9, pitch: "Zero plot to track — just top-tier British bluffing and belly laughs." },
+        { title: "Line of Duty", platform: "iplayer", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","wired","restless"], meta: "6 eps · Police Thriller", comfort: 4, pitch: "Sweaty-palm interview rooms and cliffhangers that devour an evening." },
+        { title: "Peaky Blinders", platform: "iplayer", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","wired","nostalgic","restless"], meta: "6 eps · Crime Drama", comfort: 5, pitch: "Razor-sharp style, thunderous soundtrack, and pure swagger." },
+        { title: "Happy Valley", platform: "iplayer", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","restless"], meta: "6 eps · Yorkshire Thriller", comfort: 4, pitch: "Taut, grounded northern drama with powerhouse acting in every scene." },
+        { title: "The Traitors", platform: "iplayer", format: "series", brain: "mid", company: ["partner","group","solo"], moods: ["gripped","wired","laugh"], meta: "Series · Reality Game", comfort: 7, pitch: "Addictive castle backstabbing that turns the sofa into a shouting match." },
+        { title: "Blue Lights", platform: "iplayer", format: "series", brain: "mid", company: ["solo","partner"], moods: ["gripped","restless"], meta: "6 eps · Belfast Drama", comfort: 6, pitch: "Authentic, fast-paced rookie cop drama with real human warmth." },
+        { title: "Planet Earth III", platform: "iplayer", format: "series", brain: "low", company: ["solo","partner","group"], moods: ["cozy","escapist","exhausted"], meta: "60m eps · Nature Doc", comfort: 10, pitch: "Attenborough's voice and jaw-dropping visuals to reset a fried nervous system." },
+        { title: "Sherlock", platform: "iplayer", format: "film", brain: "mid", company: ["solo","partner","group"], moods: ["gripped","escapist","nostalgic"], meta: "90m films · Mystery", comfort: 8, pitch: "Feature-length modern London detective puzzles with snappy pace." },
+        { title: "Wallace & Gromit: The Wrong Trousers", platform: "iplayer", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","nostalgic","exhausted"], meta: "30m Classic · Animation", comfort: 10, pitch: "A 30-minute claymation masterpiece that fixes almost any bad mood." },
+        { title: "Louis Theroux: Weird Weekends", platform: "iplayer", format: "film", brain: "mid", company: ["solo","partner","group"], moods: ["escapist","laugh","nostalgic","restless"], meta: "50m docs · Documentary", comfort: 8, pitch: "Deadpan curiosity diving into odd corners of the world — endlessly watchable." }
+      ];
+
+      const savedPlats = JSON.parse(localStorage.getItem('watchcue-platforms') || '["netflix","prime","iplayer"]');
+      const state = {
+        platforms: new Set(savedPlats.length ? savedPlats : ['netflix', 'prime', 'iplayer']),
+        tab: 'tap',
+        mood: 'exhausted',
+        brain: 'low',
+        company: 'solo',
+        time: 'ep',
+        canvasMetrics: { write: null, draw: null },
+        shownTitles: new Set()
+      };
+
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const savedTheme = localStorage.getItem('watchcue-theme') || 'light';
+      function applyTheme(t) {
+        if (t === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          themeBtn.textContent = 'Light';
+        } else {
+          root.removeAttribute('data-theme');
+          themeBtn.textContent = 'Dark';
+        }
+        localStorage.setItem('watchcue-theme', t);
       }
-    }
+      applyTheme(savedTheme);
+      themeBtn.addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
 
-    function updatePhotoUI() {
-      const shell = document.getElementById("photoPreviewShell");
-      const removeBtn = document.getElementById("removePhotoBtn");
-      const badge = document.getElementById("photoBadgeStatus");
-
-      if (!loadedHandwritingPhoto) {
-        shell.classList.add("hidden");
-        removeBtn.classList.add("hidden");
-        badge.textContent = "none";
-        document.getElementById("attachPhotoToggle").checked = false;
-        return;
-      }
-
-      const p = loadedHandwritingPhoto;
-      document.getElementById("photoPreviewImg").src = `data:${p.mimeType};base64,${p.base64}`;
-      document.getElementById("photoDimVal").textContent = `${p.width}×${p.height}`;
-      document.getElementById("photoSizeVal").textContent = `${p.sizeKb} KB`;
-      document.getElementById("photoInkCovVal").textContent = `${(p.inkCoverageRatio * 100).toFixed(1)}%`;
-      document.getElementById("photoRowVarVal").textContent = p.horizontalDensityVariance.toFixed(4);
-      shell.classList.remove("hidden");
-      removeBtn.classList.remove("hidden");
-      badge.textContent = `${p.sizeKb}KB`;
-    }
-
-    async function processHandwritingPhoto(file) {
-      setPhotoAlert("");
-      if (!file.type || !file.type.startsWith("image/")) {
-        setPhotoAlert(
-          `"${file.name}" is not a valid image file — skipped (existing photo preserved).`,
-        );
-        return;
-      }
-      if (file.size > 25 * 1024 * 1024) {
-        setPhotoAlert(
-          `"${file.name}" exceeds 25 MB raw limit — skipped (existing photo preserved).`,
-        );
-        return;
-      }
-
-      try {
-        const dataUrl = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error("File read error"));
-          reader.readAsDataURL(file);
+      const platBtns = document.querySelectorAll('.plat-btn');
+      const platCount = document.getElementById('platCount');
+      function syncPlatforms() {
+        platBtns.forEach((btn) => {
+          btn.classList.toggle('active', state.platforms.has(btn.dataset.platform));
         });
+        platCount.textContent = `${state.platforms.size} active`;
+        localStorage.setItem('watchcue-platforms', JSON.stringify([...state.platforms]));
+      }
+      syncPlatforms();
 
-        const img = await new Promise((resolve, reject) => {
-          const i = new Image();
-          i.onload = () => resolve(i);
-          i.onerror = () => reject(new Error("Could not decode image"));
-          i.src = dataUrl;
+      platBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.platform;
+          if (state.platforms.has(p)) {
+            if (state.platforms.size === 1) return;
+            state.platforms.delete(p);
+          } else {
+            state.platforms.add(p);
+          }
+          state.shownTitles.clear();
+          syncPlatforms();
         });
+      });
 
-        const maxEdge = 1400;
-        const scale = Math.min(1, maxEdge / Math.max(img.naturalWidth, img.naturalHeight));
-        const w = Math.max(1, Math.round(img.naturalWidth * scale));
-        const h = Math.max(1, Math.round(img.naturalHeight * scale));
+      const hints = {
+        tap: 'Tap a mood',
+        type: 'Describe your vibe in a sentence',
+        write: 'Stylus or finger handwriting',
+        draw: 'Doodle your current energy'
+      };
+      const captureHint = document.getElementById('captureHint');
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(`pane-${state.tab}`).classList.add('active');
+          captureHint.textContent = hints[state.tab];
+          if (state.tab === 'write') resizeCanvas('write');
+          if (state.tab === 'draw') resizeCanvas('draw');
+        });
+      });
 
-        const off = document.createElement("canvas");
-        off.width = w;
-        off.height = h;
-        const octx = off.getContext("2d", { willReadFrequently: true });
-        octx.fillStyle = "#FFFFFF";
-        octx.fillRect(0, 0, w, h);
-        octx.drawImage(img, 0, 0, w, h);
+      document.querySelectorAll('.mood-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.mood-chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          state.mood = chip.dataset.mood;
+          state.shownTitles.clear();
+        });
+      });
 
-        const density = computeCanvasDensityMetrics(off);
-        const jpegDataUrl = off.toDataURL("image/jpeg", 0.82);
-        const base64 = jpegDataUrl.replace(/^data:image\/jpeg;base64,/, "");
-        const sizeKb = Number(((base64.length * 0.75) / 1024).toFixed(1));
+      document.querySelectorAll('.seg-row').forEach((row) => {
+        const group = row.dataset.group;
+        row.querySelectorAll('.seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            row.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state[group] = btn.dataset.val;
+            state.shownTitles.clear();
+          });
+        });
+      });
 
-        loadedHandwritingPhoto = {
-          mimeType: "image/jpeg",
-          base64,
-          width: w,
-          height: h,
-          sizeKb,
-          inkCoverageRatio: density.inkCoverageRatio,
-          horizontalDensityVariance: density.horizontalDensityVariance,
-          filename: file.name,
-          source: "photo_upload",
-        };
-        document.getElementById("attachPhotoToggle").checked = true;
-        updatePhotoUI();
-      } catch (err) {
-        setPhotoAlert(
-          `Could not process "${file.name}" (${err.message}) — existing photo preserved.`,
-        );
-      }
-    }
+      const canvases = {};
+      function setupCanvas(key, canvasId, statusId) {
+        const canvas = document.getElementById(canvasId);
+        const status = document.getElementById(statusId);
+        const ctx = canvas.getContext('2d');
+        const rec = { canvas, ctx, status, drawing: false, strokes: 0, dist: 0, speeds: [], last: null };
+        canvases[key] = rec;
 
-    const photoFileInput = document.getElementById("photoFileInput");
-    photoFileInput.addEventListener("change", async (e) => {
-      if (e.target.files && e.target.files[0]) {
-        await processHandwritingPhoto(e.target.files[0]);
-      }
-      photoFileInput.value = "";
-    });
-
-    document.getElementById("removePhotoBtn").addEventListener("click", () => {
-      loadedHandwritingPhoto = null;
-      setPhotoAlert("");
-      updatePhotoUI();
-    });
-
-    document.getElementById("fusePhotoAndSwitchBtn").addEventListener("click", () => {
-      if (loadedHandwritingPhoto) document.getElementById("attachPhotoToggle").checked = true;
-      switchMode("single");
-    });
-
-    // -----------------------------------------------------------------------
-    // 6. S-PEN INK STUDIO (PALM REJECTION + COALESCED EVENTS + CANVAS-TO-VISION)
-    // -----------------------------------------------------------------------
-    const canvas = document.getElementById("inkCanvas");
-    const ctx = canvas.getContext("2d");
-    const palmRejectToggle = document.getElementById("palmRejectToggle");
-
-    const inkState = {
-      activePointerId: null,
-      strokes: 0,
-      points: 0,
-      coalescedPoints: 0,
-      strokeHistory: [], // Array of strokes: [{x, y, w}, ...]
-      currentStroke: null,
-      velocities: [],
-      pressures: [],
-      tiltXs: [],
-      tiltYs: [],
-      lastX: 0,
-      lastY: 0,
-      lastT: 0,
-      startTime: 0,
-      endTime: 0,
-    };
-
-    function getInkColor() {
-      return getComputedStyle(htmlEl).getPropertyValue("--stylus-ink").trim() || "#14223B";
-    }
-
-    function redrawInkHistory() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0) return;
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      ctx.strokeStyle = getInkColor();
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      for (const stroke of inkState.strokeHistory) {
-        if (stroke.length < 2) continue;
-        for (let i = 1; i < stroke.length; i++) {
-          ctx.lineWidth = stroke[i].w;
+        canvas.addEventListener('pointerdown', (e) => {
+          rec.drawing = true;
+          rec.strokes += 1;
+          canvas.setPointerCapture(e.pointerId);
+          const pt = getPt(canvas, e);
+          rec.last = { ...pt, t: performance.now() };
           ctx.beginPath();
-          ctx.moveTo(stroke[i - 1].x, stroke[i - 1].y);
-          ctx.lineTo(stroke[i].x, stroke[i].y);
+          ctx.moveTo(pt.x, pt.y);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+          if (!rec.drawing || !rec.last) return;
+          const pt = getPt(canvas, e);
+          const now = performance.now();
+          const dx = pt.x - rec.last.x;
+          const dy = pt.y - rec.last.y;
+          const d = Math.hypot(dx, dy);
+          const dt = Math.max(1, now - rec.last.t);
+          rec.dist += d;
+          rec.speeds.push(d / dt);
+
+          const isDark = root.getAttribute('data-theme') === 'dark';
+          ctx.strokeStyle = key === 'draw' ? '#F97316' : (isDark ? '#2DD4BF' : '#0EA5E9');
+          ctx.lineWidth = Math.max(2, Math.min(6, (e.pressure || 0.5) * 6));
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineTo(pt.x, pt.y);
           ctx.stroke();
-        }
-      }
-    }
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const dpr = window.devicePixelRatio || 1;
-      const targetW = Math.round(rect.width * dpr);
-      const targetH = Math.round(rect.height * dpr);
-      if (canvas.width !== targetW || canvas.height !== targetH) {
-        canvas.width = targetW;
-        canvas.height = targetH;
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      redrawInkHistory();
-    }
-    window.addEventListener("resize", resizeCanvas);
-
-    document.getElementById("expandInkBtn").addEventListener("click", (e) => {
-      const isExp = canvas.classList.toggle("expanded");
-      e.currentTarget.textContent = isExp ? "Compact Pad" : "Expand Pad";
-      setTimeout(resizeCanvas, 240);
-    });
-
-    function mean(arr) {
-      return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
-    }
-
-    function variance(arr) {
-      if (arr.length < 2) return 0;
-      const m = mean(arr);
-      return arr.reduce((acc, v) => acc + Math.pow(v - m, 2), 0) / (arr.length - 1);
-    }
-
-    function updateInkReadout() {
-      const hasInk = inkState.strokeHistory.length > 0;
-      document.getElementById("inkStrokes").textContent = String(inkState.strokeHistory.length);
-      document.getElementById("inkBadgeCount").textContent = String(inkState.strokeHistory.length);
-      document.getElementById("inkVel").textContent = mean(inkState.velocities).toFixed(2);
-      document.getElementById("inkPress").textContent = mean(inkState.pressures).toFixed(2);
-      document.getElementById("inkTiltX").textContent = `${mean(inkState.tiltXs).toFixed(1)}°`;
-      document.getElementById("inkTiltY").textContent = `${mean(inkState.tiltYs).toFixed(1)}°`;
-      const palmLabel = palmRejectToggle.checked ? "Palm Reject ON" : "Touch + Pen";
-      document.getElementById("inkHeaderStat").textContent = hasInk
-        ? `${inkState.strokeHistory.length} strokes · ${palmLabel}`
-        : `${palmLabel} · Ready for S-Pen`;
-      document.getElementById("transcribeInkSheetBtn").disabled = !hasInk;
-    }
-
-    palmRejectToggle.addEventListener("change", updateInkReadout);
-
-    function getKinematicsPayload() {
-      if (inkState.strokeHistory.length === 0) return null;
-      return {
-        strokeCount: inkState.strokeHistory.length,
-        pointCount: inkState.points,
-        coalescedPointCount: inkState.coalescedPoints,
-        meanVelocity: Number(mean(inkState.velocities).toFixed(3)),
-        peakVelocity: Number((inkState.velocities.length ? Math.max(...inkState.velocities) : 0).toFixed(3)),
-        meanPressure: Number(mean(inkState.pressures).toFixed(3)),
-        pressureVariance: Number(variance(inkState.pressures).toFixed(4)),
-        meanTiltX: Number(mean(inkState.tiltXs).toFixed(2)),
-        meanTiltY: Number(mean(inkState.tiltYs).toFixed(2)),
-        leftHandZeroOffset: document.getElementById("leftHandOffset").checked,
-        palmRejectionEnabled: palmRejectToggle.checked,
-        durationMs: Math.max(0, Math.round(inkState.endTime - inkState.startTime)),
-      };
-    }
-
-    // Export high-contrast S-Pen ink pad to JPEG for Gemini Vision transcription
-    function exportInkSheetAsImage() {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || inkState.strokeHistory.length === 0) return null;
-      const scale = Math.min(2, 1400 / Math.max(rect.width, rect.height));
-      const w = Math.max(1, Math.round(rect.width * scale));
-      const h = Math.max(1, Math.round(rect.height * scale));
-
-      const off = document.createElement("canvas");
-      off.width = w;
-      off.height = h;
-      const octx = off.getContext("2d", { willReadFrequently: true });
-      octx.fillStyle = "#FCFBF7";
-      octx.fillRect(0, 0, w, h);
-
-      // Subtle archival rules to help Vision track line baselines
-      octx.strokeStyle = "rgba(71, 108, 128, 0.14)";
-      octx.lineWidth = 1;
-      for (let y = 14 * scale; y < h; y += 34 * scale) {
-        octx.beginPath();
-        octx.moveTo(0, y);
-        octx.lineTo(w, y);
-        octx.stroke();
-      }
-
-      // Draw dark fountain-pen ink cleanly regardless of current UI theme
-      octx.strokeStyle = "#101C2E";
-      octx.lineCap = "round";
-      octx.lineJoin = "round";
-      for (const stroke of inkState.strokeHistory) {
-        if (stroke.length < 2) continue;
-        for (let i = 1; i < stroke.length; i++) {
-          octx.lineWidth = Math.max(1.8, stroke[i].w * scale);
-          octx.beginPath();
-          octx.moveTo(stroke[i - 1].x * scale, stroke[i - 1].y * scale);
-          octx.lineTo(stroke[i].x * scale, stroke[i].y * scale);
-          octx.stroke();
-        }
-      }
-
-      const density = computeCanvasDensityMetrics(off);
-      const jpegDataUrl = off.toDataURL("image/jpeg", 0.86);
-      const base64 = jpegDataUrl.replace(/^data:image\/jpeg;base64,/, "");
-      const sizeKb = Number(((base64.length * 0.75) / 1024).toFixed(1));
-
-      return {
-        mimeType: "image/jpeg",
-        base64,
-        width: w,
-        height: h,
-        sizeKb,
-        inkCoverageRatio: density.inkCoverageRatio,
-        horizontalDensityVariance: density.horizontalDensityVariance,
-        filename: "spen-archival-sheet.jpg",
-        source: "spen_canvas",
-      };
-    }
-
-    function shouldRejectPointer(e) {
-      // Strict Palm Rejection: when ON, ignore all finger/palm touch contacts
-      if (palmRejectToggle.checked && e.pointerType === "touch") return true;
-      return false;
-    }
-
-    canvas.addEventListener("pointerdown", (e) => {
-      if (shouldRejectPointer(e)) return;
-      if (inkState.activePointerId !== null) return;
-      e.preventDefault();
-      canvas.setPointerCapture(e.pointerId);
-
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const press = e.pressure > 0 ? e.pressure : 0.5;
-      const width = Math.max(1.2, press * 3.8);
-
-      inkState.activePointerId = e.pointerId;
-      inkState.strokes++;
-      inkState.lastX = x;
-      inkState.lastY = y;
-      inkState.lastT = e.timeStamp || performance.now();
-      if (!inkState.startTime) inkState.startTime = inkState.lastT;
-      inkState.endTime = inkState.lastT;
-
-      inkState.currentStroke = [{ x, y, w: width }];
-      inkState.strokeHistory.push(inkState.currentStroke);
-      updateInkReadout();
-    });
-
-    canvas.addEventListener("pointermove", (e) => {
-      if (e.pointerId !== inkState.activePointerId) return;
-      if (shouldRejectPointer(e)) return;
-      e.preventDefault();
-
-      const rect = canvas.getBoundingClientRect();
-      const samples =
-        typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length > 0
-          ? e.getCoalescedEvents()
-          : [e];
-
-      const offset = document.getElementById("leftHandOffset").checked ? 15.5 : 0;
-      ctx.strokeStyle = getInkColor();
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      for (const pt of samples) {
-        const x = pt.clientX - rect.left;
-        const y = pt.clientY - rect.top;
-        const now = pt.timeStamp || performance.now();
-        const dt = Math.max(1, now - inkState.lastT);
-        const dist = Math.hypot(x - inkState.lastX, y - inkState.lastY);
-        if (dist < 0.25) continue;
-
-        const vel = dist / dt;
-        const press = pt.pressure > 0 ? pt.pressure : 0.5;
-        const adjTiltX = (pt.tiltX || 0) + offset;
-        const width = Math.max(1.2, press * 3.8);
-
-        inkState.coalescedPoints++;
-        inkState.velocities.push(vel);
-        inkState.pressures.push(press);
-        inkState.tiltXs.push(adjTiltX);
-        inkState.tiltYs.push(pt.tiltY || 0);
-        inkState.endTime = now;
-
-        if (inkState.currentStroke) {
-          inkState.currentStroke.push({ x, y, w: width });
-        }
-
-        ctx.lineWidth = width;
-        ctx.beginPath();
-        ctx.moveTo(inkState.lastX, inkState.lastY);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-
-        inkState.lastX = x;
-        inkState.lastY = y;
-        inkState.lastT = now;
-      }
-      inkState.points++;
-      updateInkReadout();
-    });
-
-    const endStroke = (e) => {
-      if (e.pointerId !== inkState.activePointerId) return;
-      inkState.activePointerId = null;
-      inkState.currentStroke = null;
-    };
-    canvas.addEventListener("pointerup", endStroke);
-    canvas.addEventListener("pointercancel", endStroke);
-
-    document.getElementById("undoInkBtn").addEventListener("click", () => {
-      if (inkState.strokeHistory.length === 0) return;
-      inkState.strokeHistory.pop();
-      redrawInkHistory();
-      updateInkReadout();
-    });
-
-    document.getElementById("clearInkBtn").addEventListener("click", () => {
-      const rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      inkState.activePointerId = null;
-      inkState.strokes = 0;
-      inkState.points = 0;
-      inkState.coalescedPoints = 0;
-      inkState.strokeHistory = [];
-      inkState.currentStroke = null;
-      inkState.velocities = [];
-      inkState.pressures = [];
-      inkState.tiltXs = [];
-      inkState.tiltYs = [];
-      inkState.startTime = 0;
-      inkState.endTime = 0;
-      updateInkReadout();
-    });
-
-    document.getElementById("fuseAndSwitchBtn").addEventListener("click", () => {
-      document.getElementById("attachInkToggle").checked = true;
-      switchMode("single");
-    });
-
-    // -----------------------------------------------------------------------
-    // 7. LIVE EDGE FUNCTION INVOCATION (WITH CANCEL + ELAPSED TIMER + RENDER)
-    // -----------------------------------------------------------------------
-    function showError(msg) {
-      const el = document.getElementById("errorBanner");
-      if (!msg) {
-        el.classList.add("hidden");
-        el.textContent = "";
-      } else {
-        el.textContent = msg;
-        el.classList.remove("hidden");
-      }
-    }
-
-    function setInflight(active, labelText = "Calibrating via Supabase...") {
-      const bar = document.getElementById("inflightBar");
-      const msgEl = document.getElementById("inflightMsg");
-      const timerEl = document.getElementById("inflightTimer");
-
-      if (inflightTimerId) {
-        clearInterval(inflightTimerId);
-        inflightTimerId = null;
-      }
-
-      if (!active) {
-        bar.classList.add("hidden");
-        return;
-      }
-
-      const t0 = performance.now();
-      msgEl.textContent = labelText;
-      timerEl.textContent = "0.0s";
-      bar.classList.remove("hidden");
-      markResultsStale(true);
-
-      inflightTimerId = setInterval(() => {
-        const secs = ((performance.now() - t0) / 1000).toFixed(1);
-        timerEl.textContent = `${secs}s`;
-      }, 100);
-    }
-
-    document.getElementById("cancelRequestBtn").addEventListener("click", () => {
-      if (activeAbortController) {
-        activeAbortController.abort();
-        activeAbortController = null;
-      }
-    });
-
-    async function callEdgeFunction(payload, statusLabel) {
-      showError("");
-      if (activeAbortController) activeAbortController.abort();
-      activeAbortController = new AbortController();
-      setInflight(true, statusLabel);
-
-      const fnName = endpointSelect.value;
-      const url = `${SUPABASE_URL}/functions/v1/${fnName}`;
-      const bodyToSend =
-        fnName === "decode-subtext"
-          ? { text: payload.text || (payload.messages || []).map((m) => m.text).join("\n") }
-          : payload;
-
-      const headers = {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_PUBLISHABLE_KEY,
-        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-      };
-      const localKey = (localStorage.getItem("vc_rd_gemini_override") || "").trim();
-      if (localKey) headers["x-gemini-key"] = localKey;
-
-      try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers,
-          body: JSON.stringify(bodyToSend),
-          signal: activeAbortController.signal,
+          rec.last = { ...pt, t: now };
         });
 
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status} from ${fnName}`);
-        }
-        return { fnName, data };
-      } finally {
-        activeAbortController = null;
-        setInflight(false);
-      }
-    }
+        const endStroke = () => {
+          if (!rec.drawing) return;
+          rec.drawing = false;
+          rec.last = null;
+          const avgSpeed = rec.speeds.length
+            ? rec.speeds.reduce((a, b) => a + b, 0) / rec.speeds.length
+            : 0;
+          state.canvasMetrics[key] = { strokes: rec.strokes, dist: rec.dist, avgSpeed };
+          const energyLabel = avgSpeed > 0.65 ? 'High-energy strokes' : avgSpeed > 0.28 ? 'Steady rhythm' : 'Calm, slow cadence';
+          status.textContent = `Captured: ${energyLabel}`;
+          state.shownTitles.clear();
+        };
 
-    function renderResults(fnName, data) {
-      lastResponseJson = data;
-      document.getElementById("rawJsonOut").textContent = JSON.stringify(data, null, 2);
-
-      if (fnName !== "telemetry-api-index-ts" && fnName !== "telemetry-api") {
-        setDrawer(true);
-        return;
+        canvas.addEventListener('pointerup', endStroke);
+        canvas.addEventListener('pointercancel', endStroke);
       }
 
-      const sec = document.getElementById("resultsSection");
-      sec.classList.remove("hidden");
-      markResultsStale(false);
-
-      const isLiveLlm = data.meta?.llm_status === "live_gemini_ok";
-      const isRateLimited = Boolean(data.meta?.rate_limited);
-      document.getElementById("llmHealthDot").style.background = isLiveLlm
-        ? "#10B981"
-        : isRateLimited
-        ? "#EF4444"
-        : "#F59E0B";
-      document.getElementById("executiveReadText").textContent = data.executive_read || "No synthesis returned.";
-
-      const metaBadges = document.getElementById("metaBadges");
-      const senderBadge = data.meta?.sender
-        ? `<span class="mono-num text-[10px] px-2.5 py-0.5 rounded-full glass-pill">sender: ${escapeHtml(data.meta.sender)}</span>`
-        : "";
-      const latencyBadge =
-        typeof data.meta?.elapsed_ms === "number"
-          ? `<span class="mono-num text-[10px] px-2.5 py-0.5 rounded-full glass-pill">${(data.meta.elapsed_ms / 1000).toFixed(1)}s</span>`
-          : "";
-      metaBadges.innerHTML = `
-        <span class="mono-num text-[10px] px-2.5 py-0.5 rounded-full glass-pill" style="color: ${isLiveLlm ? "#059669" : "var(--warn-amber)"};">
-          ${escapeHtml(data.meta?.llm_model || "unknown")}
-        </span>
-        <span class="mono-num text-[10px] px-2.5 py-0.5 rounded-full glass-pill">
-          ${escapeHtml(data.meta?.mode || "single")} · n=${data.meta?.guards?.sample_n ?? 0}
-        </span>
-        ${senderBadge}
-        ${latencyBadge}
-      `;
-
-      const diagHint = document.getElementById("llmDiagHint");
-      const warningText = (data.meta?.warnings || []).join(" · ");
-      if (!isLiveLlm && data.meta?.llm_status && data.meta.llm_status !== "llm_toggle_off") {
-        diagHint.textContent = isRateLimited
-          ? `Rate-Limit Cooldown: Free-Tier RPM/RPD limit hit. Wait ~30–60s or enable Pay-As-You-Go in Google AI Studio. (${data.meta.llm_status})`
-          : `LLM Status: ${data.meta.llm_status}${warningText ? " | " + warningText : ""}`;
-        diagHint.classList.remove("hidden");
-      } else if (warningText) {
-        diagHint.textContent = `Notice: ${warningText}`;
-        diagHint.classList.remove("hidden");
-      } else {
-        diagHint.classList.add("hidden");
+      function getPt(canvas, e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
       }
 
-      const transBox = document.getElementById("transcriptionBox");
-      if (data.handwriting_transcription && data.handwriting_transcription.trim()) {
-        document.getElementById("transcriptionText").textContent = data.handwriting_transcription;
-        transBox.classList.remove("hidden");
-      } else {
-        transBox.classList.add("hidden");
+      function resizeCanvas(key) {
+        const rec = canvases[key];
+        if (!rec) return;
+        const rect = rec.canvas.getBoundingClientRect();
+        if (!rect.width) return;
+        const dpr = window.devicePixelRatio || 1;
+        rec.canvas.width = rect.width * dpr;
+        rec.canvas.height = rect.height * dpr;
+        rec.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      const replyBox = document.getElementById("suggestedReplyBox");
-      if (data.suggested_reply && data.suggested_reply.trim()) {
-        document.getElementById("suggestedReplyText").textContent = data.suggested_reply;
-        replyBox.classList.remove("hidden");
-      } else {
-        replyBox.classList.add("hidden");
-      }
+      setupCanvas('write', 'writeCanvas', 'writeStatus');
+      setupCanvas('draw', 'drawCanvas', 'drawStatus');
 
-      const g = data.meta?.guards || {};
-      document.getElementById("sampleLockPills").innerHTML = `
-        <span class="mono-num text-[10px] px-2.5 py-1 rounded-full glass-pill" style="color: ${g.burstiness_unlocked ? "#059669" : "var(--ink-muted)"};">
-          Burstiness: ${g.burstiness_unlocked ? "UNLOCKED" : "LOCKED (n<2)"}
-        </span>
-        <span class="mono-num text-[10px] px-2.5 py-1 rounded-full glass-pill" style="color: ${g.circadian_unlocked ? "#059669" : "var(--ink-muted)"};">
-          24h Cycle: ${g.circadian_unlocked ? "UNLOCKED" : "LOCKED (n<10)"}
-        </span>
-      `;
-
-      const syn = data.tier1_verified_anchors?.syntax || {};
-      const tmp = data.tier1_verified_anchors?.temporal || {};
-      const hw = data.tier1_verified_anchors?.handwriting_image || null;
-
-      const kpis = [
-        { label: "Word Count", val: syn.word_cnt, sub: syn.word_cnt !== syn.word_cnt_legacy_raw ? `Legacy raw: ${syn.word_cnt_legacy_raw}` : "Exact match" },
-        { label: "Apostrophes", val: syn.apostrophe_cnt, sub: `Missing: ${syn.has_missing_apo}` },
-        { label: "Warmth / Affect", val: `${syn.warmth_cnt ?? 0} / ${syn.has_affection ?? 0}`, sub: `Hedge: ${syn.has_hedge} · Friction: ${syn.has_friction}` },
-        { label: "Urgency (Cal.)", val: syn.has_urgency, sub: syn.polite_help_filtered ? "Filtered polite 'help'" : `Legacy: ${syn.has_urgency_legacy}` },
-        { label: "Excl / Quest", val: `${syn.excl_cnt} / ${syn.quest_cnt}`, sub: `Modals: ${syn.modal_softener_cnt} · Ifs: ${syn.conditional_if_cnt}` },
-        { label: "1PS / 2P Ratio", val: `${(syn.ratio_1ps * 100).toFixed(1)}% / ${(syn.ratio_2p * 100).toFixed(1)}%`, sub: `TTR: ${syn.lexical_ttr}` },
-        { label: "Divergence Idx", val: syn.mindpaper_divergence_idx, sub: `Legacy: ${syn.mindpaper_divergence_legacy}` },
-        { label: "Burstiness Bₙ", val: tmp.kim_jo_burstiness ?? "Locked", sub: `Jumps: ${tmp.cross_chat_jumps ?? 0} · 24h R: ${tmp.circular_24h_R ?? "Locked"}` },
-      ];
-
-      if (hw && hw.present) {
-        kpis.push({
-          label: hw.source === "spen_canvas" ? "S-Pen Sheet" : "Handwriting Photo",
-          val: `${hw.width}×${hw.height}`,
-          sub: `Ink: ${hw.ink_coverage_ratio !== null ? (hw.ink_coverage_ratio * 100).toFixed(1) + "%" : "—"} · ${hw.size_kb} KB`,
+      document.querySelectorAll('[data-clear]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.clear;
+          const rec = canvases[key];
+          rec.ctx.clearRect(0, 0, rec.canvas.width, rec.canvas.height);
+          rec.strokes = 0; rec.dist = 0; rec.speeds = [];
+          state.canvasMetrics[key] = null;
+          rec.status.textContent = key === 'write'
+            ? 'Jot a word or two with your stylus or finger'
+            : 'Doodle your mood — speed & strokes tune your picks';
         });
+      });
+
+      function inferMood() {
+        if (state.tab === 'type') {
+          const txt = (document.getElementById('moodText').value || '').toLowerCase();
+          if (/laugh|fun|comedy|silly|cheer/.test(txt)) return { mood: 'laugh', label: 'Typed: looking for laughs' };
+          if (/thrill|grip|dark|crime|twist|mystery|hook/.test(txt)) return { mood: 'gripped', label: 'Typed: craving a hook' };
+          if (/tired|fried|exhaust|long day|drain|sleep|chill/.test(txt)) return { mood: 'exhausted', label: 'Typed: low-battery wind-down' };
+          if (/action|wired|fast|intense|adrenaline/.test(txt)) return { mood: 'wired', label: 'Typed: high-energy mode' };
+          if (/cozy|warm|gentle|comfort|soft/.test(txt)) return { mood: 'cozy', label: 'Typed: cozy comfort mode' };
+          if (/escape|world|sci|fantasy|away/.test(txt)) return { mood: 'escapist', label: 'Typed: pure escapism' };
+          if (/old|classic|familiar|nostalg/.test(txt)) return { mood: 'nostalgic', label: 'Typed: familiar comfort' };
+          if (txt.trim().length > 0) return { mood: state.brain === 'high' ? 'gripped' : 'cozy', label: 'Typed: matched to your energy' };
+        }
+
+        if (state.tab === 'write' || state.tab === 'draw') {
+          const m = state.canvasMetrics[state.tab];
+          if (m && m.dist > 15) {
+            if (m.avgSpeed > 0.65) return { mood: 'wired', label: 'Stroke cadence: high energy & fast' };
+            if (m.avgSpeed > 0.32) return { mood: 'gripped', label: 'Stroke cadence: focused & engaged' };
+            return { mood: 'cozy', label: 'Stroke cadence: calm & unhurried' };
+          }
+        }
+
+        const niceNames = {
+          exhausted: 'Brain fried',
+          laugh: 'Need a laugh',
+          gripped: 'Hook me in',
+          cozy: 'Cozy & warm',
+          wired: 'Wired / intense',
+          escapist: 'Take me away',
+          nostalgic: 'Familiar comfort',
+          restless: 'Restless / edge'
+        };
+        return { mood: state.mood, label: niceNames[state.mood] || 'Tuned to you' };
       }
 
-      document.getElementById("tier1Grid").innerHTML = kpis
-        .map(
-          (k) => `
-          <div class="glass-pill rounded-2xl p-3">
-            <div class="text-[11px] font-medium" style="color: var(--ink-muted);">${escapeHtml(k.label)}</div>
-            <div class="mono-num text-base font-bold mt-0.5">${escapeHtml(k.val)}</div>
-            <div class="mono-num text-[10px] mt-0.5" style="color: var(--ink-muted);">${escapeHtml(k.sub)}</div>
-          </div>`,
-        )
-        .join("");
+      function scoreItem(item, targetMood) {
+        let s = 0;
+        if (item.moods.includes(targetMood)) s += 5;
+        if (item.brain === state.brain) s += 4;
+        else if ((item.brain === 'mid' && (state.brain === 'low' || state.brain === 'high')) || (state.brain === 'mid')) s += 1.5;
+        if (item.format === state.time) s += 4;
+        if (item.company.includes(state.company)) s += 2;
+        s += Math.random() * 1.4;
+        return s;
+      }
 
-      const matchChips = [
-        ...(syn.wa_headers_stripped_cnt > 0
-          ? [`patch: stripped ${syn.wa_headers_stripped_cnt} WhatsApp header(s)`]
-          : []),
-        ...(tmp.window_start_dt
-          ? [`window: ${tmp.window_start_dt.slice(0, 10)} → ${tmp.window_end_dt.slice(0, 10)} (${tmp.span_hours}h)`]
-          : []),
-        ...(syn.warmth_matches || []).slice(0, 5).map((m) => `warmth: "${m}"`),
-        ...(syn.hedge_matches || []).slice(0, 5).map((m) => `hedge: "${m}"`),
-        ...(syn.modal_matches || []).slice(0, 5).map((m) => `modal: "${m}"`),
-        ...(syn.friction_matches || []).slice(0, 5).map((m) => `friction: "${m}"`),
-        ...(syn.polite_help_filtered ? ["patch: polite 'help' excluded from urgency"] : []),
-      ];
-      document.getElementById("tier1Matches").innerHTML = matchChips
-        .map(
-          (c) =>
-            `<span class="mono-num text-[10px] px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-teal);">${escapeHtml(c)}</span>`,
-        )
-        .join("");
+      function generatePicks(isReroll) {
+        const { mood, label } = inferMood();
+        let pool = CATALOG.filter((item) => state.platforms.has(item.platform));
 
-      const audit = data.gate_audit || {};
-      document.getElementById("gateAuditBadge").textContent =
-        `Verified: ${audit.citations_verified ?? 0} · Rejected: ${audit.citations_rejected ?? 0}`;
-      document.getElementById("diagVerified").textContent = String(audit.citations_verified ?? 0);
-      document.getElementById("diagRejected").textContent = String(audit.citations_rejected ?? 0);
-      document.getElementById("diagLocks").textContent = String(audit.sample_locks_triggered ?? 0);
-      document.getElementById("diagShift").textContent = `${(audit.avg_confidence_adjustment ?? 0) >= 0 ? "+" : ""}${audit.avg_confidence_adjustment ?? 0}`;
-      document.getElementById("diagLatency").textContent =
-        typeof data.meta?.elapsed_ms === "number" ? `${(data.meta.elapsed_ms / 1000).toFixed(1)}s` : "—";
+        let fresh = pool.filter((item) => !state.shownTitles.has(item.title));
+        if (fresh.length < 3) {
+          state.shownTitles.clear();
+          fresh = [...pool];
+        }
 
-      const t2 = data.tier2_aligned_subtext || [];
-      document.getElementById("tier2List").innerHTML = t2
-        .map((item) => {
-          const calPct = Math.round((item.calibrated_confidence || 0) * 100);
-          const rawPct = Math.round((item.raw_confidence || 0) * 100);
-          const ceilPct = Math.round((item.confidence_ceiling || 0.88) * 100);
-          const vPills = (item.verified_anchors || [])
-            .map(
-              (a) =>
-                `<span class="mono-num text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(16,185,129,0.12); color: #059669;">✓ ${escapeHtml(a.key)}=${escapeHtml(a.value)}</span>`,
-            )
-            .join("");
-          const rPills = (item.rejected_anchors || [])
-            .map(
-              (a) =>
-                `<span class="mono-num text-[10px] px-2 py-0.5 rounded-full line-through" style="background: var(--danger-bg); color: var(--danger-red);">✕ ${escapeHtml(a.key)} (${escapeHtml(a.reason)})</span>`,
-            )
-            .join("");
+        const ranked = fresh
+          .map((item) => ({ item, score: scoreItem(item, mood) }))
+          .sort((a, b) => b.score - a.score);
 
+        const safeBet = ranked[0].item;
+        const comfortPool = ranked
+          .filter((r) => r.item.title !== safeBet.title)
+          .sort((a, b) => (b.item.comfort + b.score * 0.45) - (a.item.comfort + a.score * 0.45));
+        const comfortWatch = comfortPool[0].item;
+
+        const wildPool = ranked.filter(
+          (r) => r.item.title !== safeBet.title && r.item.title !== comfortWatch.title
+        );
+        const diffPlat = wildPool.find((r) => r.item.platform !== safeBet.platform);
+        const wildcard = (diffPlat || wildPool[Math.min(2, wildPool.length - 1)] || wildPool[0]).item;
+
+        const chosen = [
+          { role: 'The Safe Bet', item: safeBet },
+          { role: 'The Wildcard', item: wildcard },
+          { role: 'The Comfort Watch', item: comfortWatch }
+        ];
+
+        chosen.forEach((c) => state.shownTitles.add(c.item.title));
+        renderPicks(chosen, label, isReroll);
+      }
+
+      function renderPicks(chosen, vibeLabel, isReroll) {
+        const results = document.getElementById('results');
+        const readout = document.getElementById('vibeReadout');
+        const grid = document.getElementById('picksGrid');
+
+        const brainText = { low: 'Switch off', mid: 'Easy watch', high: 'Hook me in' }[state.brain];
+        const timeText = { ep: 'Quick ep', film: 'Full film', series: 'Mini-series' }[state.time];
+        readout.innerHTML = `Tuned for <strong>${vibeLabel}</strong> &middot; ${brainText} &middot; ${timeText}`;
+
+        grid.innerHTML = chosen.map(({ role, item }) => {
+          const plat = PLATFORMS[item.platform];
           return `
-            <article class="glass-pill rounded-2xl p-4 space-y-2.5">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--accent-teal);">${escapeHtml(item.category)}</span>
-                  <h4 class="text-sm font-bold">${escapeHtml(item.title)}</h4>
+            <article class="pick-card" style="--plat-color: ${plat.color};">
+              <div>
+                <div class="pick-top">
+                  <span class="role-tag">${role}</span>
+                  <span class="plat-badge">${plat.name}</span>
                 </div>
-                <div class="text-right mono-num">
-                  <div class="text-sm font-bold" style="color: var(--accent-teal);">${calPct}%</div>
-                  <div class="text-[10px]" style="color: var(--ink-muted);">Raw ${rawPct}% · Max ${ceilPct}%</div>
-                </div>
+                <h2 class="pick-title">${item.title}</h2>
+                <div class="pick-meta">${item.meta}</div>
+                <div class="pick-why">${item.pitch}</div>
               </div>
-              <p class="serif-prose text-sm leading-relaxed">${escapeHtml(item.claim)}</p>
-              <p class="text-xs" style="color: var(--ink-muted);">${escapeHtml(item.reasoning)}</p>
-              <div class="meter-track">
-                <div class="meter-fill" style="width: ${calPct}%; background: linear-gradient(90deg, #0D9488, #2DD4BF);"></div>
-                <div class="cap-marker" style="left: ${ceilPct}%;" title="Tier 2 ceiling"></div>
-              </div>
-              <div class="flex flex-wrap gap-1.5 pt-0.5">${vPills}${rPills}</div>
-            </article>`;
-        })
-        .join("");
+              <a class="open-btn" href="${plat.url(item.title)}" target="_blank" rel="noopener">
+                Open on ${plat.name} &rarr;
+              </a>
+            </article>
+          `;
+        }).join('');
 
-      const t3 = data.tier3_capped_extrapolations || [];
-      document.getElementById("tier3List").innerHTML = t3
-        .map((item) => {
-          const calPct = Math.round((item.calibrated_confidence || 0) * 100);
-          const rawPct = Math.round((item.raw_confidence || 0) * 100);
-          const capPct = Math.round((item.hard_ceiling || 0.55) * 100);
-          return `
-            <article class="glass-pill rounded-2xl p-4 space-y-2">
-              <div class="flex items-start justify-between gap-2">
-                <span class="text-xs font-bold">${escapeHtml(item.dimension)}</span>
-                <span class="mono-num text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0"
-                      style="background: var(--warn-bg); color: var(--warn-amber);">
-                  ${item.was_capped ? `CAPPED ${capPct}%` : `${calPct}% (CAP ${capPct}%)`}
-                </span>
-              </div>
-              <p class="serif-prose text-sm leading-snug">${escapeHtml(item.hypothesis)}</p>
-              <p class="text-xs" style="color: var(--ink-muted);">${escapeHtml(item.rationale)}</p>
-              <div class="meter-track">
-                <div class="meter-fill" style="width: ${calPct}%; background: #F59E0B;"></div>
-                <div class="cap-marker" style="left: ${capPct}%;" title="Hard coupling ceiling ${capPct}%"></div>
-              </div>
-              <div class="mono-num text-[10px]" style="color: var(--ink-muted);">
-                Coupling: ${escapeHtml(item.coupling_type)} · Raw LLM ${rawPct}% → Gate ${calPct}%
-              </div>
-            </article>`;
-        })
-        .join("");
-
-      sec.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    // Button Handlers
-    document.getElementById("runSingleBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("runSingleBtn");
-      const label = document.getElementById("runSingleLabel");
-      const text = messageInput.value.trim();
-      const kinematics = document.getElementById("attachInkToggle").checked ? getKinematicsPayload() : null;
-      const handwritingImage = document.getElementById("attachPhotoToggle").checked ? loadedHandwritingPhoto : null;
-
-      if (!text && !kinematics && !handwritingImage) {
-        showError("Write or paste a message on the sheet (or fuse S-Pen ink / a handwriting photo) before running.");
-        return;
+        results.classList.add('show');
+        if (!isReroll) {
+          results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
-      btn.disabled = true;
-      label.textContent = "Calibrating...";
-      try {
-        const { fnName, data } = await callEdgeFunction(
-          {
-            mode: text ? "single" : handwritingImage ? "handwriting" : "kinematic",
-            text,
-            kinematics,
-            handwritingImage,
-            runLlm: document.getElementById("runLlmToggle").checked,
-          },
-          "Running 3-Tier Syntax Calibration...",
-        );
-        renderResults(fnName, data);
-      } catch (err) {
-        if (err.name === "AbortError") showError("Calibration cancelled.");
-        else showError(`Edge Function error: ${err.message}`);
-      } finally {
-        btn.disabled = false;
-        label.textContent = "Run 3-Tier Calibration";
-      }
-    });
-
-    document.getElementById("transcribeInkSheetBtn").addEventListener("click", async () => {
-      const inkImg = exportInkSheetAsImage();
-      if (!inkImg) return;
-      const btn = document.getElementById("transcribeInkSheetBtn");
-      btn.disabled = true;
-      btn.textContent = "Transcribing & Calibrating...";
-      try {
-        const { fnName, data } = await callEdgeFunction(
-          {
-            mode: "handwriting",
-            text: "",
-            kinematics: getKinematicsPayload(),
-            handwritingImage: inkImg,
-            runLlm: document.getElementById("runLlmToggle").checked,
-          },
-          "Sending S-Pen Sheet + Kinematics to Gemini Vision...",
-        );
-        renderResults(fnName, data);
-      } catch (err) {
-        if (err.name === "AbortError") showError("S-Pen sheet calibration cancelled.");
-        else showError(`S-Pen sheet calibration failed: ${err.message}`);
-      } finally {
-        btn.disabled = inkState.strokeHistory.length === 0;
-        btn.textContent = "Transcribe & Calibrate S-Pen Sheet";
-      }
-    });
-
-    document.getElementById("runHandwritingNowBtn").addEventListener("click", async () => {
-      if (!loadedHandwritingPhoto) return;
-      const btn = document.getElementById("runHandwritingNowBtn");
-      btn.disabled = true;
-      btn.textContent = "Analyzing Photo...";
-      try {
-        const { fnName, data } = await callEdgeFunction(
-          {
-            mode: "handwriting",
-            text: "",
-            kinematics: getKinematicsPayload(),
-            handwritingImage: loadedHandwritingPhoto,
-            runLlm: document.getElementById("runLlmToggle").checked,
-          },
-          "Running Multimodal Handwriting Vision Calibration...",
-        );
-        renderResults(fnName, data);
-      } catch (err) {
-        if (err.name === "AbortError") showError("Photo calibration cancelled.");
-        else showError(`Handwriting calibration failed: ${err.message}`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Calibrate Handwriting Photo Now";
-      }
-    });
-
-    document.getElementById("runStreamBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("runStreamBtn");
-      const limit = parseInt(document.getElementById("windowLimitSelect").value, 10) || 400;
-      btn.disabled = true;
-      btn.textContent = "Calibrating Stream...";
-      try {
-        const { fnName, data } = await callEdgeFunction(
-          {
-            mode: "stream",
-            sender: activeSender || undefined,
-            windowLimit: limit,
-            messages: alignedStreamWindow,
-            runLlm: document.getElementById("runLlmToggle").checked,
-          },
-          `Calibrating Aligned Stream (${alignedStreamWindow.length} msgs)...`,
-        );
-        renderResults(fnName, data);
-      } catch (err) {
-        if (err.name === "AbortError") showError("Stream calibration cancelled.");
-        else showError(`Stream calibration failed: ${err.message}`);
-      } finally {
-        btn.disabled = alignedStreamWindow.length === 0;
-        btn.textContent = "Calibrate Aligned Stream";
-      }
-    });
-
-    // Transcription & Copy Helpers
-    document.getElementById("sendTranscriptionToSheetBtn").addEventListener("click", () => {
-      const txt = document.getElementById("transcriptionText").textContent;
-      if (!txt) return;
-      messageInput.value = txt;
-      updateWordCounter();
-      switchMode("single");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    document.getElementById("copyTranscriptionBtn").addEventListener("click", async () => {
-      const txt = document.getElementById("transcriptionText").textContent;
-      if (!txt) return;
-      await navigator.clipboard.writeText(txt);
-      const b = document.getElementById("copyTranscriptionBtn");
-      b.textContent = "Copied";
-      setTimeout(() => (b.textContent = "Copy"), 1400);
-    });
-
-    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
-      if (!lastResponseJson) return;
-      await navigator.clipboard.writeText(JSON.stringify(lastResponseJson, null, 2));
-      const b = document.getElementById("copyJsonBtn");
-      b.textContent = "Copied";
-      setTimeout(() => (b.textContent = "Copy JSON"), 1400);
-    });
-
-    document.getElementById("copyReplyBtn").addEventListener("click", async () => {
-      const txt = document.getElementById("suggestedReplyText").textContent;
-      if (!txt) return;
-      await navigator.clipboard.writeText(txt);
-      const b = document.getElementById("copyReplyBtn");
-      b.textContent = "Copied";
-      setTimeout(() => (b.textContent = "Copy Reply"), 1400);
-    });
+      document.getElementById('findBtn').addEventListener('click', () => generatePicks(false));
+      document.getElementById('rerollBtn').addEventListener('click', () => generatePicks(true));
+    })();
   </script>
 </body>
 </html>
