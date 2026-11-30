@@ -1,1043 +1,3375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#F4F8FC" />
-  <title>WatchCue — 3 Picks. Zero Scroll.</title>
-  <meta name="description" content="Express your mood, pick your streaming services, and get 3 sharp picks across Netflix, Prime Video, and BBC iPlayer." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F97316'/%3E%3Cstop offset='100%25' stop-color='%23EF4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpolygon points='25,19 48,32 25,45' fill='%23FFFFFF'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #F3F7FC;
-      --g1: rgba(56, 189, 248, 0.20);
-      --g2: rgba(249, 115, 22, 0.14);
-      --g3: rgba(168, 85, 247, 0.14);
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-strong: rgba(255, 255, 255, 0.95);
-      --border: rgba(15, 23, 42, 0.09);
-      --text: #0F172A;
-      --muted: #475569;
-      --pill: rgba(15, 23, 42, 0.05);
-      --accent: #0EA5E9;
-      --accent-2: #F97316;
-      --shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
-      --canvas-bg: rgba(248, 250, 252, 0.9);
-      --netflix: #E50914;
-      --prime: #00A8E1;
-      --iplayer: #FF4C98;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta id="themeColorMeta" name="theme-color" content="#0B0B0B" />
+<link rel="preconnect" href="https://itunes.apple.com" crossorigin />
+<link rel="preconnect" href="https://api.tvmaze.com" crossorigin />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="WatchCue" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<title>WatchCue — 3 Picks. Zero Scroll.</title>
+<style>
+:root {
+  --bg-1: #0B0B0B;
+  --bg-2: #121214;
+  --card: rgba(20, 20, 22, 0.94);
+  --card-elevated: rgba(28, 28, 32, 0.96);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #FFFFFF;
+  --text-soft: #E5E5E5;
+  --muted: #A3A3A3;
+  --crimson: #E50914;
+  --crimson-deep: #B20710;
+  --crimson-glow: rgba(229, 9, 20, 0.28);
+  --prime: #00A8E1;
+  --iplayer: #FF4C98;
+  --gold: #F59E0B;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
+  --radius: 22px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
 
-    [data-theme="dark"] {
-      --bg: #08090C;
-      --g1: rgba(45, 212, 191, 0.14);
-      --g2: rgba(249, 115, 22, 0.12);
-      --g3: rgba(139, 92, 246, 0.13);
-      --surface: rgba(18, 22, 29, 0.78);
-      --surface-strong: rgba(24, 30, 40, 0.94);
-      --border: rgba(255, 255, 255, 0.10);
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --pill: rgba(255, 255, 255, 0.07);
-      --accent: #2DD4BF;
-      --accent-2: #FB923C;
-      --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-      --canvas-bg: rgba(11, 15, 20, 0.85);
-    }
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  width: 100%;
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 14% 6%, rgba(229, 9, 20, 0.16), transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(178, 7, 16, 0.12), transparent 44%),
+    radial-gradient(circle at 50% 92%, rgba(30, 41, 59, 0.22), transparent 48%),
+    linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  background-attachment: fixed;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
+}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 10% 8%, var(--g1), transparent 42%),
-        radial-gradient(circle at 90% 12%, var(--g2), transparent 40%),
-        radial-gradient(circle at 50% 92%, var(--g3), transparent 46%);
-      background-attachment: fixed;
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
+.hidden { display: none !important; }
 
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 18px 16px 64px;
-    }
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+  user-select: none;
+}
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      margin-bottom: 18px;
-    }
+button:active:not(:disabled) { transform: scale(0.98); }
+button:disabled { opacity: 0.45; cursor: default; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 850;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
+/* STICKY DARK TOPBAR */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(11, 11, 11, 0.88);
+  border-bottom: 1px solid var(--border);
+  padding: calc(8px + var(--safe-top)) 12px 8px;
+}
 
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #F97316, #EF4444);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.25);
-    }
+.topbar-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
 
-    .hdr-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 
-    .mini-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--pill);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 650;
-      text-decoration: none;
-      cursor: pointer;
-    }
+.header-row.with-tabs { margin-bottom: 8px; }
 
-    .hero {
-      text-align: center;
-      padding: 12px 6px 20px;
-    }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
 
-    .hero h1 {
-      font-size: clamp(1.75rem, 5vw, 2.55rem);
-      font-weight: 850;
-      letter-spacing: -0.035em;
-      line-height: 1.1;
-      margin-bottom: 8px;
-    }
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 4px 14px var(--crimson-glow);
+  flex-shrink: 0;
+}
 
-    .hero p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      max-width: 520px;
-      margin: 0 auto;
-    }
+.brand-title {
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--text);
+}
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
+.brand-title span { color: var(--crimson); }
 
-    .section-label {
-      font-size: 0.75rem;
-      font-weight: 750;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
 
-    .platforms {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+.pill-btn {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
 
-    .plat-btn {
-      flex: 1 1 130px;
-      appearance: none;
-      border: 1.5px solid var(--border);
-      background: var(--pill);
-      color: var(--muted);
-      padding: 11px 14px;
-      border-radius: 14px;
-      font-size: 0.9rem;
-      font-weight: 750;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.18s ease;
-    }
+.pill-btn.install-chip {
+  background: rgba(229, 9, 20, 0.16);
+  border-color: rgba(229, 9, 20, 0.5);
+  color: #FCA5A5;
+}
 
-    .plat-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.45;
-    }
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
 
-    .plat-btn.active {
-      color: var(--text);
-      background: var(--surface-strong);
-      transform: translateY(-1px);
-    }
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 750;
+  font-size: 13px;
+  padding: 7px 4px;
+  border-radius: 10px;
+  white-space: nowrap;
+  text-align: center;
+}
 
-    .plat-btn.active .plat-dot { opacity: 1; }
-    .plat-btn[data-platform="netflix"].active { border-color: var(--netflix); box-shadow: 0 6px 18px rgba(229, 9, 20, 0.16); }
-    .plat-btn[data-platform="netflix"].active .plat-dot { background: var(--netflix); }
+.mode-tab.active {
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px var(--crimson-glow);
+}
 
-    .plat-btn[data-platform="prime"].active { border-color: var(--prime); box-shadow: 0 6px 18px rgba(0, 168, 225, 0.18); }
-    .plat-btn[data-platform="prime"].active .plat-dot { background: var(--prime); }
+/* SHARED PAGE SHELL & CARDS */
+.screen-shell {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
 
-    .plat-btn[data-platform="iplayer"].active { border-color: var(--iplayer); box-shadow: 0 6px 18px rgba(255, 76, 152, 0.18); }
-    .plat-btn[data-platform="iplayer"].active .plat-dot { background: var(--iplayer); }
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 12px calc(56px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      background: var(--pill);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-    }
+.card {
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.22s ease;
+}
 
-    .tab-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 6px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    .tab-btn.active {
-      background: var(--surface-strong);
-      color: var(--text);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
+h1 {
+  font-size: clamp(22px, 4.2vw, 29px);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  margin: 0;
+  font-weight: 900;
+}
 
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 850;
+  line-height: 1.25;
+}
 
-    .mood-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+h3 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 800;
+}
 
-    .mood-chip {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--pill);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 650;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
+.subcopy {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.48;
+}
 
-    .mood-chip.active {
-      background: linear-gradient(135deg, #F97316, #EF4444);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
-    }
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FCA5A5;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.4);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
 
-    textarea {
-      width: 100%;
-      min-height: 92px;
-      border-radius: 15px;
-      border: 1px solid var(--border);
-      background: var(--canvas-bg);
-      color: var(--text);
-      padding: 13px 14px;
-      font: inherit;
-      font-size: 0.96rem;
-      resize: vertical;
-      outline: none;
-    }
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  color: #FCA5A5;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
 
-    textarea:focus { border-color: var(--accent); }
+.field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
 
-    .canvas-wrap {
-      position: relative;
-      border-radius: 16px;
-      border: 1px dashed var(--border);
-      background: var(--canvas-bg);
-      overflow: hidden;
-    }
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
-    canvas {
-      display: block;
-      width: 100%;
-      height: 155px;
-      touch-action: none;
-      cursor: crosshair;
-    }
+.field-hint {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
 
-    .canvas-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+/* INPUTS & CONTROLS */
+textarea, select, input[type="text"], input[type="date"] {
+  width: 100%;
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--text);
+  background: #141416;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 12px 14px;
+  outline: none;
+  resize: none;
+  color-scheme: dark;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
 
-    .sliders-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
+textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.18);
+}
 
-    @media (max-width: 700px) {
-      .sliders-grid { grid-template-columns: 1fr; }
-    }
+.clean-input, .clean-select {
+  min-height: 44px;
+  -webkit-appearance: none;
+}
 
-    .seg-group {
-      background: var(--pill);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px;
-    }
+/* BUTTONS */
+.primary-cta {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 20px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 850;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 26px var(--crimson-glow);
+}
 
-    .seg-title {
-      font-size: 0.76rem;
-      font-weight: 750;
-      color: var(--muted);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+.primary-cta:hover:not(:disabled) { filter: brightness(1.08); }
 
-    .seg-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
+.secondary-cta {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  border-radius: 15px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
 
-    .seg-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
+.btn-soft {
+  min-height: 42px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-soft);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
 
-    .seg-btn.active {
-      background: var(--surface-strong);
-      color: var(--text);
-      border-color: var(--border);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
-    }
+.subtle-link {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
 
-    .go-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
+.subtle-link:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
 
-    .go-btn {
-      flex: 1;
-      appearance: none;
-      border: none;
-      border-radius: 16px;
-      padding: 15px 20px;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #fff;
-      background: linear-gradient(135deg, #F97316, #EF4444);
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(239, 68, 68, 0.28);
-      transition: transform 0.14s ease, filter 0.18s ease;
-    }
+/* PLATFORM CHIPS (SETUP & STUDIO) */
+.plat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
 
-    .go-btn:hover { filter: brightness(1.06); }
-    .go-btn:active { transform: scale(0.985); }
+.plat-chip {
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
 
-    #results {
-      display: none;
-      margin-top: 22px;
-      animation: fadeUp 0.25s ease;
-    }
+.plat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.45;
+}
 
-    #results.show { display: block; }
+.plat-chip.active { color: #FFFFFF; background: rgba(255, 255, 255, 0.08); }
+.plat-chip.active .plat-dot { opacity: 1; }
+.plat-chip[data-plat="netflix"].active { border-color: var(--crimson); box-shadow: 0 4px 14px rgba(229, 9, 20, 0.24); }
+.plat-chip[data-plat="netflix"].active .plat-dot { background: var(--crimson); }
+.plat-chip[data-plat="prime"].active { border-color: var(--prime); box-shadow: 0 4px 14px rgba(0, 168, 225, 0.24); }
+.plat-chip[data-plat="prime"].active .plat-dot { background: var(--prime); }
+.plat-chip[data-plat="iplayer"].active { border-color: var(--iplayer); box-shadow: 0 4px 14px rgba(255, 76, 152, 0.24); }
+.plat-chip[data-plat="iplayer"].active .plat-dot { background: var(--iplayer); }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+/* SETUP & CALIBRATION */
+.genre-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-    .results-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+.genre-chip {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+}
 
-    .vibe-readout {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+.genre-chip.selected {
+  border-color: var(--crimson);
+  background: rgba(229, 9, 20, 0.20);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(229, 9, 20, 0.24);
+}
 
-    .vibe-readout strong { color: var(--text); }
+.seg-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
 
-    .reroll-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-strong);
-      color: var(--text);
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 750;
-      cursor: pointer;
-    }
+.seg-row.four {
+  grid-template-columns: repeat(4, 1fr);
+}
 
-    .picks-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
+.seg-btn {
+  min-height: 40px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--muted);
+  padding: 6px 4px;
+}
 
-    @media (max-width: 760px) {
-      .picks-grid { grid-template-columns: 1fr; }
-    }
+.seg-btn.selected {
+  border-color: var(--crimson);
+  background: rgba(229, 9, 20, 0.22);
+  color: #FFFFFF;
+}
 
-    .pick-card {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      position: relative;
-      overflow: hidden;
-    }
+.optional-box {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-    .pick-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: var(--plat-color);
-    }
+.optional-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-soft);
+  text-align: left;
+}
 
-    .pick-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+.optional-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
 
-    .role-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
+.cal-quote {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.48;
+  background: rgba(229, 9, 20, 0.09);
+  border: 1px solid rgba(229, 9, 20, 0.30);
+  border-radius: 16px;
+  padding: 14px;
+}
 
-    .plat-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #fff;
-      background: var(--plat-color);
-      padding: 4px 9px;
-      border-radius: 999px;
-    }
+.cal-textarea { min-height: 84px; }
 
-    .pick-title {
-      font-size: 1.2rem;
-      font-weight: 850;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
+.mic-btn, .paper-mic-btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
 
-    .pick-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
+.mic-btn.live, .paper-mic-btn.live {
+  border-color: var(--crimson);
+  background: rgba(229, 9, 20, 0.24);
+  color: #FFFFFF;
+}
 
-    .pick-why {
-      font-size: 0.88rem;
-      color: var(--text);
-      opacity: 0.92;
-      background: var(--pill);
-      border-radius: 12px;
-      padding: 10px 11px;
-    }
+.mic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--crimson);
+  display: inline-block;
+}
 
-    .open-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 11px 14px;
-      border-radius: 13px;
-      background: var(--plat-color);
-      color: #fff;
-      transition: filter 0.16s ease, transform 0.14s ease;
-    }
+.mic-btn.live .mic-dot, .paper-mic-btn.live .mic-dot {
+  animation: pulse 1s infinite;
+}
 
-    .open-btn:hover { filter: brightness(1.08); }
-    .open-btn:active { transform: scale(0.98); }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.5; }
+}
 
-    footer {
-      margin-top: 34px;
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-  </style>
+.cal-meter {
+  height: 7px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.cal-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #F87171, var(--crimson));
+  transition: width 0.1s linear;
+}
+
+/* CUE STUDIO */
+.prompt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prompt-text {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--text);
+}
+
+.wave-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+.wave-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.wave-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  height: 36px;
+  padding: 2px;
+}
+
+.wave-bar {
+  flex: 1;
+  min-height: 6px;
+  height: 10px;
+  border-radius: 999px;
+  transition: height 0.14s ease;
+}
+
+.paper-textarea {
+  min-height: 122px;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.paper-textarea::placeholder { color: #666666; }
+
+.draw-wrap {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  background: #121215;
+  border: 1.5px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+#inkCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+.draw-watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  text-align: center;
+  color: #6B7280;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cue-actions-card {
+  gap: 14px;
+  padding: 16px 20px;
+}
+
+.cue-tools-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bar-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cheeky-toggle {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cheeky-toggle.active {
+  border-color: var(--gold);
+  background: rgba(245, 158, 11, 0.22);
+  color: #FDE68A;
+}
+
+/* GAMES MODE */
+.games-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.game-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.game-sub {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.vibe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.vibe-tile {
+  position: relative;
+  min-height: 92px;
+  border-radius: 16px;
+  padding: 12px;
+  color: #ffffff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 2.5px solid transparent;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.vibe-tile.selected {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 3px var(--crimson-glow), 0 12px 24px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+}
+
+.vibe-emoji { font-size: 20px; line-height: 1; }
+
+.vibe-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.vibe-tile.selected .vibe-check { display: inline-flex; }
+
+.vibe-name {
+  font-size: 13.5px;
+  font-weight: 850;
+  line-height: 1.2;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.vibe-cap {
+  font-size: 11px;
+  opacity: 0.92;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.pairs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pair-card {
+  aspect-ratio: 1 / 1;
+  border-radius: 15px;
+  border: 1.5px solid var(--border-strong);
+  background: linear-gradient(145deg, #1F1F24 0%, #121215 100%);
+  color: var(--crimson);
+  font-size: 22px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pair-card.flipped {
+  background: #26262C;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+.pair-card.matched {
+  background: rgba(229, 9, 20, 0.18);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+
+.pairs-result {
+  font-size: 13px;
+  font-weight: 750;
+  color: #FCA5A5;
+  background: rgba(229, 9, 20, 0.14);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+/* RESULTS SCREEN */
+.state-banner {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.14), rgba(20, 20, 22, 0.96));
+  border: 1.5px solid rgba(229, 9, 20, 0.38);
+}
+
+.state-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.state-tag {
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+.badge-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.engine-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-strong);
+  color: var(--text-soft);
+}
+
+.input-badge {
+  font-size: 11.5px;
+  font-weight: 750;
+  color: #FCA5A5;
+}
+
+.intent-shift-note {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 750;
+  color: #FCA5A5;
+  background: rgba(229, 9, 20, 0.15);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.intent-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.intent-btn {
+  min-height: 41px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.intent-btn.anchor-intent { grid-column: 1 / -1; }
+
+.intent-btn.active {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-deep) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px var(--crimson-glow);
+}
+
+.install-banner {
+  background: linear-gradient(135deg, rgba(229, 9, 20, 0.18) 0%, rgba(20, 20, 22, 0.96) 100%);
+  border: 1.5px solid rgba(229, 9, 20, 0.42);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+
+.install-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.install-banner-title { font-size: 13.5px; font-weight: 850; color: #FFFFFF; }
+.install-banner-sub { font-size: 12px; color: var(--muted); }
+
+.install-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.install-go-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 850;
+}
+
+.install-dismiss-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pick-card {
+  background: var(--card-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.pick-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3.5px;
+  background: var(--plat-color);
+}
+
+.pick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.role-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.role-badge {
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.10);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.plat-badge {
+  font-size: 11px;
+  font-weight: 850;
+  color: #FFFFFF;
+  background: var(--plat-color);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.fit-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.show-main-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.poster-wrap {
+  width: 64px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #141418;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.poster-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.show-info { min-width: 0; flex: 1; }
+.show-title { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.22; }
+.show-meta { margin: 3px 0 0; font-size: 13px; font-weight: 650; color: var(--muted); }
+.show-pitch { margin: 6px 0 0; font-size: 13.5px; color: var(--text-soft); line-height: 1.42; }
+
+.watch-open-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--plat-color);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 850;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.watch-open-btn:hover { filter: brightness(1.08); }
+
+.pick-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.star-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.star-btn {
+  font-size: 22px;
+  line-height: 1;
+  padding: 2px 3px;
+  color: #404040;
+}
+
+.star-btn.lit { color: var(--gold); }
+
+.swap-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12.5px;
+  font-weight: 750;
+  color: var(--text-soft);
+}
+
+.queue-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.queue-toggle {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 850;
+  color: var(--text);
+  text-align: left;
+}
+
+.queue-body {
+  border-top: 1px solid var(--border);
+  padding: 10px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.queue-top-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+}
+
+.queue-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 2px;
+  border-top: 1px solid var(--border);
+}
+
+.queue-num {
+  width: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.queue-info { flex: 1; min-width: 0; }
+.queue-title { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.queue-go {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--plat-color);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 850;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.utility-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+}
+
+.util-btn {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.util-btn.accent {
+  background: rgba(229, 9, 20, 0.16);
+  border-color: rgba(229, 9, 20, 0.42);
+  color: #FFFFFF;
+}
+
+.fb-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.fb-chip {
+  min-height: 40px;
+  border-radius: 13px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--text-soft);
+}
+
+.fb-chip.selected {
+  border-color: var(--crimson);
+  background: rgba(229, 9, 20, 0.22);
+  color: #FFFFFF;
+}
+
+.fb-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.fb-input {
+  flex: 1;
+  min-height: 42px;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
+.fb-send {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.dev-drawer {
+  border-radius: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  background: #141418;
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #D4D4D8;
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* MODAL & TOAST */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 22px;
+  background: #18181B;
+  border: 1px solid var(--border-strong);
+  padding: 18px 18px calc(18px + var(--safe-bottom));
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-title { margin: 0; font-size: 17px; font-weight: 850; color: #FFFFFF; }
+
+.modal-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(18px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 98;
+  background: #1F1F24;
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  max-width: 92vw;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .mode-tab { font-size: 12.5px; padding: 7px 2px; }
+  .utility-row { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <span class="brand-icon">&#9654;</span>
-        <span>WatchCue</span>
-      </div>
-      <div class="hdr-right">
-        <a class="mini-btn" href="https://vibecheck-hq.github.io/Choice/">Choice Hub</a>
-        <button class="mini-btn" id="themeBtn" type="button">Dark</button>
-      </div>
-    </header>
 
-    <section class="hero">
-      <h1>Kill the 40-minute scroll.</h1>
-      <p>Pick your apps, show how your head feels right now, and get 3 sharp picks — nothing else.</p>
-    </section>
-
-    <section class="panel">
-      <div class="section-label">
-        <span>1. Your streaming apps</span>
-        <span id="platCount">3 active</span>
+<!-- STEP 1: PROFILE SETUP -->
+<section id="setupScreen" class="screen-shell hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <div class="brand">
+          <img src="./icon-192.png" alt="WatchCue" class="brand-icon" />
+          <div class="brand-title">Watch<span>Cue</span></div>
+        </div>
+        <button id="cancelSetupBtn" type="button" class="pill-btn hidden">Close</button>
       </div>
-      <div class="platforms">
-        <button class="plat-btn active" type="button" data-platform="netflix">
-          <span class="plat-dot"></span> Netflix
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <span class="step-pill">Step 1 of 2 · Private &amp; Instant</span>
+      <h1>Set Up WatchCue</h1>
+      <p class="subcopy">Pick your streaming apps and 2 to 4 favourite vibes. Everything runs directly on your device.</p>
+
+      <div class="field-block">
+        <div class="field-label">
+          <span>Your streaming apps</span>
+          <span id="setupPlatCount" class="field-hint">3 active</span>
+        </div>
+        <div id="setupPlatRow" class="plat-row">
+          <button type="button" data-plat="netflix" class="plat-chip active"><span class="plat-dot"></span>Netflix</button>
+          <button type="button" data-plat="prime" class="plat-chip active"><span class="plat-dot"></span>Prime Video</button>
+          <button type="button" data-plat="iplayer" class="plat-chip active"><span class="plat-dot"></span>BBC iPlayer</button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="field-label">
+          <span>Pick 2 to 4 favourite genres</span>
+          <span id="genreCountLabel" class="field-hint">0 / 4</span>
+        </div>
+        <div id="genreChipGrid" class="genre-grid"></div>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label" for="dobInput">
+          <span>Date of birth</span>
+          <span class="field-hint">Daily rhythm &amp; nostalgia era</span>
+        </label>
+        <input id="dobInput" type="date" class="clean-input" />
+      </div>
+
+      <div class="field-block">
+        <div class="field-label"><span>Gender</span></div>
+        <div id="genderRow" class="seg-row">
+          <button type="button" data-gender="female" class="seg-btn">Female</button>
+          <button type="button" data-gender="male" class="seg-btn">Male</button>
+          <button type="button" data-gender="neutral" class="seg-btn">Neutral</button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="field-label">
+          <span>Writing hand</span>
+          <span class="field-hint">Tunes stylus &amp; touch strokes</span>
+        </div>
+        <div id="handRow" class="seg-row">
+          <button type="button" data-hand="right" class="seg-btn">Right</button>
+          <button type="button" data-hand="left" class="seg-btn">Left</button>
+          <button type="button" data-hand="both" class="seg-btn">Both</button>
+        </div>
+      </div>
+
+      <div class="optional-box">
+        <button id="toggleOptBtn" type="button" class="optional-toggle">
+          <span>Optional: Watching habits (100% optional)</span>
+          <span id="optArrow">▾</span>
         </button>
-        <button class="plat-btn active" type="button" data-platform="prime">
-          <span class="plat-dot"></span> Prime Video
-        </button>
-        <button class="plat-btn active" type="button" data-platform="iplayer">
-          <span class="plat-dot"></span> BBC iPlayer
-        </button>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="section-label">
-        <span>2. How's your headspace?</span>
-        <span id="captureHint">Tap a mood</span>
-      </div>
-
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-tab="tap">Quick Tap</button>
-        <button class="tab-btn" type="button" data-tab="type">Type</button>
-        <button class="tab-btn" type="button" data-tab="write">Write</button>
-        <button class="tab-btn" type="button" data-tab="draw">Draw</button>
-      </div>
-
-      <div class="tab-pane active" id="pane-tap">
-        <div class="mood-grid">
-          <button class="mood-chip active" type="button" data-mood="exhausted">Brain fried</button>
-          <button class="mood-chip" type="button" data-mood="laugh">Need a laugh</button>
-          <button class="mood-chip" type="button" data-mood="gripped">Hook me in</button>
-          <button class="mood-chip" type="button" data-mood="cozy">Cozy &amp; warm</button>
-          <button class="mood-chip" type="button" data-mood="wired">Wired / intense</button>
-          <button class="mood-chip" type="button" data-mood="escapist">Take me away</button>
-          <button class="mood-chip" type="button" data-mood="nostalgic">Familiar comfort</button>
-          <button class="mood-chip" type="button" data-mood="restless">Restless / edge</button>
-        </div>
-      </div>
-
-      <div class="tab-pane" id="pane-type">
-        <textarea id="moodText" placeholder="e.g. Long day, zero brainpower, just want something funny or weirdly gripping..."></textarea>
-      </div>
-
-      <div class="tab-pane" id="pane-write">
-        <div class="canvas-wrap">
-          <canvas id="writeCanvas"></canvas>
-          <div class="canvas-bar">
-            <span id="writeStatus">Jot a word or two with your stylus or finger</span>
-            <button class="mini-btn" type="button" data-clear="write">Clear</button>
+        <div id="optBody" class="optional-body hidden">
+          <div class="field-block">
+            <label class="field-label" for="companySelect"><span>Usual sofa setup</span></label>
+            <select id="companySelect" class="clean-select">
+              <option value="solo">Solo watching</option>
+              <option value="partner">With a partner</option>
+              <option value="group">Friends / group night</option>
+            </select>
+          </div>
+          <div class="field-block">
+            <label class="field-label" for="chronoSelect"><span>Natural daily energy</span></label>
+            <select id="chronoSelect" class="clean-select">
+              <option value="balanced">Balanced</option>
+              <option value="early">Early bird</option>
+              <option value="night">Night owl</option>
+            </select>
           </div>
         </div>
       </div>
 
-      <div class="tab-pane" id="pane-draw">
-        <div class="canvas-wrap">
-          <canvas id="drawCanvas"></canvas>
-          <div class="canvas-bar">
-            <span id="drawStatus">Doodle your mood — speed &amp; strokes tune your picks</span>
-            <button class="mini-btn" type="button" data-clear="draw">Clear</button>
-          </div>
-        </div>
-      </div>
-    </section>
+      <div id="profileStatsBox" class="field-hint hidden"></div>
 
-    <section class="panel">
-      <div class="section-label">
-        <span>3. Quick energy check</span>
-        <span>3 taps</span>
-      </div>
-
-      <div class="sliders-grid">
-        <div class="seg-group">
-          <div class="seg-title">Brain Load</div>
-          <div class="seg-row" data-group="brain">
-            <button class="seg-btn active" type="button" data-val="low">Switch off</button>
-            <button class="seg-btn" type="button" data-val="mid">Easy watch</button>
-            <button class="seg-btn" type="button" data-val="high">Hook me in</button>
-          </div>
-        </div>
-
-        <div class="seg-group">
-          <div class="seg-title">Company</div>
-          <div class="seg-row" data-group="company">
-            <button class="seg-btn active" type="button" data-val="solo">Solo</button>
-            <button class="seg-btn" type="button" data-val="partner">Partner</button>
-            <button class="seg-btn" type="button" data-val="group">Group</button>
-          </div>
-        </div>
-
-        <div class="seg-group">
-          <div class="seg-title">Time</div>
-          <div class="seg-row" data-group="time">
-            <button class="seg-btn active" type="button" data-val="ep">Quick ep</button>
-            <button class="seg-btn" type="button" data-val="film">Full film</button>
-            <button class="seg-btn" type="button" data-val="series">Mini-series</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="go-row">
-        <button class="go-btn" id="findBtn" type="button">Give Me 3 Picks &rarr;</button>
-      </div>
-    </section>
-
-    <section id="results" aria-live="polite">
-      <div class="results-head">
-        <div class="vibe-readout" id="vibeReadout"></div>
-        <button class="reroll-btn" id="rerollBtn" type="button">&#8635; Reroll 3</button>
-      </div>
-      <div class="picks-grid" id="picksGrid"></div>
-    </section>
-
-    <footer>
-      WatchCue &middot; Part of the Choice suite &middot; Runs 100% locally on your device
-    </footer>
+      <button id="nextToCalBtn" type="button" class="primary-cta">Continue to Quick Calibration →</button>
+      <button id="skipCalDirectBtn" type="button" class="secondary-cta hidden">Save &amp; Return to WatchCue</button>
+      <button id="resetRatingsBtn" type="button" class="subtle-link hidden">Reset learned ratings</button>
+    </div>
   </div>
+</section>
 
-  <script>
-    (function () {
-      const PLATFORMS = {
-        netflix: { name: 'Netflix', color: '#E50914', url: (q) => `https://www.netflix.com/search?q=${encodeURIComponent(q)}` },
-        prime: { name: 'Prime Video', color: '#00A8E1', url: (q) => `https://www.amazon.co.uk/s?k=${encodeURIComponent(q)}&i=instant-video` },
-        iplayer: { name: 'BBC iPlayer', color: '#FF4C98', url: (q) => `https://www.bbc.co.uk/iplayer/search?q=${encodeURIComponent(q)}` }
-      };
+<!-- STEP 2: CALIBRATION -->
+<section id="calScreen" class="screen-shell hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <div class="brand">
+          <img src="./icon-192.png" alt="WatchCue" class="brand-icon" />
+          <div class="brand-title">Watch<span>Cue</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-      const CATALOG = [
-        { title: "Schitt's Creek", platform: "netflix", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["exhausted","laugh","cozy","nostalgic"], meta: "22m eps · Comedy", comfort: 10, pitch: "Zero-stakes warmth and razor-sharp deadpan jokes that melt a rough day away." },
-        { title: "Derry Girls", platform: "netflix", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","nostalgic","cozy"], meta: "24m eps · Comedy", comfort: 9, pitch: "Relentlessly funny, brisk 24-minute chaos with massive heart." },
-        { title: "Brooklyn Nine-Nine", platform: "netflix", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","cozy"], meta: "22m eps · Comedy", comfort: 10, pitch: "Instant dopamine sitcom you can drop into half-asleep and still laugh out loud." },
-        { title: "The Good Place", platform: "netflix", format: "ep", brain: "mid", company: ["solo","partner","group"], moods: ["laugh","cozy","escapist"], meta: "22m eps · Smart Comedy", comfort: 9, pitch: "Clever, bright, and genuinely surprising without ever feeling heavy." },
-        { title: "Beef", platform: "netflix", format: "ep", brain: "high", company: ["solo","partner"], moods: ["wired","gripped","restless","laugh"], meta: "35m eps · Dark Comedy", comfort: 4, pitch: "A road-rage spark turns into an unhinged, unputdownable spiral." },
-        { title: "The Queen's Gambit", platform: "netflix", format: "series", brain: "mid", company: ["solo","partner"], moods: ["gripped","escapist","cozy"], meta: "7 eps · Prestige Drama", comfort: 7, pitch: "Lush, absorbing storytelling that hooks you cleanly from episode one." },
-        { title: "Black Mirror", platform: "netflix", format: "series", brain: "high", company: ["solo","partner","group"], moods: ["gripped","wired","restless","escapist"], meta: "Anthology · Sci-Fi Thriller", comfort: 3, pitch: "Standalone near-future gut punches that hijack your whole brain." },
-        { title: "Baby Reindeer", platform: "netflix", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","wired","restless"], meta: "7 eps · Thriller Drama", comfort: 2, pitch: "Raw, hypnotic, and impossible to stop watching once it starts." },
-        { title: "Dark", platform: "netflix", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","escapist","restless"], meta: "Series · Sci-Fi Mystery", comfort: 3, pitch: "Mind-bending German puzzle-box thriller for when you want total immersion." },
-        { title: "Stranger Things", platform: "netflix", format: "series", brain: "mid", company: ["solo","partner","group"], moods: ["nostalgic","escapist","gripped"], meta: "Series · 80s Sci-Fi", comfort: 8, pitch: "Big nostalgic adventure energy with instant hooks and crowd-pleasing pace." },
-        { title: "Knives Out", platform: "netflix", format: "film", brain: "mid", company: ["solo","partner","group"], moods: ["laugh","gripped","cozy"], meta: "2h 10m · Whodunit", comfort: 9, pitch: "Cozy manor murder mystery with snappy twists and zero dull minutes." },
-        { title: "Glass Onion", platform: "netflix", format: "film", brain: "mid", company: ["partner","group","solo"], moods: ["laugh","escapist","gripped"], meta: "2h 19m · Mystery Comedy", comfort: 8, pitch: "Sun-drenched island whodunit built for loud reactions and easy fun." },
-        { title: "Superbad", platform: "netflix", format: "film", brain: "low", company: ["group","partner","solo"], moods: ["laugh","nostalgic","exhausted"], meta: "1h 53m · Comedy", comfort: 8, pitch: "Turn-your-brain-off classic comedy that still lands every joke." },
-        { title: "Extraction", platform: "netflix", format: "film", brain: "low", company: ["solo","group"], moods: ["wired","restless","escapist"], meta: "1h 56m · Action", comfort: 5, pitch: "Pure adrenaline stunt-work with zero homework required." },
-        { title: "The Mitchells vs. the Machines", platform: "netflix", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","exhausted","escapist"], meta: "1h 54m · Animated Comedy", comfort: 10, pitch: "Wildly inventive, warm, and genuinely hilarious comfort watch." },
+  <div class="container">
+    <div class="card">
+      <span class="step-pill">Step 2 of 2 · Quick Baseline</span>
+      <h1>Tune to Your Normal Rhythm</h1>
+      <p class="subcopy">Speak or type one ordinary sentence so WatchCue learns your natural pace for tonight.</p>
 
-        { title: "Clarkson's Farm", platform: "prime", format: "series", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","exhausted","escapist"], meta: "45m eps · Reality Doc", comfort: 10, pitch: "Effortlessly funny Cotswolds chaos that feels like a deep exhale." },
-        { title: "Fleabag", platform: "prime", format: "ep", brain: "mid", company: ["solo","partner"], moods: ["laugh","gripped","restless"], meta: "26m eps · Comedy Drama", comfort: 6, pitch: "Wickedly sharp, fast, and disarmingly real in bite-sized episodes." },
-        { title: "The Office (US)", platform: "prime", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","exhausted","nostalgic"], meta: "22m eps · Sitcom", comfort: 10, pitch: "Ultimate low-energy safety blanket with endless rewatchable cringe gold." },
-        { title: "Parks and Recreation", platform: "prime", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","exhausted"], meta: "22m eps · Sitcom", comfort: 10, pitch: "Pure optimism and absurd town-hall comedy when you need good vibes." },
-        { title: "Fallout", platform: "prime", format: "series", brain: "mid", company: ["solo","partner","group"], moods: ["escapist","wired","gripped","laugh"], meta: "8 eps · Sci-Fi Adventure", comfort: 6, pitch: "Darkly funny wasteland world-building that pulls you right out of reality." },
-        { title: "Reacher", platform: "prime", format: "series", brain: "low", company: ["solo","partner"], moods: ["wired","gripped","restless","exhausted"], meta: "8 eps · Action Thriller", comfort: 7, pitch: "Punchy, satisfying old-school justice that demands very little effort." },
-        { title: "The Boys", platform: "prime", format: "series", brain: "high", company: ["solo","partner","group"], moods: ["wired","gripped","restless"], meta: "Series · Satire Action", comfort: 3, pitch: "High-voltage, outrageous anti-superhero ride for restless nights." },
-        { title: "The Night Manager", platform: "prime", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","escapist"], meta: "6 eps · Spy Thriller", comfort: 6, pitch: "Slick, sunlit espionage tension with top-tier British acting." },
-        { title: "Good Omens", platform: "prime", format: "series", brain: "mid", company: ["solo","partner"], moods: ["cozy","laugh","escapist"], meta: "6 eps · Fantasy Comedy", comfort: 9, pitch: "Whimsical apocalypse buddy-comedy with huge charm and easy pacing." },
-        { title: "The Marvelous Mrs. Maisel", platform: "prime", format: "series", brain: "mid", company: ["solo","partner"], moods: ["laugh","cozy","escapist","nostalgic"], meta: "Series · Period Comedy", comfort: 8, pitch: "Fast-talking 1950s New York sparkle that lifts a flat mood fast." },
-        { title: "Palm Springs", platform: "prime", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","escapist","exhausted"], meta: "1h 30m · Sci-Fi Rom-Com", comfort: 9, pitch: "Breezy 90-minute time-loop comedy with zero filler." },
-        { title: "The Grand Tour", platform: "prime", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","cozy","escapist"], meta: "Specials · Motor Adventure", comfort: 9, pitch: "Big-scenery road-trip banter made for switching your brain completely off." },
-        { title: "Everything Everywhere All at Once", platform: "prime", format: "film", brain: "high", company: ["solo","partner","group"], moods: ["wired","escapist","gripped"], meta: "2h 19m · Multiverse", comfort: 5, pitch: "Maximalist, emotional rollercoaster that rewards full attention." },
-        { title: "Road House", platform: "prime", format: "film", brain: "low", company: ["solo","group"], moods: ["wired","restless","exhausted"], meta: "2h 01m · Action", comfort: 6, pitch: "Sun-soaked bar-brawl popcorn movie that knows exactly what it is." },
-        { title: "Sound of Metal", platform: "prime", format: "film", brain: "high", company: ["solo","partner"], moods: ["gripped","restless"], meta: "2h 00m · Drama", comfort: 4, pitch: "Deeply immersive, quiet-fire drama with unforgettable sound design." },
+      <p class="cal-quote">“Today is an ordinary day, I'm just checking in to find something great to watch right now.”</p>
 
-        { title: "Mortimer & Whitehouse: Gone Fishing", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner"], moods: ["cozy","exhausted","nostalgic","laugh"], meta: "30m eps · Gentle Comedy", comfort: 10, pitch: "Like a warm cup of tea by a riverbank — zero stress, gentle laughs." },
-        { title: "Detectorists", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner"], moods: ["cozy","nostalgic","exhausted"], meta: "30m eps · Comedy Drama", comfort: 10, pitch: "Quiet, sunlit British perfection about friendship and slowing down." },
-        { title: "Ghosts", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","exhausted"], meta: "30m eps · Comedy", comfort: 10, pitch: "Warm, silly haunted-house sitcom that works for literally anyone." },
-        { title: "Gavin & Stacey", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","cozy","nostalgic","exhausted"], meta: "30m eps · Classic Sitcom", comfort: 10, pitch: "Instant familiar comfort with quotes you already know by heart." },
-        { title: "This Country", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","nostalgic"], meta: "25m eps · Mockumentary", comfort: 9, pitch: "Bone-dry Cotswolds comedy that hits harder than it has any right to." },
-        { title: "Would I Lie to You?", platform: "iplayer", format: "ep", brain: "low", company: ["solo","partner","group"], moods: ["laugh","exhausted","cozy"], meta: "30m eps · Panel Show", comfort: 9, pitch: "Zero plot to track — just top-tier British bluffing and belly laughs." },
-        { title: "Line of Duty", platform: "iplayer", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","wired","restless"], meta: "6 eps · Police Thriller", comfort: 4, pitch: "Sweaty-palm interview rooms and cliffhangers that devour an evening." },
-        { title: "Peaky Blinders", platform: "iplayer", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","wired","nostalgic","restless"], meta: "6 eps · Crime Drama", comfort: 5, pitch: "Razor-sharp style, thunderous soundtrack, and pure swagger." },
-        { title: "Happy Valley", platform: "iplayer", format: "series", brain: "high", company: ["solo","partner"], moods: ["gripped","restless"], meta: "6 eps · Yorkshire Thriller", comfort: 4, pitch: "Taut, grounded northern drama with powerhouse acting in every scene." },
-        { title: "The Traitors", platform: "iplayer", format: "series", brain: "mid", company: ["partner","group","solo"], moods: ["gripped","wired","laugh"], meta: "Series · Reality Game", comfort: 7, pitch: "Addictive castle backstabbing that turns the sofa into a shouting match." },
-        { title: "Blue Lights", platform: "iplayer", format: "series", brain: "mid", company: ["solo","partner"], moods: ["gripped","restless"], meta: "6 eps · Belfast Drama", comfort: 6, pitch: "Authentic, fast-paced rookie cop drama with real human warmth." },
-        { title: "Planet Earth III", platform: "iplayer", format: "series", brain: "low", company: ["solo","partner","group"], moods: ["cozy","escapist","exhausted"], meta: "60m eps · Nature Doc", comfort: 10, pitch: "Attenborough's voice and jaw-dropping visuals to reset a fried nervous system." },
-        { title: "Sherlock", platform: "iplayer", format: "film", brain: "mid", company: ["solo","partner","group"], moods: ["gripped","escapist","nostalgic"], meta: "90m films · Mystery", comfort: 8, pitch: "Feature-length modern London detective puzzles with snappy pace." },
-        { title: "Wallace & Gromit: The Wrong Trousers", platform: "iplayer", format: "film", brain: "low", company: ["solo","partner","group"], moods: ["cozy","laugh","nostalgic","exhausted"], meta: "30m Classic · Animation", comfort: 10, pitch: "A 30-minute claymation masterpiece that fixes almost any bad mood." },
-        { title: "Louis Theroux: Weird Weekends", platform: "iplayer", format: "film", brain: "mid", company: ["solo","partner","group"], moods: ["escapist","laugh","nostalgic","restless"], meta: "50m docs · Documentary", comfort: 8, pitch: "Deadpan curiosity diving into odd corners of the world — endlessly watchable." }
-      ];
+      <button id="calMicBtn" type="button" class="mic-btn">
+        <span class="mic-dot"></span>
+        <span id="calMicLabel">Tap to Speak Calibration</span>
+      </button>
 
-      const savedPlats = JSON.parse(localStorage.getItem('watchcue-platforms') || '["netflix","prime","iplayer"]');
-      const state = {
-        platforms: new Set(savedPlats.length ? savedPlats : ['netflix', 'prime', 'iplayer']),
-        tab: 'tap',
-        mood: 'exhausted',
-        brain: 'low',
-        company: 'solo',
-        time: 'ep',
-        canvasMetrics: { write: null, draw: null },
-        shownTitles: new Set()
-      };
+      <div class="cal-meter"><div id="calMeterFill" class="cal-meter-fill"></div></div>
 
-      const root = document.documentElement;
-      const themeBtn = document.getElementById('themeBtn');
-      const savedTheme = localStorage.getItem('watchcue-theme') || 'light';
-      function applyTheme(t) {
-        if (t === 'dark') {
-          root.setAttribute('data-theme', 'dark');
-          themeBtn.textContent = 'Light';
-        } else {
-          root.removeAttribute('data-theme');
-          themeBtn.textContent = 'Dark';
+      <textarea id="calTextarea" class="cal-textarea" placeholder="Or type a quick normal sentence here..."></textarea>
+      <div id="calStatus" class="field-hint">Tip: Speaking captures your natural voice cadence + words alongside today's rhythm.</div>
+
+      <button id="finishCalBtn" type="button" class="primary-cta">Lock Baseline &amp; Open WatchCue</button>
+      <button id="skipCalBtn" type="button" class="secondary-cta">Skip Calibration for Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3: MAIN WATCHCUE CUE STUDIO -->
+<main id="paperScreen" class="screen-shell hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row with-tabs">
+        <div class="brand">
+          <img src="./icon-192.png" alt="WatchCue" class="brand-icon" />
+          <div class="brand-title">Watch<span>Cue</span></div>
+        </div>
+        <div class="top-actions">
+          <button id="paperInstallBtn" type="button" class="pill-btn install-chip hidden">Install App</button>
+          <a class="pill-btn" href="https://vibecheck-hq.github.io/Choice/">Choice</a>
+          <button id="openProfileBtn" type="button" class="pill-btn">Profile</button>
+        </div>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button id="tabType" type="button" class="mode-tab active">Type</button>
+        <button id="tabWrite" type="button" class="mode-tab">Write</button>
+        <button id="tabDraw" type="button" class="mode-tab">Draw</button>
+        <button id="tabGames" type="button" class="mode-tab">Games</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="cueCard" class="card">
+      <div class="prompt-head">
+        <h2 id="promptText" class="prompt-text"></h2>
+        <button id="nextPromptBtn" type="button" class="pill-btn">↻ Prompt</button>
+      </div>
+
+      <div id="typeWrap" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="wave-box">
+          <div class="wave-head">
+            <span>Live Rhythm Waveform</span>
+            <span id="cadenceBadge" class="chip">Listening...</span>
+          </div>
+          <div id="waveBars" class="wave-bars"></div>
+        </div>
+        <label class="field-label" for="paperTextarea">How's your headspace tonight?</label>
+        <textarea id="paperTextarea" class="paper-textarea" placeholder="e.g. Brain fried after a long day, want something sharp and funny without heavy plot..." autocomplete="off" spellcheck="true"></textarea>
+      </div>
+
+      <div id="drawWrap" class="draw-wrap hidden">
+        <canvas id="inkCanvas"></canvas>
+        <div id="drawWatermark" class="draw-watermark">Write naturally with your finger or S-Pen...</div>
+      </div>
+    </div>
+
+    <div id="gamesWrap" class="games-wrap hidden">
+      <div class="card">
+        <div class="game-head">
+          <h3>🎨 Pick Your Visual Vibe</h3>
+          <span id="vibeCountPill" class="chip">0 / 2 picked</span>
+        </div>
+        <p class="game-sub">Tap 1 or 2 scenes that match what you want to step into tonight</p>
+        <div id="vibeGrid" class="vibe-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="game-head">
+          <h3>⚡ Match the Pairs</h3>
+          <button id="resetPairsBtn" type="button" class="swap-btn">↻ New Grid</button>
+        </div>
+        <p class="game-sub">Quick 6-pair memory check — measures your reaction pace &amp; mental fatigue</p>
+        <div id="pairsGrid" class="pairs-grid"></div>
+        <div id="pairsResultBox" class="pairs-result hidden"></div>
+      </div>
+    </div>
+
+    <div class="card cue-actions-card">
+      <div class="field-block">
+        <div class="field-label">
+          <span>Streaming Services</span>
+          <span id="studioPlatCount" class="field-hint">3 active</span>
+        </div>
+        <div id="studioPlatRow" class="plat-row">
+          <button type="button" data-plat="netflix" class="plat-chip active"><span class="plat-dot"></span>Netflix</button>
+          <button type="button" data-plat="prime" class="plat-chip active"><span class="plat-dot"></span>Prime Video</button>
+          <button type="button" data-plat="iplayer" class="plat-chip active"><span class="plat-dot"></span>BBC iPlayer</button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <div class="field-label"><span>Format</span></div>
+        <div id="formatRow" class="seg-row four">
+          <button type="button" data-fmt="any" class="seg-btn selected">Any</button>
+          <button type="button" data-fmt="ep" class="seg-btn">Quick Ep</button>
+          <button type="button" data-fmt="film" class="seg-btn">Film</button>
+          <button type="button" data-fmt="series" class="seg-btn">Series</button>
+        </div>
+      </div>
+
+      <div class="cue-tools-row">
+        <div class="bar-left">
+          <button id="paperMicBtn" type="button" class="paper-mic-btn" title="Speak your thoughts">
+            <span class="mic-dot"></span>
+            <span id="paperMicLabel">Speak</span>
+          </button>
+          <button id="cheekyToggleBtn" type="button" class="cheeky-toggle hidden" title="Cheeky comedy mode">😜 Silly</button>
+          <button id="undoPaperBtn" type="button" class="btn-soft hidden">↶ Undo</button>
+        </div>
+        <button id="clearPaperBtn" type="button" class="subtle-link">Clear</button>
+      </div>
+      <button id="analyzeBtn" type="button" class="primary-cta">Give Me 3 Sharp Picks →</button>
+    </div>
+  </div>
+</main>
+
+<!-- STEP 4: RESULTS SCREEN -->
+<section id="resultsScreen" class="screen-shell hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="header-row">
+        <div class="brand">
+          <img src="./icon-192.png" alt="WatchCue" class="brand-icon" />
+          <div class="brand-title">Watch<span>Cue</span></div>
+        </div>
+        <div class="top-actions">
+          <button id="backToPaperBtn" type="button" class="pill-btn">← New Cue</button>
+          <button id="resProfileBtn" type="button" class="pill-btn">Profile</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="card state-banner">
+      <div class="state-row">
+        <span id="stateTag" class="state-tag">—</span>
+        <span class="badge-cluster">
+          <span class="engine-pill">⚡ Instant Engine</span>
+          <span id="inputBadge" class="input-badge">—</span>
+        </span>
+      </div>
+      <h2 id="stateHeading">—</h2>
+      <span id="intentShiftNote" class="intent-shift-note hidden"></span>
+      <p id="stateDesc" class="subcopy" style="color:var(--text-soft);">—</p>
+
+      <div id="intentRow" class="intent-row">
+        <button type="button" data-intent="current" class="intent-btn anchor-intent">Current Mood</button>
+        <button type="button" data-intent="calm" class="intent-btn">Switch Off</button>
+        <button type="button" data-intent="focus" class="intent-btn">Hook Me In</button>
+        <button type="button" data-intent="lift" class="intent-btn">Make Me Laugh</button>
+        <button type="button" data-intent="hype_drive" class="intent-btn">⚡ Adrenaline</button>
+        <button type="button" data-intent="let_it_out" class="intent-btn">🔥 Dark &amp; Gritty</button>
+        <button type="button" data-intent="nostalgia" class="intent-btn">🎞 Throwback</button>
+      </div>
+    </div>
+
+    <div id="installBanner" class="install-banner hidden">
+      <div class="install-banner-text">
+        <span class="install-banner-title">Install WatchCue on Home Screen</span>
+        <span class="install-banner-sub">One tap — fullscreen launch &amp; instant offline picks</span>
+      </div>
+      <div class="install-banner-actions">
+        <button id="bannerInstallBtn" type="button" class="install-go-btn">Install</button>
+        <button id="dismissInstallBtn" type="button" class="install-dismiss-btn" aria-label="Dismiss install banner">✕</button>
+      </div>
+    </div>
+
+    <div class="section-eyebrow">
+      <span>Your 3 Picks · Zero Scroll</span>
+      <span id="picksSubLabel">Matched to your apps</span>
+    </div>
+
+    <div id="picksList" class="picks-list"></div>
+
+    <div class="card queue-card">
+      <button id="queueToggleBtn" type="button" class="queue-toggle">
+        <span>🎬 Full 9-Pick Watch Queue</span>
+        <span id="queueArrow">▾</span>
+      </button>
+      <div id="queueBody" class="queue-body hidden">
+        <div class="queue-top-actions">
+          <span class="field-hint">Ranked across your active apps</span>
+          <button id="copyQueueBtn" type="button" class="swap-btn">📋 Copy List</button>
+        </div>
+        <div id="queueList"></div>
+      </div>
+    </div>
+
+    <div class="utility-row">
+      <button id="rerollAllBtn" type="button" class="util-btn accent">↻ Reroll All 3</button>
+      <button id="shareBtn" type="button" class="util-btn">↗ Share Picks</button>
+    </div>
+
+    <div class="card">
+      <div>
+        <h3>Help dial in your future picks</h3>
+        <p class="subcopy" style="font-size:13px;">Saves privately on your device to tune WatchCue for you</p>
+      </div>
+      <div id="fbChips" class="fb-chips">
+        <button type="button" data-fb="spot_on" class="fb-chip">Spot on</button>
+        <button type="button" data-fb="close" class="fb-chip">Pretty close</button>
+        <button type="button" data-fb="off" class="fb-chip">Way off</button>
+      </div>
+      <div class="fb-input-row">
+        <input id="fbNoteInput" type="text" class="fb-input" placeholder="Optional note (e.g. wanted shorter episodes)..." />
+        <button id="fbSendBtn" type="button" class="fb-send">Save Note</button>
+      </div>
+    </div>
+
+    <div id="devDrawer" class="dev-drawer hidden"></div>
+  </div>
+</section>
+
+<div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3 id="installModalTitle" class="modal-title">Install WatchCue</h3>
+      <button id="closeInstallModalBtn" type="button" class="subtle-link">Done</button>
+    </div>
+    <ol id="installModalSteps" class="modal-steps"></ol>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 0. SERVICE WORKER */
+  let swActiveVersion = "none", swRefreshing = false;
+  function querySwVersion(worker) {
+    if (!worker || typeof MessageChannel === "undefined") return;
+    try {
+      const ch = new MessageChannel();
+      ch.port1.onmessage = e => {
+        if (e.data && e.data.version) {
+          swActiveVersion = `${e.data.version} (${e.data.cache})`;
+          if (typeof updateDevDrawer === "function") updateDevDrawer();
         }
-        localStorage.setItem('watchcue-theme', t);
-      }
-      applyTheme(savedTheme);
-      themeBtn.addEventListener('click', () => {
-        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      });
-
-      const platBtns = document.querySelectorAll('.plat-btn');
-      const platCount = document.getElementById('platCount');
-      function syncPlatforms() {
-        platBtns.forEach((btn) => {
-          btn.classList.toggle('active', state.platforms.has(btn.dataset.platform));
-        });
-        platCount.textContent = `${state.platforms.size} active`;
-        localStorage.setItem('watchcue-platforms', JSON.stringify([...state.platforms]));
-      }
-      syncPlatforms();
-
-      platBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = btn.dataset.platform;
-          if (state.platforms.has(p)) {
-            if (state.platforms.size === 1) return;
-            state.platforms.delete(p);
-          } else {
-            state.platforms.add(p);
-          }
-          state.shownTitles.clear();
-          syncPlatforms();
-        });
-      });
-
-      const hints = {
-        tap: 'Tap a mood',
-        type: 'Describe your vibe in a sentence',
-        write: 'Stylus or finger handwriting',
-        draw: 'Doodle your current energy'
       };
-      const captureHint = document.getElementById('captureHint');
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.tab = btn.dataset.tab;
-          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-          document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById(`pane-${state.tab}`).classList.add('active');
-          captureHint.textContent = hints[state.tab];
-          if (state.tab === 'write') resizeCanvas('write');
-          if (state.tab === 'draw') resizeCanvas('draw');
-        });
-      });
+      worker.postMessage({ type: "GET_VERSION" }, [ch.port2]);
+    } catch {}
+  }
 
-      document.querySelectorAll('.mood-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('.mood-chip').forEach((c) => c.classList.remove('active'));
-          chip.classList.add('active');
-          state.mood = chip.dataset.mood;
-          state.shownTitles.clear();
-        });
-      });
-
-      document.querySelectorAll('.seg-row').forEach((row) => {
-        const group = row.dataset.group;
-        row.querySelectorAll('.seg-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            row.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            state[group] = btn.dataset.val;
-            state.shownTitles.clear();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    if (navigator.serviceWorker.controller) querySwVersion(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (navigator.serviceWorker.controller) querySwVersion(navigator.serviceWorker.controller);
+      if (!hadController || swRefreshing) return;
+      if (document.getElementById("paperTextarea")?.value?.trim().length > 0) return;
+      swRefreshing = true;
+      window.location.reload();
+    });
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(reg => {
+        if (reg.active) querySwVersion(reg.active);
+        reg.update().catch(() => {});
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              nw.postMessage({ type: 'SKIP_WAITING' });
+            }
           });
         });
-      });
+      }).catch(() => {});
+    });
+  }
 
-      const canvases = {};
-      function setupCanvas(key, canvasId, statusId) {
-        const canvas = document.getElementById(canvasId);
-        const status = document.getElementById(statusId);
-        const ctx = canvas.getContext('2d');
-        const rec = { canvas, ctx, status, drawing: false, strokes: 0, dist: 0, speeds: [], last: null };
-        canvases[key] = rec;
+  const PLATFORMS = {
+    netflix: { name: "Netflix", color: "#E50914", url: q => `https://www.netflix.com/search?q=${encodeURIComponent(q)}` },
+    prime: { name: "Prime Video", color: "#00A8E1", url: q => `https://www.amazon.co.uk/s?k=${encodeURIComponent(q)}&i=instant-video` },
+    iplayer: { name: "BBC iPlayer", color: "#FF4C98", url: q => `https://www.bbc.co.uk/iplayer/search?q=${encodeURIComponent(q)}` }
+  };
 
-        canvas.addEventListener('pointerdown', (e) => {
-          rec.drawing = true;
-          rec.strokes += 1;
-          canvas.setPointerCapture(e.pointerId);
-          const pt = getPt(canvas, e);
-          rec.last = { ...pt, t: performance.now() };
-          ctx.beginPath();
-          ctx.moveTo(pt.x, pt.y);
-        });
+  const INTENT_LABELS = {
+    current: "Current Mood",
+    calm: "Switch Off",
+    focus: "Hook Me In",
+    lift: "Make Me Laugh",
+    hype_drive: "Adrenaline Rush",
+    let_it_out: "Dark & Gritty",
+    nostalgia: "Throwback Era"
+  };
 
-        canvas.addEventListener('pointermove', (e) => {
-          if (!rec.drawing || !rec.last) return;
-          const pt = getPt(canvas, e);
-          const now = performance.now();
-          const dx = pt.x - rec.last.x;
-          const dy = pt.y - rec.last.y;
-          const d = Math.hypot(dx, dy);
-          const dt = Math.max(1, now - rec.last.t);
-          rec.dist += d;
-          rec.speeds.push(d / dt);
+  /* 1. PROMPTS, GENRES & 75-TITLE STREAMING CATALOG */
+  const PROMPTS = [
+    "How's your headspace tonight?",
+    "Brain fried, restless, or ready to get hooked?",
+    "What kind of atmosphere do you want on the screen right now?",
+    "Long day or good day? Tell it like it is.",
+    "Need pure comfort, belly laughs, or a gripping thriller?",
+    "Sum up tonight's mood in one honest line.",
+    "Are you switching off, winding down, or chasing adrenaline?",
+    "Say whatever's in your head — no need to tidy it up."
+  ];
 
-          const isDark = root.getAttribute('data-theme') === 'dark';
-          ctx.strokeStyle = key === 'draw' ? '#F97316' : (isDark ? '#2DD4BF' : '#0EA5E9');
-          ctx.lineWidth = Math.max(2, Math.min(6, (e.pressure || 0.5) * 6));
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          ctx.lineTo(pt.x, pt.y);
-          ctx.stroke();
-          rec.last = { ...pt, t: now };
-        });
+  const VIBE_SCENES = [
+    { id: "neon", title: "Rainy Neon Noir", sub: "Taut late-night intrigue", v: 42, a: 76, d: 68, ac: 22, inst: 78, bg: "linear-gradient(135deg, #991B1B 0%, #450A0A 55%, #09090B 100%)", emoji: "🌃" },
+    { id: "sofa", title: "Cosy Sunday Sofa", sub: "Zero-stakes warmth", v: 82, a: 28, d: 64, ac: 82, inst: 22, bg: "linear-gradient(135deg, #B45309 0%, #78350F 55%, #1C1917 100%)", emoji: "🛋️" },
+    { id: "rush", title: "High-Speed Adrenaline", sub: "Fast action & pulse", v: 66, a: 90, d: 78, ac: 14, inst: 42, bg: "linear-gradient(135deg, #E50914 0%, #9F1239 55%, #18181B 100%)", emoji: "⚡" },
+    { id: "rabbit", title: "Mind-Bending Rabbit Hole", sub: "Clever twists & depth", v: 56, a: 68, d: 74, ac: 36, inst: 92, bg: "linear-gradient(135deg, #4338CA 0%, #1E1B4B 55%, #09090B 100%)", emoji: "🌀" },
+    { id: "vhs", title: "Nostalgic 90s VHS", sub: "Familiar comfort classics", v: 78, a: 46, d: 66, ac: 68, inst: 34, bg: "linear-gradient(135deg, #0F766E 0%, #115E59 55%, #09090B 100%)", emoji: "📼" },
+    { id: "chaos", title: "Laugh-Out-Loud Chaos", sub: "Fast jokes & daft fun", v: 90, a: 72, d: 70, ac: 42, inst: 20, bg: "linear-gradient(135deg, #DB2777 0%, #831843 55%, #18181B 100%)", emoji: "😂" }
+  ];
 
-        const endStroke = () => {
-          if (!rec.drawing) return;
-          rec.drawing = false;
-          rec.last = null;
-          const avgSpeed = rec.speeds.length
-            ? rec.speeds.reduce((a, b) => a + b, 0) / rec.speeds.length
-            : 0;
-          state.canvasMetrics[key] = { strokes: rec.strokes, dist: rec.dist, avgSpeed };
-          const energyLabel = avgSpeed > 0.65 ? 'High-energy strokes' : avgSpeed > 0.28 ? 'Steady rhythm' : 'Calm, slow cadence';
-          status.textContent = `Captured: ${energyLabel}`;
-          state.shownTitles.clear();
+  const PAIR_SYMBOLS = ["🎬", "🍿", "🎭", "🚀", "🕵️", "🏆"];
+
+  const GENRES = [
+    "Comedy & Sitcoms", "Crime & Thrillers", "Sci-Fi & Fantasy", "Prestige Drama",
+    "Action & Heists", "Feel-Good & Warm", "Docs & True Story", "Classic & Nostalgia"
+  ];
+
+  // [id, gi, plat, fmt, title, year, meta, pace, v, a, ac, inst, pitch, silly]
+  const CATALOG = [
+    // Comedy & Sitcoms (0)
+    ["wc01",0,"netflix","ep","Schitt's Creek",2015,"22m eps · Comedy",55,88,42,82,20,"Zero-stakes warmth and razor-sharp deadpan jokes that melt a rough day away."],
+    ["wc02",0,"netflix","ep","Derry Girls",2018,"24m eps · Comedy",78,90,74,64,25,"Relentlessly funny, brisk 24-minute 90s chaos with massive heart."],
+    ["wc03",0,"netflix","ep","Brooklyn Nine-Nine",2013,"22m eps · Comedy",76,88,72,56,22,"Instant dopamine sitcom you can drop into half-asleep and still laugh out loud."],
+    ["wc04",0,"netflix","ep","The Good Place",2016,"22m eps · Smart Comedy",68,84,62,62,48,"Clever, bright, and genuinely surprising without ever feeling heavy."],
+    ["wc05",0,"netflix","film","Superbad",2007,"1h 53m · Comedy",78,86,78,44,18,"Turn-your-brain-off classic comedy that still lands every single joke.",1],
+    ["wc06",0,"prime","ep","The Office (US)",2005,"22m eps · Sitcom",58,82,46,78,24,"Ultimate low-energy safety blanket with endless rewatchable cringe gold."],
+    ["wc07",0,"prime","ep","Parks and Recreation",2009,"22m eps · Sitcom",66,92,60,76,24,"Pure optimism and absurd town-hall comedy when you need good vibes."],
+    ["wc08",0,"prime","ep","Fleabag",2016,"26m eps · Comedy Drama",74,62,72,54,68,"Wickedly sharp, fast, and disarmingly real in bite-sized episodes."],
+    ["wc09",0,"prime","film","Palm Springs",2020,"1h 30m · Sci-Fi Comedy",70,84,64,62,38,"Breezy 90-minute time-loop comedy with zero filler."],
+    ["wc10",0,"iplayer","ep","Ghosts",2019,"30m eps · Comedy",62,88,52,82,25,"Warm, silly haunted-house sitcom that works for literally anyone."],
+    ["wc11",0,"iplayer","ep","This Country",2017,"25m eps · Mockumentary",64,84,56,74,28,"Bone-dry Cotswolds comedy that hits harder than it has any right to.",1],
+    ["wc12",0,"iplayer","ep","Would I Lie to You?",2007,"30m eps · Panel Show",72,90,68,72,18,"Zero plot to track — just top-tier British bluffing and belly laughs.",1],
+
+    // Crime & Thrillers (1)
+    ["wc13",1,"netflix","series","Baby Reindeer",2024,"7 eps · Thriller Drama",84,24,86,28,78,"Raw, hypnotic, and impossible to stop watching once it starts."],
+    ["wc14",1,"netflix","series","Mindhunter",2017,"2 Seasons · Crime",64,34,64,38,88,"Razor-sharp psychological tension diving into early FBI profiling."],
+    ["wc15",1,"netflix","film","Knives Out",2019,"2h 10m · Whodunit",70,76,66,68,62,"Cozy manor murder mystery with snappy twists and zero dull minutes."],
+    ["wc16",1,"netflix","film","Glass Onion",2022,"2h 19m · Mystery",74,78,70,58,56,"Sun-drenched island whodunit built for loud reactions and easy fun."],
+    ["wc17",1,"netflix","series","Ozark",2017,"Series · Crime Thriller",78,26,82,24,82,"Ice-cold financial laundering tension that ratchets higher every episode."],
+    ["wc18",1,"prime","series","The Night Manager",2016,"6 eps · Spy Thriller",72,46,74,44,74,"Slick, sunlit espionage tension with powerhouse British acting."],
+    ["wc19",1,"prime","series","Fargo",2014,"Anthology · Dark Crime",72,44,74,42,84,"Coen-esque snowy small-town crime laced with jet-black humour."],
+    ["wc20",1,"iplayer","series","Line of Duty",2012,"6 eps · Police Thriller",86,32,88,26,76,"Sweaty-palm interview rooms and cliffhangers that devour an evening."],
+    ["wc21",1,"iplayer","series","Happy Valley",2014,"6 eps · Yorkshire Thriller",76,24,80,36,84,"Taut, grounded northern drama with unforgettable performances in every scene."],
+    ["wc22",1,"iplayer","series","Blue Lights",2023,"6 eps · Belfast Drama",74,44,74,46,72,"Authentic, fast-paced rookie cop drama with real human warmth."],
+    ["wc23",1,"iplayer","film","Sherlock",2010,"90m films · Mystery",78,64,76,52,78,"Feature-length modern London detective puzzles with snappy pace."],
+
+    // Sci-Fi & Fantasy (2)
+    ["wc24",2,"netflix","series","Dark",2017,"3 Seasons · Sci-Fi Mystery",72,28,74,26,96,"Mind-bending German puzzle-box thriller for when you want total immersion."],
+    ["wc25",2,"netflix","series","Black Mirror",2011,"Anthology · Sci-Fi",76,26,82,22,86,"Standalone near-future gut punches that hijack your whole brain."],
+    ["wc26",2,"netflix","series","Stranger Things",2016,"Series · 80s Sci-Fi",76,72,76,54,64,"Big nostalgic adventure energy with instant hooks and crowd-pleasing pace."],
+    ["wc27",2,"netflix","series","3 Body Problem",2024,"8 eps · Hard Sci-Fi",74,44,76,28,90,"Cosmic physics mystery scaling from Cold War secrets to existential stakes."],
+    ["wc28",2,"prime","series","Fallout",2024,"8 eps · Sci-Fi Adventure",78,66,80,34,68,"Darkly funny wasteland world-building that pulls you right out of reality."],
+    ["wc29",2,"prime","series","The Expanse",2015,"Series · Space Opera",74,46,76,24,92,"Grounded, fiercely intelligent solar-system politics and zero-G combat."],
+    ["wc30",2,"prime","series","Good Omens",2019,"6 eps · Fantasy Comedy",66,82,58,68,52,"Whimsical apocalypse buddy-comedy with huge charm and easy pacing."],
+    ["wc31",2,"prime","film","Everything Everywhere All at Once",2022,"2h 19m · Multiverse",88,68,90,32,86,"Maximalist, emotional rollercoaster that rewards full attention."],
+    ["wc32",2,"iplayer","series","His Dark Materials",2019,"Series · Fantasy",68,54,66,54,74,"Lush, sweeping parallel-world adventure with rich atmosphere."],
+    ["wc33",2,"iplayer","series","Doctor Who",2005,"45m eps · Sci-Fi Adventure",74,78,72,58,54,"Time-and-space escapism mixing wit, wonder, and classic British charm."],
+
+    // Prestige Drama (3)
+    ["wc34",3,"netflix","series","The Queen's Gambit",2020,"7 eps · Drama",66,64,64,62,80,"Lush, absorbing storytelling that hooks you cleanly from episode one."],
+    ["wc35",3,"netflix","series","Beef",2023,"10 eps · Dark Comedy Drama",82,38,84,34,74,"A road-rage spark turns into an unhinged, unputdownable spiral."],
+    ["wc36",3,"netflix","series","The Crown",2016,"Series · Historical Drama",54,52,44,74,78,"Opulent, measured British character drama for unhurried evenings."],
+    ["wc37",3,"netflix","series","Better Call Saul",2015,"Series · Character Drama",62,42,60,48,92,"Masterclass slow-burn storytelling where every tiny detail pays off."],
+    ["wc38",3,"prime","series","The Marvelous Mrs. Maisel",2017,"Series · Period Drama",76,84,72,62,64,"Fast-talking 1950s New York sparkle that lifts a flat mood fast."],
+    ["wc39",3,"prime","film","Sound of Metal",2020,"2h 00m · Drama",60,34,62,56,78,"Deeply immersive, quiet-fire drama with unforgettable sound design."],
+    ["wc40",3,"prime","film","Manchester by the Sea",2016,"2h 17m · Drama",46,22,42,72,82,"Devastatingly honest, dry-humoured human portrait when you want real weight."],
+    ["wc41",3,"iplayer","series","Peaky Blinders",2013,"6 eps · Crime Drama",78,42,82,34,76,"Razor-sharp Birmingham style, thunderous soundtrack, and pure swagger."],
+    ["wc42",3,"iplayer","series","Normal People",2020,"30m eps · Intimate Drama",52,38,44,76,74,"Quiet, deeply felt character study that lingers long after the credits."],
+
+    // Action & Heists (4)
+    ["wc43",4,"netflix","film","Extraction",2020,"1h 56m · Action",90,48,92,16,32,"Pure adrenaline stunt-work with zero homework required."],
+    ["wc44",4,"netflix","series","Money Heist",2017,"Series · Heist Thriller",84,62,86,28,66,"Operatic Madrid mint heist packed with double-crosses and momentum."],
+    ["wc45",4,"netflix","series","The Gentlemen",2024,"8 eps · Crime Action",76,68,76,46,62,"Slick Guy Ritchie aristocratic weed-empire caper with sharp banter."],
+    ["wc46",4,"netflix","film","Baby Driver",2017,"1h 53m · Heist Action",88,76,88,26,52,"Every car chase and gunshot cut cleanly to a killer soundtrack."],
+    ["wc47",4,"prime","series","Reacher",2022,"8 eps · Action Thriller",78,62,80,36,44,"Punchy, satisfying old-school justice that demands very little effort."],
+    ["wc48",4,"prime","series","The Boys",2019,"Series · Satire Action",88,36,92,18,64,"High-voltage, outrageous anti-superhero ride for restless nights.",1],
+    ["wc49",4,"prime","film","Road House",2024,"2h 01m · Action",82,66,84,26,24,"Sun-soaked Florida bar-brawl popcorn movie that knows exactly what it is.",1],
+    ["wc50",4,"prime","film","Mission: Impossible – Fallout",2018,"2h 27m · Spy Action",92,68,94,18,54,"Relentless practical stunt perfection from opening frame to cliffhanger."],
+    ["wc51",4,"iplayer","series","SAS Rogue Heroes",2022,"6 eps · War Action",84,58,86,32,64,"Loud, rebellious desert origin story driven by punk-rock energy."],
+    ["wc52",4,"iplayer","series","Vigil",2021,"6 eps · Submarine Thriller",78,36,80,32,74,"Claustrophobic nuclear-submarine murder mystery under the Atlantic."],
+
+    // Feel-Good & Warm (5)
+    ["wc53",5,"netflix","film","The Mitchells vs. the Machines",2021,"1h 54m · Animated",76,90,74,64,42,"Wildly inventive, warm, and genuinely hilarious comfort watch."],
+    ["wc54",5,"netflix","series","Heartstopper",2022,"30m eps · Warm Drama",58,88,44,82,34,"Gentle, sunlit comfort television with zero cynicism."],
+    ["wc55",5,"netflix","series","Queer Eye",2018,"45m eps · Feel-Good",64,92,56,74,24,"Guaranteed mood-lifter full of warmth, laughs, and easy tears."],
+    ["wc56",5,"prime","series","Clarkson's Farm",2021,"45m eps · Reality Doc",60,86,52,82,36,"Effortlessly funny Cotswolds chaos that feels like a deep exhale."],
+    ["wc57",5,"prime","series","The Grand Tour",2016,"Specials · Adventure",72,84,68,64,30,"Big-scenery road-trip banter made for switching your brain completely off."],
+    ["wc58",5,"iplayer","ep","Mortimer & Whitehouse: Gone Fishing",2018,"30m eps · Gentle",44,90,26,94,28,"Like a warm cup of tea by a riverbank — zero stress, gentle laughs."],
+    ["wc59",5,"iplayer","ep","Detectorists",2014,"30m eps · Comedy Drama",46,86,28,94,48,"Quiet, sunlit British perfection about friendship and slowing down."],
+    ["wc60",5,"iplayer","film","Wallace & Gromit: The Wrong Trousers",1993,"30m Classic · Animation",66,92,58,84,38,"A 30-minute claymation masterpiece that fixes almost any bad mood.",1],
+
+    // Docs & True Story (6)
+    ["wc61",6,"netflix","series","Formula 1: Drive to Survive",2019,"40m eps · Sport Doc",84,68,84,28,52,"High-speed paddock drama that turns every race weekend into a soap opera."],
+    ["wc62",6,"netflix","film","My Octopus Teacher",2020,"1h 25m · Nature Doc",48,76,30,92,64,"Meditative underwater wonder that slows a racing mind right down."],
+    ["wc63",6,"netflix","series","Our Planet",2019,"50m eps · Nature Doc",46,72,32,90,62,"Breathtaking 4K natural world cinematography for total decompression."],
+    ["wc64",6,"prime","series","All or Nothing: Arsenal",2022,"8 eps · Sport Doc",78,66,78,38,54,"Behind-the-scenes dressing-room intensity and season-long stakes."],
+    ["wc65",6,"prime","film","Free Solo",2018,"1h 40m · Adventure Doc",74,56,82,58,68,"Palms-sweating El Capitan rope-free climb with extraordinary focus."],
+    ["wc66",6,"iplayer","series","Planet Earth III",2023,"60m eps · Nature Doc",48,78,34,94,64,"Attenborough's voice and jaw-dropping visuals to reset a fried nervous system."],
+    ["wc67",6,"iplayer","series","The Traitors",2022,"Series · Reality Game",80,74,82,42,58,"Addictive castle backstabbing that turns the sofa into a shouting match."],
+    ["wc68",6,"iplayer","film","Louis Theroux: Weird Weekends",1998,"50m docs · Documentary",58,74,46,78,56,"Deadpan curiosity diving into odd corners of the world — endlessly watchable."],
+
+    // Classic & Nostalgia (7)
+    ["wc69",7,"netflix","series","Friends",1994,"22m eps · Classic Sitcom",64,88,52,82,18,"Instant 90s comfort blanket where you already know every beat."],
+    ["wc70",7,"netflix","film","Back to the Future",1985,"1h 56m · 80s Classic",78,92,76,58,42,"Clockwork-perfect 80s time-travel joyride that never ages a day."],
+    ["wc71",7,"prime","series","Seinfeld",1989,"22m eps · Classic Sitcom",68,84,58,76,28,"Crisp 90s observational comedy about nothing at all."],
+    ["wc72",7,"prime","film","The Truman Show",1998,"1h 43m · Classic Drama",62,68,54,68,72,"Warm, funny, and quietly profound 90s masterpiece."],
+    ["wc73",7,"iplayer","ep","Gavin & Stacey",2007,"30m eps · Classic Sitcom",64,90,54,84,22,"Instant familiar comfort with quotes you already know by heart."],
+    ["wc74",7,"iplayer","ep","Only Fools and Horses",1981,"30m eps · Classic Sitcom",60,90,50,86,24,"Timeless Peckham warmth and effortless laughs."],
+    ["wc75",7,"iplayer","ep","Top Gear (Classic Specials)",2007,"60m · Adventure",74,88,72,66,30,"Peak road-trip camaraderie across Bolivia, Vietnam, and Botswana.",1]
+  ].map(([id, gi, plat, fmt, title, year, meta, pace, v, a, ac, inst, pitch, silly]) => ({
+    id, genre: GENRES[gi], platform: plat, format: fmt, title, year, meta, pace, v, a, ac, inst, pitch, ...(silly ? { silly: true } : {})
+  }));
+
+  const FALLBACK_POSTER = "data:image/svg+xml," + encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 172'>"
+    + "<rect width='120' height='172' rx='16' fill='#141418'/>"
+    + "<circle cx='60' cy='86' r='30' fill='none' stroke='#E50914' stroke-width='4'/>"
+    + "<polygon points='52,72 76,86 52,100' fill='#FFFFFF'/>"
+    + "</svg>"
+  );
+
+  /* 2. PSYCHOLINGUISTIC VAD LEXICON */
+  const LEXICON = {};
+  [
+    ["peace",26,-22,10,"calm"],["peaceful",26,-22,10,"calm"],["calm",24,-24,12,"calm"],["quiet",14,-22,6,"calm"],
+    ["still",12,-20,6,"calm"],["relaxed",24,-24,12,"calm"],["chill",20,-18,8,"calm"],["breathe",16,-20,10,"calm"],
+    ["rest",12,-24,4,"calm"],["sleep",6,-28,0,"calm"],["gentle",18,-18,6,"calm"],["grounded",24,-12,18,"calm"],
+    ["unwind",18,-24,8,"calm"],["soft",14,-18,4,"calm"],["ease",20,-18,12,"calm"],["cozy",24,-18,10,"calm"],
+    ["cosy",24,-18,10,"calm"],["happy",30,18,14,"lift"],["excited",28,30,16,"hype_drive"],
+    ["pumped",26,34,18,"hype_drive"],["hyped",24,34,16,"hype_drive"],["good",22,8,8],["great",28,16,12],
+    ["awesome",28,20,14],["amazing",30,20,14],["love",28,14,10],["energized",26,28,18,"hype_drive"],
+    ["fun",28,24,12,"lift"],["laugh",32,22,14,"lift"],["funny",32,20,14,"lift"],["comedy",28,18,12,"lift"],
+    ["silly",26,20,10,"lift"],["nostalgic",10,-8,6,"nostalgia"],["memories",10,-10,4,"nostalgia"],
+    ["throwback",18,6,10,"nostalgia"],["classic",16,4,10,"nostalgia"],["focus",12,10,20,"focus"],
+    ["gripped",18,22,18,"focus"],["hook",18,22,16,"focus"],["thriller",12,26,16,"focus"],
+    ["mystery",14,16,18,"focus"],["smart",18,12,20,"focus"],["sharp",16,14,20,"focus"],
+    ["stressed",-26,26,-16,0,1],["stress",-24,24,-14,0,1],["anxious",-26,28,-18,0,1],
+    ["angry",-30,34,8,"let_it_out",1],["mad",-26,30,6,"let_it_out",1],["furious",-32,38,10,"let_it_out",1],
+    ["rage",-34,40,12,"let_it_out",1],["vent",-22,28,4,"let_it_out",1],["dark",-16,20,8,"let_it_out"],
+    ["gritty",-14,22,10,"let_it_out"],["frustrated",-26,26,-8,0,1],["overwhelmed",-28,28,-22,0,1],
+    ["wired",-10,30,-6,0,1],["racing",-14,30,-10,0,1],["tense",-20,22,-10,0,1],
+    ["chaos",-22,30,-16,0,1],["pressure",-20,22,-12,0,1],["stuck",-22,8,-20,0,1],
+    ["restless",-16,24,-10,0,1],["annoyed",-22,20,-4,0,1],["worried",-24,22,-16,0,1],
+    ["tired",-18,-26,-14,"calm"],["exhausted",-24,-32,-20,"calm"],["fried",-24,-30,-20,"calm"],
+    ["drained",-24,-28,-18,"calm"],["heavy",-22,-20,-14],["sad",-30,-18,-16],
+    ["burnt",-24,-26,-18,"calm"],["burnout",-26,-28,-20,"calm"],["down",-20,-16,-12],
+    ["bored",-12,-20,-6,"hype_drive"],["slow",-6,-20,-4],["rough",-20,6,-10],
+    ["knackered",-20,-30,-16,"calm"],["shattered",-24,-32,-18,"calm"],["sleepy",-6,-28,-8,"calm"]
+  ].forEach(([w, v, a, d, g, f]) => {
+    LEXICON[w] = { v, a, d, ...(g ? { goal: g } : {}), ...(f ? { friction: true } : {}) };
+  });
+
+  const NEGATORS = new Set(["not","dont","don't","cant","can't","never","no","without","hardly","isnt","isn't","wont","won't","nothing"]);
+  const INTENSIFIERS = new Set(["very","really","so","too","super","extremely","totally","trying","barely","loads","properly","absolutely"]);
+  const CONTRAST = new Set(["but","yet","though","although","however","instead"]);
+  const FIRST_PERSON = new Set(["i","me","my","mine","myself","i'm","i've","i'll","i'd"]);
+
+  /* 3. STORAGE & STATE */
+  const STORAGE_KEY = "watchcue_v2_profile";
+  const POSTER_SESSION_KEY = "watchcue_v2_posters";
+
+  function loadProfile() { try { const r = localStorage.getItem(STORAGE_KEY); return r ? JSON.parse(r) : null; } catch { return null; } }
+  function saveProfile(p) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch {} }
+  function loadPosterCache() { try { const r = sessionStorage.getItem(POSTER_SESSION_KEY); const o = r ? JSON.parse(r) : {}; return o && typeof o === "object" ? o : {}; } catch { return {}; } }
+  function savePosterCache(c) { try { const ks = Object.keys(c); if (ks.length > 80) for (const k of ks.slice(0, ks.length - 80)) delete c[k]; sessionStorage.setItem(POSTER_SESSION_KEY, JSON.stringify(c)); } catch {} }
+
+  const state = {
+    profile: loadProfile(),
+    draftPlatforms: ["netflix", "prime", "iplayer"],
+    draftGenres: [],
+    draftGender: "neutral",
+    draftHand: "right",
+    promptIdx: 0,
+    inputMode: "type",
+    formatFilter: "any",
+    keyTimes: [], ikts: [], totalKeys: 0, delKeys: 0, chunkBursts: [], lastInputTs: null,
+    calKeyTimes: [], calIkts: [],
+    voiceSession: null, calVoiceSession: null, activeMicContext: null,
+    strokesByMode: { write: [], draw: [] }, isDrawing: false, activePtr: null, currentStroke: null,
+    cheekyMode: false, selectedVibes: [],
+    pairsDeck: [], pairsFlipped: [], pairsMatched: 0, pairsMoves: 0,
+    pairsStartMs: null, pairsTapTimes: [], pairsLocked: false, pairsResult: null,
+    lastAnalysis: null, intent: "current", swapOffsets: [0, 0, 0],
+    recentShowIds: [],
+    posterCache: loadPosterCache(),
+    queueShows: [],
+    selectedFeedback: null, devTapCount: 0, devTapTimer: null,
+    deferredInstallPrompt: null, installDismissed: false
+  };
+
+  function getActiveStrokes() {
+    return state.inputMode === "draw" ? state.strokesByMode.draw : state.strokesByMode.write;
+  }
+
+  /* 4. DOM REFERENCES & HELPERS */
+  const $ = id => document.getElementById(id);
+  const el = {
+    setupScreen: $("setupScreen"), cancelSetupBtn: $("cancelSetupBtn"),
+    setupPlatRow: $("setupPlatRow"), setupPlatCount: $("setupPlatCount"),
+    genreChipGrid: $("genreChipGrid"), genreCountLabel: $("genreCountLabel"),
+    dobInput: $("dobInput"), genderRow: $("genderRow"), handRow: $("handRow"),
+    toggleOptBtn: $("toggleOptBtn"), optArrow: $("optArrow"), optBody: $("optBody"),
+    companySelect: $("companySelect"), chronoSelect: $("chronoSelect"),
+    profileStatsBox: $("profileStatsBox"), nextToCalBtn: $("nextToCalBtn"),
+    skipCalDirectBtn: $("skipCalDirectBtn"), resetRatingsBtn: $("resetRatingsBtn"),
+    calScreen: $("calScreen"), calMicBtn: $("calMicBtn"), calMicLabel: $("calMicLabel"),
+    calMeterFill: $("calMeterFill"), calTextarea: $("calTextarea"), calStatus: $("calStatus"),
+    finishCalBtn: $("finishCalBtn"), skipCalBtn: $("skipCalBtn"),
+    paperScreen: $("paperScreen"), cueCard: $("cueCard"), typeWrap: $("typeWrap"),
+    waveBars: $("waveBars"), cadenceBadge: $("cadenceBadge"),
+    tabType: $("tabType"), tabWrite: $("tabWrite"), tabDraw: $("tabDraw"), tabGames: $("tabGames"),
+    paperInstallBtn: $("paperInstallBtn"), nextPromptBtn: $("nextPromptBtn"), openProfileBtn: $("openProfileBtn"),
+    promptText: $("promptText"), paperTextarea: $("paperTextarea"), drawWrap: $("drawWrap"),
+    gamesWrap: $("gamesWrap"), vibeGrid: $("vibeGrid"), vibeCountPill: $("vibeCountPill"),
+    pairsGrid: $("pairsGrid"), resetPairsBtn: $("resetPairsBtn"), pairsResultBox: $("pairsResultBox"),
+    studioPlatRow: $("studioPlatRow"), studioPlatCount: $("studioPlatCount"), formatRow: $("formatRow"),
+    canvas: $("inkCanvas"), drawWatermark: $("drawWatermark"), paperMicBtn: $("paperMicBtn"),
+    paperMicLabel: $("paperMicLabel"), cheekyToggleBtn: $("cheekyToggleBtn"),
+    undoPaperBtn: $("undoPaperBtn"), clearPaperBtn: $("clearPaperBtn"), analyzeBtn: $("analyzeBtn"),
+    resultsScreen: $("resultsScreen"), backToPaperBtn: $("backToPaperBtn"), resProfileBtn: $("resProfileBtn"),
+    stateTag: $("stateTag"), inputBadge: $("inputBadge"),
+    stateHeading: $("stateHeading"), intentShiftNote: $("intentShiftNote"), stateDesc: $("stateDesc"),
+    intentRow: $("intentRow"), installBanner: $("installBanner"), bannerInstallBtn: $("bannerInstallBtn"),
+    dismissInstallBtn: $("dismissInstallBtn"), picksSubLabel: $("picksSubLabel"), picksList: $("picksList"),
+    queueToggleBtn: $("queueToggleBtn"), queueArrow: $("queueArrow"), queueBody: $("queueBody"), queueList: $("queueList"),
+    copyQueueBtn: $("copyQueueBtn"), rerollAllBtn: $("rerollAllBtn"), shareBtn: $("shareBtn"),
+    fbChips: $("fbChips"), fbNoteInput: $("fbNoteInput"), fbSendBtn: $("fbSendBtn"),
+    devDrawer: $("devDrawer"), installModal: $("installModal"), installModalSteps: $("installModalSteps"),
+    closeInstallModalBtn: $("closeInstallModalBtn"), toast: $("toast")
+  };
+
+  const ctx = el.canvas.getContext("2d");
+  let cssW = 0, cssH = 0;
+
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+  const std = (arr, m) => arr.length < 2 ? 0 : Math.sqrt(arr.reduce((a, x) => a + (x - m) ** 2, 0) / arr.length);
+
+  function escHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+  }
+
+  const isStandalonePwa = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isIosDevice = () => /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroidDevice = () => /Android/i.test(navigator.userAgent || "");
+
+  let toastTimer = null;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.add("hidden"), 2500);
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+    else fallbackCopy(text, msg);
+  }
+
+  function fallbackCopy(text, msg) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(msg);
+    } catch { showToast("Copy blocked by browser"); }
+  }
+
+  /* LIVE CRIMSON RHYTHM WAVEFORM */
+  const WAVE_COUNT = 34;
+  const waveColors = ["#7F1D1D", "#991B1B", "#B91C1C", "#DC2626", "#E50914", "#EF4444", "#F87171"];
+  const waveBars = [];
+  for (let i = 0; i < WAVE_COUNT; i++) {
+    const b = document.createElement("div");
+    b.className = "wave-bar";
+    b.style.background = waveColors[Math.floor((i / WAVE_COUNT) * waveColors.length)];
+    b.style.height = (8 + Math.sin(i * 0.6) * 4) + "px";
+    el.waveBars.appendChild(b);
+    waveBars.push(b);
+  }
+
+  function pulseWaveform(intensity = 1) {
+    for (let i = 0; i < waveBars.length; i++) {
+      const wave = Math.sin((Date.now() / 160) + i * 0.45) * 0.5 + 0.5;
+      const h = clamp(8 + wave * 20 * intensity + Math.random() * 6 * intensity, 6, 34);
+      waveBars[i].style.height = h.toFixed(0) + "px";
+    }
+  }
+  setInterval(() => pulseWaveform(state.activeMicContext === "paper" ? 1.15 : 0.28), 300);
+
+  function updateCadenceBadge() {
+    if (state.activeMicContext === "paper") {
+      el.cadenceBadge.textContent = "Listening to voice...";
+      return;
+    }
+    if (state.ikts.length < 3) {
+      el.cadenceBadge.textContent = el.paperTextarea.value.trim() ? "Reading cue..." : "Listening...";
+      return;
+    }
+    const mu = mean(state.ikts), sd = std(state.ikts, mu);
+    const burst = (sd + mu) > 0 ? (sd - mu) / (sd + mu) : 0;
+    if (burst > 0.25) el.cadenceBadge.textContent = "Bursty Sprint Flow";
+    else if (mu < 175) el.cadenceBadge.textContent = "High-Velocity Flow";
+    else el.cadenceBadge.textContent = "Steady Rhythm";
+  }
+
+  /* 4A. ONE-TAP PWA INSTALL */
+  function refreshInstallUi() {
+    const installed = isStandalonePwa();
+    const canOffer = !installed && (Boolean(state.deferredInstallPrompt) || isIosDevice() || isAndroidDevice());
+    el.paperInstallBtn.classList.toggle("hidden", !canOffer);
+    el.installBanner.classList.toggle("hidden", !canOffer || state.installDismissed);
+  }
+
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    state.deferredInstallPrompt = e;
+    refreshInstallUi();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    state.deferredInstallPrompt = null;
+    state.installDismissed = true;
+    refreshInstallUi();
+    showToast("WatchCue installed on your home screen!");
+  });
+
+  function openManualInstallSheet() {
+    el.installModalSteps.innerHTML = isIosDevice()
+      ? "<li>Tap the <strong>Share</strong> icon at the bottom of Safari.</li><li>Scroll down and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> — WatchCue opens fullscreen like a native app.</li>"
+      : "<li>Tap your browser menu (<strong>⋮</strong> or <strong>≡</strong> in the corner).</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong> to place WatchCue on your home screen.</li>";
+    el.installModal.classList.remove("hidden");
+  }
+
+  async function triggerInstall() {
+    if (state.deferredInstallPrompt) {
+      try {
+        state.deferredInstallPrompt.prompt();
+        const choice = await state.deferredInstallPrompt.userChoice;
+        state.deferredInstallPrompt = null;
+        if (choice?.outcome === "accepted") state.installDismissed = true;
+        refreshInstallUi();
+        return;
+      } catch {}
+    }
+    openManualInstallSheet();
+  }
+
+  el.paperInstallBtn.addEventListener("click", triggerInstall);
+  el.bannerInstallBtn.addEventListener("click", triggerInstall);
+  el.dismissInstallBtn.addEventListener("click", () => { state.installDismissed = true; refreshInstallUi(); });
+  el.closeInstallModalBtn.addEventListener("click", () => el.installModal.classList.add("hidden"));
+  el.installModal.addEventListener("click", e => { if (e.target === el.installModal) el.installModal.classList.add("hidden"); });
+
+  /* 4B. ASYNC POSTER ARTWORK HYDRATION (TVMAZE + ITUNES) */
+  const posterInFlight = new Set();
+
+  function applyPosterToDom(id, url) {
+    if (!url) return;
+    document.querySelectorAll(`img[data-poster-id="${CSS.escape(id)}"]`).forEach(img => { img.src = url; });
+  }
+
+  async function hydratePosters(shows) {
+    if (!navigator.onLine) return;
+    for (const s of shows) {
+      if (state.posterCache[s.id]) { applyPosterToDom(s.id, state.posterCache[s.id]); continue; }
+      if (posterInFlight.has(s.id)) continue;
+      posterInFlight.add(s.id);
+      (async () => {
+        try {
+          let imgUrl = "";
+          if (s.format === "film") {
+            const r = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(s.title)}&country=gb&media=movie&limit=2`);
+            if (r.ok) {
+              const d = await r.json();
+              const hit = (d.results || [])[0];
+              if (hit?.artworkUrl100) imgUrl = hit.artworkUrl100.replace("100x100bb", "300x300bb");
+            }
+          } else {
+            const r = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(s.title)}`);
+            if (r.ok) {
+              const d = await r.json();
+              imgUrl = d?.image?.medium || d?.image?.original || "";
+            }
+          }
+          if (imgUrl) {
+            state.posterCache[s.id] = imgUrl;
+            savePosterCache(state.posterCache);
+            applyPosterToDom(s.id, imgUrl);
+          }
+        } catch {}
+        finally { posterInFlight.delete(s.id); }
+      })();
+    }
+  }
+
+  /* 5. ANDROID-SAFE VOICE CAPTURE */
+  let audioStream = null, audioCtx = null, analyser = null, rafId = null, speechRec = null, voiceAccumulator = null, pulseTimer = null;
+
+  function estimatePitchAutocorr(buf, sampleRate) {
+    let rms = 0;
+    for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+    rms = Math.sqrt(rms / buf.length);
+    if (rms < 0.015) return { rms, f0: 0, zcr: 0 };
+    let zcr = 0;
+    for (let i = 1; i < buf.length; i++) if ((buf[i - 1] >= 0 && buf[i] < 0) || (buf[i - 1] < 0 && buf[i] >= 0)) zcr++;
+    zcr /= buf.length;
+    const minLag = Math.floor(sampleRate / 340), maxLag = Math.floor(sampleRate / 75);
+    let bestLag = -1, bestCorr = 0;
+    for (let lag = minLag; lag < Math.min(maxLag, buf.length >> 1); lag++) {
+      let corr = 0;
+      for (let i = 0; i < buf.length - lag; i += 2) corr += buf[i] * buf[i + lag];
+      if (corr > bestCorr) { bestCorr = corr; bestLag = lag; }
+    }
+    const f0 = bestLag > 0 ? sampleRate / bestLag : 0;
+    return { rms, f0: (f0 >= 75 && f0 <= 340) ? f0 : 0, zcr };
+  }
+
+  function stopVoiceCapture() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    if (pulseTimer) { clearInterval(pulseTimer); pulseTimer = null; }
+    if (speechRec) { try { speechRec.onend = null; speechRec.onerror = null; speechRec.stop(); } catch {} speechRec = null; }
+    if (audioStream) { audioStream.getTracks().forEach(t => t.stop()); audioStream = null; }
+    if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
+    analyser = null;
+
+    let summary = null;
+    if (voiceAccumulator) {
+      const durSec = Math.max(0.6, (performance.now() - voiceAccumulator.startMs) / 1000);
+      if (voiceAccumulator.frames > 6) {
+        const meanRms = mean(voiceAccumulator.rmsList), meanF0 = mean(voiceAccumulator.f0List);
+        summary = {
+          durSec, meanRms, sdRms: std(voiceAccumulator.rmsList, meanRms), meanF0,
+          sdF0: std(voiceAccumulator.f0List, meanF0), meanZcr: mean(voiceAccumulator.zcrList),
+          voicedRatio: voiceAccumulator.voicedFrames / voiceAccumulator.frames,
+          frames: voiceAccumulator.frames, mode: "acoustic"
         };
-
-        canvas.addEventListener('pointerup', endStroke);
-        canvas.addEventListener('pointercancel', endStroke);
+      } else if (voiceAccumulator.wordEvents > 0) {
+        summary = {
+          durSec, meanRms: 0.055, sdRms: 0.015, meanF0: 0, sdF0: 18, meanZcr: 0.08,
+          voicedRatio: clamp(voiceAccumulator.wordEvents / Math.max(2, durSec * 1.8), 0.25, 0.92),
+          frames: voiceAccumulator.wordEvents, mode: "cadence"
+        };
       }
+    }
+    const ctxName = state.activeMicContext;
+    if (summary) {
+      if (ctxName === "cal") state.calVoiceSession = summary;
+      else if (ctxName === "paper") state.voiceSession = summary;
+    }
+    state.activeMicContext = null;
+    el.calMicBtn.classList.remove("live");
+    el.calMicLabel.textContent = state.calVoiceSession ? "Voice Captured (Tap to Re-record)" : "Tap to Speak Calibration";
+    el.calMeterFill.style.width = "0%";
+    el.paperMicBtn.classList.remove("live");
+    el.paperMicLabel.textContent = "Speak";
+    updateCadenceBadge();
+    if (ctxName === "cal" && summary) {
+      el.calStatus.textContent = summary.meanF0
+        ? `Baseline voice locked (${Math.round(summary.meanF0)} Hz avg, ${Math.round(summary.voicedRatio * 100)}% cadence).`
+        : `Baseline voice cadence locked (${Math.round(summary.durSec)}s captured).`;
+    }
+  }
 
-      function getPt(canvas, e) {
-        const rect = canvas.getBoundingClientRect();
-        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      }
+  async function startVoiceCapture(targetContext) {
+    if (state.activeMicContext) { stopVoiceCapture(); return; }
+    state.activeMicContext = targetContext;
+    voiceAccumulator = { startMs: performance.now(), frames: 0, voicedFrames: 0, wordEvents: 0, rmsList: [], f0List: [], zcrList: [] };
+    const targetTa = targetContext === "cal" ? el.calTextarea : el.paperTextarea;
+    if (targetContext === "cal") {
+      el.calMicBtn.classList.add("live");
+      el.calMicLabel.textContent = "Listening... Tap to Stop";
+    } else {
+      if (state.inputMode !== "type") setMode("type");
+      el.paperMicBtn.classList.add("live");
+      el.paperMicLabel.textContent = "Listening...";
+      updateCadenceBadge();
+    }
 
-      function resizeCanvas(key) {
-        const rec = canvases[key];
-        if (!rec) return;
-        const rect = rec.canvas.getBoundingClientRect();
-        if (!rect.width) return;
-        const dpr = window.devicePixelRatio || 1;
-        rec.canvas.width = rect.width * dpr;
-        rec.canvas.height = rect.height * dpr;
-        rec.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      setupCanvas('write', 'writeCanvas', 'writeStatus');
-      setupCanvas('draw', 'drawCanvas', 'drawStatus');
-
-      document.querySelectorAll('[data-clear]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.clear;
-          const rec = canvases[key];
-          rec.ctx.clearRect(0, 0, rec.canvas.width, rec.canvas.height);
-          rec.strokes = 0; rec.dist = 0; rec.speeds = [];
-          state.canvasMetrics[key] = null;
-          rec.status.textContent = key === 'write'
-            ? 'Jot a word or two with your stylus or finger'
-            : 'Doodle your mood — speed & strokes tune your picks';
-        });
-      });
-
-      function inferMood() {
-        if (state.tab === 'type') {
-          const txt = (document.getElementById('moodText').value || '').toLowerCase();
-          if (/laugh|fun|comedy|silly|cheer/.test(txt)) return { mood: 'laugh', label: 'Typed: looking for laughs' };
-          if (/thrill|grip|dark|crime|twist|mystery|hook/.test(txt)) return { mood: 'gripped', label: 'Typed: craving a hook' };
-          if (/tired|fried|exhaust|long day|drain|sleep|chill/.test(txt)) return { mood: 'exhausted', label: 'Typed: low-battery wind-down' };
-          if (/action|wired|fast|intense|adrenaline/.test(txt)) return { mood: 'wired', label: 'Typed: high-energy mode' };
-          if (/cozy|warm|gentle|comfort|soft/.test(txt)) return { mood: 'cozy', label: 'Typed: cozy comfort mode' };
-          if (/escape|world|sci|fantasy|away/.test(txt)) return { mood: 'escapist', label: 'Typed: pure escapism' };
-          if (/old|classic|familiar|nostalg/.test(txt)) return { mood: 'nostalgic', label: 'Typed: familiar comfort' };
-          if (txt.trim().length > 0) return { mood: state.brain === 'high' ? 'gripped' : 'cozy', label: 'Typed: matched to your energy' };
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      try {
+        speechRec = new SR();
+        speechRec.lang = "en-GB";
+        speechRec.continuous = false;
+        speechRec.interimResults = true;
+        speechRec.maxAlternatives = 1;
+        let committedText = targetTa.value.trim(), gotSpeechThisPass = false, restartCount = 0;
+        if (targetContext === "cal") {
+          pulseTimer = setInterval(() => {
+            if (state.activeMicContext !== "cal") return;
+            el.calMeterFill.style.width = `${18 + Math.round(Math.random() * 44)}%`;
+          }, 160);
         }
+        speechRec.onresult = evt => {
+          let finalChunk = "", interimChunk = "";
+          for (let i = evt.resultIndex; i < evt.results.length; i++) {
+            const seg = evt.results[i][0].transcript;
+            if (evt.results[i].isFinal) finalChunk += seg + " ";
+            else interimChunk += seg;
+          }
+          gotSpeechThisPass = true;
+          if (voiceAccumulator) voiceAccumulator.wordEvents++;
+          if (finalChunk.trim()) committedText = (committedText ? committedText + " " : "") + finalChunk.trim();
+          targetTa.value = (committedText + (interimChunk ? (committedText ? " " : "") + interimChunk : "")).trim();
+          pulseWaveform(1.3);
+          if (targetContext === "cal") el.calMeterFill.style.width = "88%";
+        };
+        speechRec.onerror = evt => {
+          const code = evt?.error || "";
+          if (code === "not-allowed" || code === "service-not-allowed") { showToast("Mic blocked — allow Microphone in Site Settings"); stopVoiceCapture(); }
+          else if (code && code !== "aborted") { showToast("Tap keyboard mic or type your mood"); stopVoiceCapture(); }
+        };
+        speechRec.onend = () => {
+          if (state.activeMicContext !== targetContext) return;
+          if (gotSpeechThisPass && restartCount < 3 && speechRec) {
+            gotSpeechThisPass = false; restartCount++;
+            try { speechRec.start(); return; } catch {}
+          }
+          stopVoiceCapture();
+        };
+        speechRec.start();
+        return;
+      } catch {
+        stopVoiceCapture();
+        return;
+      }
+    }
 
-        if (state.tab === 'write' || state.tab === 'draw') {
-          const m = state.canvasMetrics[state.tab];
-          if (m && m.dist > 15) {
-            if (m.avgSpeed > 0.65) return { mood: 'wired', label: 'Stroke cadence: high energy & fast' };
-            if (m.avgSpeed > 0.32) return { mood: 'gripped', label: 'Stroke cadence: focused & engaged' };
-            return { mood: 'cozy', label: 'Stroke cadence: calm & unhurried' };
+    if (navigator.mediaDevices?.getUserMedia) {
+      try {
+        audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        const src = audioCtx.createMediaStreamSource(audioStream);
+        analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024; src.connect(analyser);
+        const buf = new Float32Array(analyser.fftSize);
+        const sampleLoop = () => {
+          if (!analyser || !state.activeMicContext) return;
+          analyser.getFloatTimeDomainData(buf);
+          const { rms, f0, zcr } = estimatePitchAutocorr(buf, audioCtx.sampleRate);
+          voiceAccumulator.frames++;
+          if (rms > 0.015) {
+            voiceAccumulator.voicedFrames++;
+            voiceAccumulator.rmsList.push(rms);
+            voiceAccumulator.zcrList.push(zcr);
+          }
+          if (f0 > 0) voiceAccumulator.f0List.push(f0);
+          if (targetContext === "cal") el.calMeterFill.style.width = `${Math.min(100, Math.round(rms * 550))}%`;
+          rafId = requestAnimationFrame(sampleLoop);
+        };
+        rafId = requestAnimationFrame(sampleLoop);
+        showToast("Recording voice tone — type or use keyboard mic for words");
+      } catch {
+        showToast("Mic blocked — use your keyboard mic or type");
+        stopVoiceCapture();
+      }
+    } else {
+      showToast("Use your keyboard mic or type your mood");
+      stopVoiceCapture();
+    }
+  }
+
+  el.calMicBtn.addEventListener("click", () => startVoiceCapture("cal"));
+  el.paperMicBtn.addEventListener("click", () => startVoiceCapture("paper"));
+
+  /* 6. SETUP & CALIBRATION */
+  function syncPlatformChips(activePlats) {
+    const set = new Set(activePlats);
+    [el.setupPlatRow, el.studioPlatRow].forEach(row => {
+      row.querySelectorAll(".plat-chip").forEach(btn => {
+        btn.classList.toggle("active", set.has(btn.dataset.plat));
+      });
+    });
+    const label = `${set.size} active`;
+    el.setupPlatCount.textContent = label;
+    el.studioPlatCount.textContent = label;
+  }
+
+  function togglePlatform(plat) {
+    const list = state.profile ? state.profile.platforms : state.draftPlatforms;
+    const idx = list.indexOf(plat);
+    if (idx >= 0) {
+      if (list.length === 1) { showToast("Keep at least 1 streaming app active"); return; }
+      list.splice(idx, 1);
+    } else {
+      list.push(plat);
+    }
+    state.draftPlatforms = [...list];
+    if (state.profile) {
+      state.profile.platforms = [...list];
+      saveProfile(state.profile);
+    }
+    syncPlatformChips(list);
+  }
+
+  el.setupPlatRow.querySelectorAll(".plat-chip").forEach(btn => btn.addEventListener("click", () => togglePlatform(btn.dataset.plat)));
+  el.studioPlatRow.querySelectorAll(".plat-chip").forEach(btn => btn.addEventListener("click", () => togglePlatform(btn.dataset.plat)));
+
+  el.formatRow.querySelectorAll(".seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      el.formatRow.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.formatFilter = btn.dataset.fmt;
+    });
+  });
+
+  function renderGenreChips() {
+    el.genreChipGrid.innerHTML = GENRES.map(g =>
+      `<button type="button" data-genre="${g}" class="genre-chip ${state.draftGenres.includes(g) ? "selected" : ""}">${g}</button>`
+    ).join("");
+    el.genreCountLabel.textContent = `${state.draftGenres.length} / 4`;
+    el.genreChipGrid.querySelectorAll(".genre-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const g = btn.dataset.genre, idx = state.draftGenres.indexOf(g);
+        if (idx >= 0) state.draftGenres.splice(idx, 1);
+        else {
+          if (state.draftGenres.length >= 4) { showToast("Pick up to 4 genres"); return; }
+          state.draftGenres.push(g);
+        }
+        renderGenreChips();
+      });
+    });
+  }
+
+  function renderSegs() {
+    el.genderRow.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("selected", b.dataset.gender === state.draftGender));
+    el.handRow.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("selected", b.dataset.hand === state.draftHand));
+  }
+
+  el.genderRow.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => { state.draftGender = b.dataset.gender; renderSegs(); }));
+  el.handRow.querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => { state.draftHand = b.dataset.hand; renderSegs(); }));
+  el.toggleOptBtn.addEventListener("click", () => { el.optArrow.textContent = el.optBody.classList.toggle("hidden") ? "▾" : "▴"; });
+
+  function openSetup(isEditing) {
+    stopVoiceCapture();
+    const p = state.profile;
+    state.draftPlatforms = p?.platforms?.length ? [...p.platforms] : ["netflix", "prime", "iplayer"];
+    state.draftGenres = p ? [...p.genres] : [];
+    state.draftGender = p ? p.gender : "neutral";
+    state.draftHand = p ? (p.hand || "right") : "right";
+    el.dobInput.value = p ? p.dob : "1995-06-15";
+    el.companySelect.value = p?.traits?.company || "solo";
+    el.chronoSelect.value = p?.traits?.chrono || "balanced";
+    syncPlatformChips(state.draftPlatforms);
+    renderGenreChips();
+    renderSegs();
+    el.cancelSetupBtn.classList.toggle("hidden", !isEditing);
+    el.skipCalDirectBtn.classList.toggle("hidden", !isEditing);
+    if (p && p.ratingsCount > 0) {
+      el.profileStatsBox.textContent = `Adapted from ${p.ratingsCount} rating${p.ratingsCount === 1 ? "" : "s"}${p.b0 ? " · Personal B0 calibrated" : ""}`;
+      el.profileStatsBox.classList.remove("hidden");
+      el.resetRatingsBtn.classList.remove("hidden");
+    } else {
+      el.profileStatsBox.classList.add("hidden");
+      el.resetRatingsBtn.classList.add("hidden");
+    }
+    el.paperScreen.classList.add("hidden");
+    el.resultsScreen.classList.add("hidden");
+    el.calScreen.classList.add("hidden");
+    el.setupScreen.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function buildDraftProfile() {
+    if (state.draftGenres.length < 2 || state.draftGenres.length > 4) { showToast("Pick 2, 3, or 4 genres"); return null; }
+    if (!el.dobInput.value) { showToast("Enter your date of birth"); return null; }
+    const old = state.profile || {};
+    return {
+      platforms: [...state.draftPlatforms],
+      genres: [...state.draftGenres],
+      dob: el.dobInput.value,
+      gender: state.draftGender,
+      hand: state.draftHand,
+      traits: { company: el.companySelect.value, chrono: el.chronoSelect.value },
+      b0: old.b0 || null,
+      ratingsCount: old.ratingsCount || 0,
+      ratingsMap: old.ratingsMap || {},
+      feedbackLog: old.feedbackLog || [],
+      beta: old.beta || { v: 0, a: 0, ac: 0, inst: 0, pace: 0, year: 0 }
+    };
+  }
+
+  el.nextToCalBtn.addEventListener("click", () => {
+    const prof = buildDraftProfile(); if (!prof) return;
+    state.profile = prof; saveProfile(prof);
+    state.calKeyTimes = []; state.calIkts = []; state.calVoiceSession = null;
+    el.calTextarea.value = "";
+    el.calStatus.textContent = "Tip: Speaking captures your natural voice cadence + words alongside today's rhythm.";
+    el.setupScreen.classList.add("hidden");
+    el.calScreen.classList.remove("hidden");
+    window.scrollTo(0, 0);
+  });
+
+  el.skipCalDirectBtn.addEventListener("click", () => {
+    const prof = buildDraftProfile(); if (!prof) return;
+    state.profile = prof; saveProfile(prof); showPaper(); showToast("Profile updated");
+  });
+
+  el.cancelSetupBtn.addEventListener("click", () => showPaper());
+
+  el.resetRatingsBtn.addEventListener("click", () => {
+    if (!state.profile) return;
+    state.profile.ratingsCount = 0;
+    state.profile.ratingsMap = {};
+    state.profile.beta = { v: 0, a: 0, ac: 0, inst: 0, pace: 0, year: 0 };
+    saveProfile(state.profile);
+    openSetup(true);
+    showToast("Learned ratings cleared");
+  });
+
+  el.calTextarea.addEventListener("keydown", () => {
+    const now = performance.now();
+    if (state.calKeyTimes.length > 0) {
+      const dt = now - state.calKeyTimes[state.calKeyTimes.length - 1];
+      if (dt >= 35 && dt <= 2400) state.calIkts.push(dt);
+    }
+    state.calKeyTimes.push(now);
+  });
+
+  el.finishCalBtn.addEventListener("click", () => {
+    stopVoiceCapture();
+    const txt = el.calTextarea.value.trim(), bio = computeBiorhythms(state.profile.dob);
+    const words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+    if (!txt && !state.calVoiceSession) { showToast("Speak or type one short sentence, or tap Skip"); return; }
+    const muIkt = state.calIkts.length >= 3 ? mean(state.calIkts) : 210;
+    const sdIkt = state.calIkts.length >= 3 ? Math.max(25, std(state.calIkts, muIkt)) : 65;
+    state.profile.b0 = {
+      calibratedDate: new Date().toISOString().slice(0, 10),
+      bioAnchor: { P: bio.P, E: bio.E, I: bio.I },
+      muIkt, sdIkt,
+      voice: state.calVoiceSession ? {
+        meanRms: state.calVoiceSession.meanRms,
+        meanF0: state.calVoiceSession.meanF0 || 145,
+        sdF0: state.calVoiceSession.sdF0 || 18,
+        voicedRatio: state.calVoiceSession.voicedRatio,
+        wps: words / Math.max(1, state.calVoiceSession.durSec)
+      } : null
+    };
+    saveProfile(state.profile);
+    showPaper();
+    showToast("Personal baseline locked!");
+  });
+
+  el.skipCalBtn.addEventListener("click", () => { stopVoiceCapture(); showPaper(); });
+
+  /* 7. CUE STUDIO (TYPE + WRITE + DRAW + GAMES) */
+  function showPaper() {
+    stopVoiceCapture();
+    if (state.profile?.platforms) syncPlatformChips(state.profile.platforms);
+    el.setupScreen.classList.add("hidden");
+    el.calScreen.classList.add("hidden");
+    el.resultsScreen.classList.add("hidden");
+    el.paperScreen.classList.remove("hidden");
+    refreshInstallUi();
+    if (state.inputMode === "write" || state.inputMode === "draw") requestAnimationFrame(resizeCanvas);
+    window.scrollTo(0, 0);
+  }
+
+  function setPrompt() { el.promptText.textContent = PROMPTS[state.promptIdx]; }
+  el.nextPromptBtn.addEventListener("click", () => { state.promptIdx = (state.promptIdx + 1) % PROMPTS.length; setPrompt(); });
+  el.openProfileBtn.addEventListener("click", () => openSetup(true));
+  el.resProfileBtn.addEventListener("click", () => openSetup(true));
+
+  function renderVibeGrid() {
+    el.vibeGrid.innerHTML = VIBE_SCENES.map(s => `
+      <button type="button" class="vibe-tile ${state.selectedVibes.includes(s.id) ? "selected" : ""}" data-vibe="${s.id}" style="background:${s.bg}">
+        <span class="vibe-check">✓</span><span class="vibe-emoji">${s.emoji}</span>
+        <div><div class="vibe-name">${s.title}</div><div class="vibe-cap">${s.sub}</div></div>
+      </button>
+    `).join("");
+    el.vibeCountPill.textContent = `${state.selectedVibes.length} / 2 picked`;
+    el.vibeGrid.querySelectorAll(".vibe-tile").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.vibe, idx = state.selectedVibes.indexOf(id);
+        if (idx >= 0) state.selectedVibes.splice(idx, 1);
+        else { if (state.selectedVibes.length >= 2) state.selectedVibes.shift(); state.selectedVibes.push(id); }
+        renderVibeGrid();
+      });
+    });
+  }
+
+  function initPairsGame() {
+    state.pairsDeck = [...PAIR_SYMBOLS, ...PAIR_SYMBOLS]
+      .map((sym, i) => ({ id: i, sym, flipped: false, matched: false }))
+      .sort(() => Math.random() - 0.5);
+    state.pairsFlipped = [];
+    state.pairsMatched = 0;
+    state.pairsMoves = 0;
+    state.pairsStartMs = null;
+    state.pairsTapTimes = [];
+    state.pairsLocked = false;
+    state.pairsResult = null;
+    el.pairsResultBox.classList.add("hidden");
+    renderPairsGrid();
+  }
+
+  function renderPairsGrid() {
+    el.pairsGrid.innerHTML = state.pairsDeck.map((c, idx) =>
+      `<button type="button" class="pair-card ${c.matched ? "matched" : (c.flipped ? "flipped" : "")}" data-idx="${idx}" aria-label="Memory card">${(c.flipped || c.matched) ? c.sym : "?"}</button>`
+    ).join("");
+    el.pairsGrid.querySelectorAll(".pair-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.pairsLocked) return;
+        const idx = Number(btn.dataset.idx), card = state.pairsDeck[idx];
+        if (!card || card.flipped || card.matched) return;
+        const now = performance.now();
+        if (state.pairsStartMs === null) state.pairsStartMs = now;
+        state.pairsTapTimes.push(now);
+        card.flipped = true;
+        state.pairsFlipped.push(idx);
+        renderPairsGrid();
+        if (state.pairsFlipped.length === 2) {
+          state.pairsMoves++;
+          const [i1, i2] = state.pairsFlipped, c1 = state.pairsDeck[i1], c2 = state.pairsDeck[i2];
+          if (c1.sym === c2.sym) {
+            c1.matched = true; c2.matched = true; state.pairsMatched++; state.pairsFlipped = [];
+            renderPairsGrid();
+            if (state.pairsMatched === PAIR_SYMBOLS.length) {
+              const elapsedSec = Math.max(2, (performance.now() - state.pairsStartMs) / 1000);
+              const intervals = [];
+              for (let k = 1; k < state.pairsTapTimes.length; k++) intervals.push(state.pairsTapTimes[k] - state.pairsTapTimes[k - 1]);
+              const avgTapMs = mean(intervals) || 750, extraMoves = Math.max(0, state.pairsMoves - PAIR_SYMBOLS.length);
+              const fatigue = Math.round(clamp(((elapsedSec - 10) * 2.4) + (extraMoves * 4.5) + ((avgTapMs - 550) * 0.03), 8, 95));
+              const label = fatigue <= 32
+                ? `Cleared in ${elapsedSec.toFixed(1)}s (${state.pairsMoves} tries) — Razor sharp & alert!`
+                : fatigue <= 62
+                  ? `Cleared in ${elapsedSec.toFixed(1)}s (${state.pairsMoves} tries) — Steady, relaxed pace.`
+                  : `Cleared in ${elapsedSec.toFixed(1)}s (${state.pairsMoves} tries) — Brain's running warm; tuned for easy watching.`;
+              state.pairsResult = { elapsedSec, moves: state.pairsMoves, avgTapMs, fatigue, label };
+              el.pairsResultBox.textContent = label;
+              el.pairsResultBox.classList.remove("hidden");
+              showToast("Fatigue check locked! Tap Give Me 3 Sharp Picks");
+            }
+          } else {
+            state.pairsLocked = true;
+            setTimeout(() => {
+              c1.flipped = false; c2.flipped = false; state.pairsFlipped = []; state.pairsLocked = false; renderPairsGrid();
+            }, 580);
           }
         }
+      });
+    });
+  }
 
-        const niceNames = {
-          exhausted: 'Brain fried',
-          laugh: 'Need a laugh',
-          gripped: 'Hook me in',
-          cozy: 'Cozy & warm',
-          wired: 'Wired / intense',
-          escapist: 'Take me away',
-          nostalgic: 'Familiar comfort',
-          restless: 'Restless / edge'
-        };
-        return { mood: state.mood, label: niceNames[state.mood] || 'Tuned to you' };
+  el.resetPairsBtn.addEventListener("click", () => { initPairsGame(); showToast("Fresh grid ready"); });
+
+  el.cheekyToggleBtn.addEventListener("click", () => {
+    state.cheekyMode = !state.cheekyMode;
+    el.cheekyToggleBtn.classList.toggle("active", state.cheekyMode);
+    showToast(state.cheekyMode ? "Cheeky comedy mode ON" : "Normal mood matching");
+  });
+
+  function setMode(mode) {
+    if (mode !== "type") stopVoiceCapture();
+    state.inputMode = mode;
+    const isInk = (mode === "write" || mode === "draw");
+    el.tabType.classList.toggle("active", mode === "type");
+    el.tabWrite.classList.toggle("active", mode === "write");
+    el.tabDraw.classList.toggle("active", mode === "draw");
+    el.tabGames.classList.toggle("active", mode === "games");
+
+    el.cueCard.classList.toggle("hidden", mode === "games");
+    el.typeWrap.classList.toggle("hidden", mode !== "type");
+    el.drawWrap.classList.toggle("hidden", !isInk);
+    el.gamesWrap.classList.toggle("hidden", mode !== "games");
+
+    el.paperMicBtn.classList.toggle("hidden", mode !== "type");
+    el.undoPaperBtn.classList.toggle("hidden", !isInk);
+    el.cheekyToggleBtn.classList.toggle("hidden", mode !== "draw");
+
+    if (mode === "write") {
+      el.drawWatermark.textContent = "Write naturally with your finger or S-Pen...";
+      requestAnimationFrame(resizeCanvas);
+    } else if (mode === "draw") {
+      el.drawWatermark.textContent = "Doodle your mood with your finger or S-Pen...";
+      requestAnimationFrame(resizeCanvas);
+    } else if (mode === "games") {
+      renderVibeGrid();
+      if (!state.pairsDeck.length) initPairsGame();
+    } else {
+      el.paperTextarea.focus();
+    }
+  }
+
+  el.tabType.addEventListener("click", () => setMode("type"));
+  el.tabWrite.addEventListener("click", () => setMode("write"));
+  el.tabDraw.addEventListener("click", () => setMode("draw"));
+  el.tabGames.addEventListener("click", () => setMode("games"));
+
+  el.paperTextarea.addEventListener("keydown", e => {
+    const now = performance.now(); state.totalKeys++;
+    if (e.key === "Backspace" || e.key === "Delete") state.delKeys++;
+    if (state.keyTimes.length > 0) {
+      const dt = now - state.keyTimes[state.keyTimes.length - 1];
+      if (dt >= 35 && dt <= 2800) state.ikts.push(dt);
+    }
+    state.keyTimes.push(now);
+    pulseWaveform(1.1);
+    updateCadenceBadge();
+  });
+
+  el.paperTextarea.addEventListener("input", e => {
+    const now = performance.now();
+    if (e.inputType?.includes("delete")) state.delKeys++;
+    if (e.data && e.data.length >= 4) state.chunkBursts.push({ chars: e.data.length, t: now });
+    if (state.totalKeys === 0 && state.lastInputTs !== null) {
+      const dt = now - state.lastInputTs;
+      if (dt >= 40 && dt <= 2800) state.ikts.push(dt);
+    }
+    state.lastInputTs = now;
+    pulseWaveform(1.0);
+    updateCadenceBadge();
+  });
+
+  function resizeCanvas() {
+    const rect = el.drawWrap.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cssW = rect.width; cssH = rect.height;
+    el.canvas.width = Math.round(cssW * dpr);
+    el.canvas.height = Math.round(cssH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redrawCanvas();
+  }
+
+  function redrawCanvas() {
+    const strokes = getActiveStrokes();
+    ctx.clearRect(0, 0, cssW, cssH);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    for (const s of strokes) {
+      const pts = s.points; if (pts.length < 2) continue;
+      ctx.beginPath();
+      ctx.strokeStyle = s.mode === "draw" ? "#E50914" : "#F8FAFC";
+      ctx.lineWidth = s.isFinger ? 3.4 : (s.mode === "draw" ? 3.0 : 2.3);
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.stroke();
+    }
+    el.drawWatermark.style.display = strokes.length ? "none" : "flex";
+  }
+
+  function ptFromEvt(e) {
+    const r = el.canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp || performance.now(), p: typeof e.pressure === "number" ? e.pressure : 0.5 };
+  }
+
+  el.canvas.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    try { el.canvas.setPointerCapture(e.pointerId); } catch {}
+    state.isDrawing = true; state.activePtr = e.pointerId;
+    const pt = ptFromEvt(e), isFinger = e.pointerType === "touch";
+    state.currentStroke = { mode: state.inputMode, isFinger, start: pt.t, end: pt.t, points: [pt] };
+    getActiveStrokes().push(state.currentStroke);
+    el.drawWatermark.style.display = "none";
+  });
+
+  el.canvas.addEventListener("pointermove", e => {
+    if (!state.isDrawing || e.pointerId !== state.activePtr || !state.currentStroke) return;
+    e.preventDefault();
+    const evts = (typeof e.getCoalescedEvents === "function" && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+    const pts = state.currentStroke.points;
+    ctx.strokeStyle = state.currentStroke.mode === "draw" ? "#E50914" : "#F8FAFC";
+    ctx.lineCap = "round";
+    ctx.lineWidth = state.currentStroke.isFinger ? 3.4 : (state.currentStroke.mode === "draw" ? 3.0 : 2.3);
+    for (const ev of evts) {
+      const pt = ptFromEvt(ev), prev = pts[pts.length - 1];
+      if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 0.6 && (pt.t - prev.t) < 2) continue;
+      pts.push(pt); state.currentStroke.end = pt.t;
+      ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(pt.x, pt.y); ctx.stroke();
+    }
+  });
+
+  function endStroke(e) {
+    if (!state.isDrawing || e.pointerId !== state.activePtr) return;
+    state.isDrawing = false; state.activePtr = null; state.currentStroke = null;
+  }
+  el.canvas.addEventListener("pointerup", endStroke);
+  el.canvas.addEventListener("pointercancel", endStroke);
+
+  el.undoPaperBtn.addEventListener("click", () => {
+    const s = getActiveStrokes(); if (!s.length) return;
+    s.pop(); redrawCanvas();
+  });
+
+  function detectCheekyDoodle(strokes) {
+    if (!strokes || strokes.length < 3 || strokes.length > 10) return false;
+    const boxes = strokes.map(s => {
+      const xs = s.points.map(p => p.x), ys = s.points.map(p => p.y);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      return { minX, maxX, minY, maxY, w: maxX - minX, h: maxY - minY, cx: (minX + maxX) / 2, cy: (minY + maxY) / 2 };
+    }).filter(b => b.w > 12 || b.h > 12);
+    if (boxes.length < 3) return false;
+    for (let i = 0; i < boxes.length; i++) {
+      const stem = boxes[i]; if (stem.h < 95 || stem.h < stem.w * 1.15) continue;
+      const leftLoop = boxes.find((b, idx) => idx !== i && b.cx < stem.cx - stem.w * 0.25 && b.cy > stem.minY + stem.h * 0.42 && b.h < stem.h * 0.85);
+      const rightLoop = boxes.find((b, idx) => idx !== i && b.cx > stem.cx + stem.w * 0.25 && b.cy > stem.minY + stem.h * 0.42 && b.h < stem.h * 0.85);
+      if (leftLoop && rightLoop && Math.abs(leftLoop.cy - rightLoop.cy) < stem.h * 0.45) return true;
+    }
+    return false;
+  }
+
+  el.clearPaperBtn.addEventListener("click", () => {
+    stopVoiceCapture();
+    if (state.inputMode === "games") {
+      state.selectedVibes = []; renderVibeGrid(); initPairsGame(); showToast("Games reset"); return;
+    }
+    if (state.inputMode === "write") {
+      state.strokesByMode.write = []; redrawCanvas(); showToast("Writing cleared"); return;
+    }
+    if (state.inputMode === "draw") {
+      state.strokesByMode.draw = []; state.cheekyMode = false;
+      el.cheekyToggleBtn.classList.remove("active"); redrawCanvas(); showToast("Drawing cleared"); return;
+    }
+    el.paperTextarea.value = "";
+    state.keyTimes = []; state.ikts = []; state.totalKeys = 0; state.delKeys = 0;
+    state.chunkBursts = []; state.lastInputTs = null; state.voiceSession = null;
+    updateCadenceBadge();
+    showToast("Cue cleared");
+  });
+
+  /* 8. TWO-STAGE MATHEMATICAL ENGINE */
+  function computeBiorhythms(dobStr) {
+    const dob = new Date(dobStr + "T00:00:00"), today = new Date(); today.setHours(0, 0, 0, 0);
+    const daysAlive = Math.max(1, Math.floor((today - dob) / 86400000));
+    const ageYears = Math.max(12, Math.floor(daysAlive / 365.25)), birthYear = dob.getFullYear();
+    const P = Math.sin((2 * Math.PI * daysAlive) / 23);
+    const E = Math.sin((2 * Math.PI * daysAlive) / 28);
+    const I = Math.sin((2 * Math.PI * daysAlive) / 33);
+    const hr = new Date().getHours() + new Date().getMinutes() / 60;
+    const chrono = state.profile?.traits?.chrono || "balanced";
+    const peakHr = chrono === "early" ? 11.5 : (chrono === "night" ? 20.5 : 16.0);
+    return { daysAlive, ageYears, birthYear, P, E, I, circadian: Math.cos((2 * Math.PI * (hr - peakHr)) / 24) };
+  }
+
+  function channelLexical(rawText) {
+    const text = (rawText || "").trim(); if (!text) return null;
+    const tokens = text.toLowerCase().replace(/[^a-z'\s]/g, "").split(/\s+/).filter(Boolean);
+    if (!tokens.length) return null;
+    let vSum = 0, aSum = 0, dSum = 0, hits = 0, frictionHits = 0, firstPerson = 0, seenContrast = false;
+    const goalVotes = { calm: 0, focus: 0, lift: 0, hype_drive: 0, let_it_out: 0, nostalgia: 0 };
+    for (let i = 0; i < tokens.length; i++) {
+      const w = tokens[i];
+      if (FIRST_PERSON.has(w)) firstPerson++;
+      if (CONTRAST.has(w)) { seenContrast = true; continue; }
+      const entry = LEXICON[w]; if (!entry) continue;
+      hits++;
+      let mult = seenContrast ? 1.35 : 1.0;
+      if (i > 0 && INTENSIFIERS.has(tokens[i - 1])) mult *= 1.3;
+      if (i > 1 && INTENSIFIERS.has(tokens[i - 2])) mult *= 1.18;
+      const negated = (i > 0 && NEGATORS.has(tokens[i - 1])) || (i > 1 && NEGATORS.has(tokens[i - 2]));
+      if (negated) mult *= -0.82;
+      if (entry.friction && !negated) frictionHits++;
+      if (entry.goal && !negated && goalVotes[entry.goal] !== undefined) goalVotes[entry.goal] += (seenContrast ? 1.5 : 1.0);
+      vSum += entry.v * mult; aSum += entry.a * mult; dSum += entry.d * mult;
+    }
+    const norm = Math.sqrt(Math.max(1, hits));
+    let v = 52 + (vSum / norm) * 0.92, a = 50 + (aSum / norm) * 0.92, d = 54 + (dSum / norm) * 0.85;
+    const exclam = (text.match(/!/g) || []).length;
+    const capsRatio = text.length > 6 ? (text.replace(/[^A-Z]/g, "").length / text.length) : 0;
+    a += Math.min(14, exclam * 5.5) + (capsRatio > 0.45 ? 10 : 0);
+    if (firstPerson / tokens.length > 0.18 && v < 48) { v -= 5; d -= 5; }
+    let explicitGoal = null;
+    if (goalVotes.let_it_out >= 1) explicitGoal = "let_it_out";
+    else if (goalVotes.nostalgia >= 1) explicitGoal = "nostalgia";
+    else if (goalVotes.hype_drive >= 1) explicitGoal = "hype_drive";
+    else if (goalVotes.calm >= 1) explicitGoal = "calm";
+    else if (goalVotes.focus >= 1) explicitGoal = "focus";
+    else if (goalVotes.lift >= 1) explicitGoal = "lift";
+    return {
+      v: clamp(v, 8, 95), a: clamp(a, 8, 95), d: clamp(d, 10, 95),
+      load: clamp(35 + frictionHits * 18 + (v < 45 ? 12 : 0), 10, 95),
+      precision: hits > 0 ? clamp(0.45 + hits * 0.14, 0.45, 0.92) : 0.25,
+      wordCount: tokens.length, hits, explicitGoal
+    };
+  }
+
+  function channelKeystrokes(rawText) {
+    if (state.voiceSession !== null || (state.chunkBursts.length >= 2 && state.totalKeys < 5) || state.ikts.length < 3) return null;
+    const b0 = state.profile?.b0, baseMu = b0?.muIkt || 215, baseSd = b0?.sdIkt || 68;
+    const mu = mean(state.ikts), sd = std(state.ikts, mu), zSpeed = clamp((baseMu - mu) / Math.max(30, baseSd), -2.2, 2.2);
+    const burst = (sd + mu) > 0 ? (sd - mu) / (sd + mu) : 0;
+    const delRatio = clamp(state.delKeys / Math.max(state.totalKeys, rawText.length, 1), 0, 0.45);
+    return {
+      v: clamp(52 - delRatio * 22 + (zSpeed > 0.3 && burst < 0.25 ? 6 : 0), 20, 82),
+      a: clamp(50 + zSpeed * 16 + burst * 18, 12, 94),
+      d: clamp(55 + zSpeed * 8 - delRatio * 48, 12, 94),
+      load: clamp(28 + delRatio * 80 + Math.max(0, burst) * 32, 10, 95),
+      precision: b0 ? 0.55 : 0.36
+    };
+  }
+
+  function channelVoice(rawText) {
+    const vs = state.voiceSession; if (!vs) return null;
+    const b0v = state.profile?.b0?.voice, baseRms = b0v?.meanRms || 0.055, baseSdF0 = b0v?.sdF0 || 18, baseVoiced = b0v?.voicedRatio || 0.55;
+    const words = (rawText || "").trim().split(/\s+/).filter(Boolean).length, wps = words / Math.max(1, vs.durSec);
+    const rmsRatio = clamp((vs.meanRms || baseRms) / Math.max(0.015, baseRms), 0.4, 2.4);
+    const pitchVarRatio = clamp((vs.sdF0 || baseSdF0) / Math.max(6, baseSdF0), 0.4, 2.2);
+    const paceRatio = clamp(wps / Math.max(0.8, b0v?.wps || 2.3), 0.45, 2.1);
+    return {
+      v: clamp(50 + (pitchVarRatio - 0.9) * 16 - (vs.meanZcr > 0.14 ? 8 : 0), 18, 86),
+      a: clamp(48 + (rmsRatio - 1) * 24 + (paceRatio - 1) * 20 + (vs.voicedRatio - baseVoiced) * 18, 10, 95),
+      d: clamp(52 + (rmsRatio - 1) * 16 + (vs.voicedRatio - baseVoiced) * 14, 15, 92),
+      load: clamp(32 + Math.max(0, paceRatio - 1.15) * 32 + Math.max(0, vs.meanZcr - 0.11) * 180, 10, 92),
+      precision: vs.mode === "cadence" ? (b0v ? 0.42 : 0.30) : (b0v ? 0.62 : 0.42)
+    };
+  }
+
+  function channelInk(strokes, mode) {
+    if (!strokes.length) return null;
+    const vels = [], jerks = [], angles = [], pauses = [], centroids = [];
+    let tDown = 0, tAir = 0, sharpTurns = 0, totalTurns = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, dxEnergy = 0, dyEnergy = 0;
+    for (let s = 0; s < strokes.length; s++) {
+      const pts = strokes[s].points; if (!pts.length) continue;
+      tDown += Math.max(10, strokes[s].end - strokes[s].start);
+      if (s > 0) {
+        const gap = strokes[s].start - strokes[s - 1].end;
+        if (gap > 10 && gap < 6000) { tAir += gap; pauses.push(gap); }
       }
-
-      function scoreItem(item, targetMood) {
-        let s = 0;
-        if (item.moods.includes(targetMood)) s += 5;
-        if (item.brain === state.brain) s += 4;
-        else if ((item.brain === 'mid' && (state.brain === 'low' || state.brain === 'high')) || (state.brain === 'mid')) s += 1.5;
-        if (item.format === state.time) s += 4;
-        if (item.company.includes(state.company)) s += 2;
-        s += Math.random() * 1.4;
-        return s;
-      }
-
-      function generatePicks(isReroll) {
-        const { mood, label } = inferMood();
-        let pool = CATALOG.filter((item) => state.platforms.has(item.platform));
-
-        let fresh = pool.filter((item) => !state.shownTitles.has(item.title));
-        if (fresh.length < 3) {
-          state.shownTitles.clear();
-          fresh = [...pool];
+      let prevV = null, prevA = null, prevAng = null, sx = 0, sy = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i]; sx += p.x; sy += p.y;
+        if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+        if (i > 0) {
+          const dx = p.x - pts[i - 1].x, dy = p.y - pts[i - 1].y;
+          dxEnergy += Math.abs(dx); dyEnergy += Math.abs(dy);
+          const dist = Math.hypot(dx, dy), dt = Math.max(1, p.t - pts[i - 1].t), vel = dist / dt;
+          if (vel < 16) vels.push(vel);
+          if (prevV !== null) {
+            const acc = (vel - prevV) / dt;
+            if (prevA !== null) {
+              const j = Math.abs((acc - prevA) / dt) * 1000;
+              if (Number.isFinite(j) && j < 420) jerks.push(j);
+            }
+            prevA = acc;
+          }
+          prevV = vel;
+          if (dist > 1.5) {
+            const ang = Math.atan2(dy, dx);
+            if (prevAng !== null) {
+              let dAng = Math.abs(ang - prevAng);
+              if (dAng > Math.PI) dAng = 2 * Math.PI - dAng;
+              angles.push(dAng); totalTurns++;
+              if (dAng > 0.85) sharpTurns++;
+            }
+            prevAng = ang;
+          }
         }
-
-        const ranked = fresh
-          .map((item) => ({ item, score: scoreItem(item, mood) }))
-          .sort((a, b) => b.score - a.score);
-
-        const safeBet = ranked[0].item;
-        const comfortPool = ranked
-          .filter((r) => r.item.title !== safeBet.title)
-          .sort((a, b) => (b.item.comfort + b.score * 0.45) - (a.item.comfort + a.score * 0.45));
-        const comfortWatch = comfortPool[0].item;
-
-        const wildPool = ranked.filter(
-          (r) => r.item.title !== safeBet.title && r.item.title !== comfortWatch.title
-        );
-        const diffPlat = wildPool.find((r) => r.item.platform !== safeBet.platform);
-        const wildcard = (diffPlat || wildPool[Math.min(2, wildPool.length - 1)] || wildPool[0]).item;
-
-        const chosen = [
-          { role: 'The Safe Bet', item: safeBet },
-          { role: 'The Wildcard', item: wildcard },
-          { role: 'The Comfort Watch', item: comfortWatch }
-        ];
-
-        chosen.forEach((c) => state.shownTitles.add(c.item.title));
-        renderPicks(chosen, label, isReroll);
       }
-
-      function renderPicks(chosen, vibeLabel, isReroll) {
-        const results = document.getElementById('results');
-        const readout = document.getElementById('vibeReadout');
-        const grid = document.getElementById('picksGrid');
-
-        const brainText = { low: 'Switch off', mid: 'Easy watch', high: 'Hook me in' }[state.brain];
-        const timeText = { ep: 'Quick ep', film: 'Full film', series: 'Mini-series' }[state.time];
-        readout.innerHTML = `Tuned for <strong>${vibeLabel}</strong> &middot; ${brainText} &middot; ${timeText}`;
-
-        grid.innerHTML = chosen.map(({ role, item }) => {
-          const plat = PLATFORMS[item.platform];
-          return `
-            <article class="pick-card" style="--plat-color: ${plat.color};">
-              <div>
-                <div class="pick-top">
-                  <span class="role-tag">${role}</span>
-                  <span class="plat-badge">${plat.name}</span>
-                </div>
-                <h2 class="pick-title">${item.title}</h2>
-                <div class="pick-meta">${item.meta}</div>
-                <div class="pick-why">${item.pitch}</div>
-              </div>
-              <a class="open-btn" href="${plat.url(item.title)}" target="_blank" rel="noopener">
-                Open on ${plat.name} &rarr;
-              </a>
-            </article>
-          `;
-        }).join('');
-
-        results.classList.add('show');
-        if (!isReroll) {
-          results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+      centroids.push({ x: sx / pts.length, y: sy / pts.length });
+    }
+    const avgVel = mean(vels) || 0.42, sdVel = std(vels, avgVel), avgJerk = mean(jerks) || 1.25, tremor = mean(angles) || 0.35;
+    const angularity = totalTurns > 0 ? sharpTurns / totalTurns : 0.12, inkAir = tDown / Math.max(tAir, 1);
+    const coverage = clamp(((maxX - minX) * (maxY - minY)) / Math.max(1, cssW * cssH) * 100, 1, 100);
+    const vertRatio = dyEnergy / Math.max(1, dxEnergy + dyEnergy);
+    const lines = [];
+    for (const c of centroids) {
+      let ln = lines.find(l => Math.abs(l.my - c.y) < 42);
+      if (!ln) lines.push({ pts: [c], my: c.y });
+      else { ln.pts.push(c); ln.my = mean(ln.pts.map(p => p.y)); }
+    }
+    let wSlope = 0, wSum = 0;
+    for (const ln of lines) {
+      if (ln.pts.length < 3) continue;
+      const mx = mean(ln.pts.map(p => p.x)), my = mean(ln.pts.map(p => p.y));
+      let num = 0, den = 0;
+      for (const p of ln.pts) { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; }
+      if (den > 220) {
+        let deg = -Math.atan(num / den) * (180 / Math.PI);
+        if (state.profile?.hand === "left") deg += 1.2;
+        wSlope += clamp(deg, -16, 16) * ln.pts.length;
+        wSum += ln.pts.length;
       }
+    }
+    const slopeDeg = wSum > 0 ? wSlope / wSum : 0;
+    if (mode === "draw") {
+      return {
+        v: clamp(56 - angularity * 52 + (coverage > 22 && angularity < 0.16 ? 12 : 0) - Math.max(0, avgJerk - 1.8) * 6, 12, 92),
+        a: clamp(44 + (avgVel / 0.48 - 1) * 22 + angularity * 58 + (vertRatio - 0.45) * 32, 10, 95),
+        d: clamp(48 + coverage * 0.42 + (avgVel / 0.48 - 1) * 14, 15, 92),
+        load: clamp(25 + angularity * 85 + sdVel * 24, 10, 95),
+        precision: 0.65
+      };
+    }
+    const meanPause = mean(pauses) || 210;
+    const esi = Math.pow(clamp(meanPause / 240, 0.35, 2.8), 1.618) * (1 + clamp(sdVel / Math.max(avgVel, 0.2) * 0.25, 0.05, 0.6));
+    return {
+      v: clamp(54 + slopeDeg * 3.0 - (esi - 1.1) * 12 - Math.max(0, tremor - 0.42) * 16, 12, 92),
+      a: clamp(48 + (avgVel / 0.42 - 1) * 26 + (avgJerk / 1.3 - 1) * 16 + sdVel * 14, 10, 95),
+      d: clamp(52 + clamp((inkAir - 1) * 12, -16, 20) + (coverage > 15 ? 6 : 0), 14, 92),
+      load: clamp(26 + (esi - 0.85) * 24 + tremor * 22, 10, 95),
+      precision: 0.68
+    };
+  }
 
-      document.getElementById('findBtn').addEventListener('click', () => generatePicks(false));
-      document.getElementById('rerollBtn').addEventListener('click', () => generatePicks(true));
-    })();
-  </script>
+  function runTwoStageEngine() {
+    const p = state.profile, rawText = el.paperTextarea.value.trim(), activeInk = getActiveStrokes();
+    const isInkMode = state.inputMode === "write" || state.inputMode === "draw";
+    const hasText = rawText.length > 0, hasInk = isInkMode && activeInk.length > 0, bio = computeBiorhythms(p.dob);
+    const channels = []; let primarySource = "Typed Mood";
+
+    const lex = hasText && state.inputMode === "type" ? channelLexical(rawText)
+      : (hasText && !hasInk && !state.selectedVibes.length && !state.pairsResult ? channelLexical(rawText) : null);
+    const keys = lex ? channelKeystrokes(rawText) : null;
+    const voice = lex && state.voiceSession ? channelVoice(rawText) : null;
+    const ink = hasInk ? channelInk(activeInk, state.inputMode) : null;
+
+    let vibeCh = null;
+    if (state.selectedVibes.length > 0 && (state.inputMode === "games" || (!lex && !ink))) {
+      const picked = state.selectedVibes.map(id => VIBE_SCENES.find(s => s.id === id)).filter(Boolean);
+      if (picked.length) vibeCh = { name: "vibes", v: mean(picked.map(s => s.v)), a: mean(picked.map(s => s.a)), d: mean(picked.map(s => s.d)), load: 35, precision: 0.78 };
+    }
+    let pairsCh = null;
+    if (state.pairsResult && (state.inputMode === "games" || (!lex && !ink))) {
+      const fat = state.pairsResult.fatigue;
+      pairsCh = { name: "pairs", v: clamp(66 - fat * 0.34, 24, 82), a: clamp(78 - fat * 0.56, 18, 86), d: clamp(74 - fat * 0.42, 22, 86), load: fat, precision: 0.64, fatigue: fat };
+    }
+
+    if (lex) channels.push({ name: "lex", ...lex });
+    if (keys) channels.push({ name: "keys", ...keys });
+    if (voice) { channels.push({ name: "voice", ...voice }); primarySource = "Voice + Text"; }
+    if (ink) { channels.push({ name: state.inputMode, ...ink }); primarySource = state.inputMode === "draw" ? "Drawing" : "Handwriting"; }
+    if (vibeCh) channels.push(vibeCh);
+    if (pairsCh) channels.push(pairsCh);
+
+    if (vibeCh && pairsCh) primarySource = "Games + Vibe";
+    else if (vibeCh) primarySource = "Visual Vibe";
+    else if (pairsCh) primarySource = "Memory Check";
+    if (!voice && lex && keys) primarySource = "Typing + Words";
+
+    const isCheekyDoodle = state.inputMode === "draw" && (state.cheekyMode || detectCheekyDoodle(activeInk));
+    channels.push({ name: "bio", v: 52 + 16 * bio.E + 6 * bio.circadian, a: 50 + 18 * bio.P + 10 * bio.circadian, d: 52 + 12 * bio.I, load: 38 - 10 * bio.E, precision: 0.22 });
+
+    let wTotal = 0, v1 = 0, a1 = 0, d1 = 0, l1 = 0;
+    for (const c of channels) {
+      wTotal += c.precision; v1 += c.v * c.precision; a1 += c.a * c.precision; d1 += c.d * c.precision; l1 += c.load * c.precision;
+    }
+    v1 /= wTotal; a1 /= wTotal; d1 /= wTotal; l1 /= wTotal;
+
+    const peakYear = clamp(bio.birthYear + 19, 1980, new Date().getFullYear() - 2);
+    const decay = 1 / (1 + 0.30 * (p.ratingsCount || 0));
+    let priorV = 0, priorA = 0, priorAc = 0, priorInst = 0;
+    if (bio.ageYears < 26) { priorA += 5; priorAc -= 5; } else if (bio.ageYears > 44) { priorA -= 4; priorAc += 6; }
+    if (p.gender === "female") { priorV += 2; priorAc += 3; } else if (p.gender === "male") { priorA += 3; priorAc -= 2; }
+
+    const beta = p.beta || { v: 0, a: 0, ac: 0, inst: 0, pace: 0, year: 0 };
+    const v2 = Math.round(clamp(v1 + priorV * decay + beta.v, 8, 95));
+    const a2 = Math.round(clamp(a1 + priorA * decay + beta.a, 8, 95));
+    const d2 = Math.round(clamp(d1, 10, 95)), load2 = Math.round(clamp(l1, 8, 95));
+    const explicitGoal = lex?.explicitGoal || null;
+
+    let tag, heading, desc, recIntent;
+    if (isCheekyDoodle) { tag = "Cheeky Mode"; heading = "Caught You Being Silly!"; desc = "Cheeky doodle spotted — queuing up gloriously funny, unhinged comedies across your apps."; recIntent = "lift"; }
+    else if (pairsCh && pairsCh.fatigue >= 65 && !vibeCh) { tag = "Brain Running Warm"; heading = "Slower Reaction Pace — Switch Off Mode"; desc = "Your memory check showed mental fatigue. Zero-effort comfort watches that ask nothing from you."; recIntent = "calm"; }
+    else if (explicitGoal === "let_it_out") { tag = "Dark & Gritty"; heading = "Ready for Something Raw & Intense"; desc = "High tension detected — sharp, uncompromising crime and dark thrillers instead of sugary fluff."; recIntent = "let_it_out"; }
+    else if (explicitGoal === "nostalgia") { tag = "Throwback Era"; heading = "Familiar Comfort & Nostalgia"; desc = `Anchored around your golden era (~${peakYear}) and timeless classics across your apps.`; recIntent = "nostalgia"; }
+    else if (explicitGoal === "hype_drive") { tag = "Adrenaline Rush"; heading = "Fast Pacing & Big Momentum"; desc = "High-velocity action, heists, and fast-cut thrillers locked in for tonight."; recIntent = "hype_drive"; }
+    else if (explicitGoal === "calm") { tag = "Switch Off"; heading = "Brain Fried — Time to Exhale"; desc = "Low-load, warm, zero-stress picks tuned so you can switch off completely."; recIntent = "calm"; }
+    else if (explicitGoal === "focus") { tag = "Hook Me In"; heading = "Dialled In for Deep Immersion"; desc = "Gripping, layered storytelling and clever mysteries that hold your full attention."; recIntent = "focus"; }
+    else if (v2 < 46 && a2 >= 58) { tag = "Wired / Tense"; heading = "High Energy & Built-Up Tension"; desc = "Your pace carries edge — stay with it, tap Dark & Gritty, or tap Switch Off to decompress."; recIntent = "current"; }
+    else if (v2 >= 56 && a2 >= 58) { tag = "Energised"; heading = "Bright Energy & Fast Pace"; desc = "Upbeat cadence and forward drive — crisp comedies and high-momentum picks ready."; recIntent = "current"; }
+    else if (v2 < 46 && a2 < 46) { tag = "Low Battery"; heading = "Quiet Weight & Slower Pace"; desc = "Easy, comforting watches without fake hype — tap Make Me Laugh anytime for a lift."; recIntent = "current"; }
+    else if (v2 >= 56 && a2 < 46) { tag = "Grounded"; heading = "Cosy, Steady Headspace"; desc = "Balanced and unhurried. Warm, easy-flowing picks across your streaming apps."; recIntent = "current"; }
+    else { tag = "Steady Flow"; heading = "Balanced Tonight"; desc = "Even cadence and clear tone — 3 sharp picks ready so you skip the 40-minute scroll."; recIntent = "current"; }
+
+    return {
+      primarySource, bio, decay, peakYear, priorAc: priorAc * decay, priorInst: priorInst * decay,
+      v1: Math.round(v1), a1: Math.round(a1), v: v2, a: a2, d: d2, load: load2,
+      tag, heading, desc, recIntent, isCheeky: isCheekyDoodle
+    };
+  }
+
+  function computeWatchTarget(analysis, intent) {
+    const beta = state.profile.beta || { v: 0, a: 0, ac: 0, inst: 0, pace: 0, year: 0 };
+    const { v, a, bio, peakYear, priorAc, priorInst } = analysis;
+    let tV = v, tA = a, tAc = 48 + priorAc + (beta.ac || 0) - 8 * bio.circadian;
+    let tInst = 42 + priorInst + 10 * bio.I + (beta.inst || 0), tPace = 45 + a * 0.52 + (beta.pace || 0);
+    let tYear = clamp(Math.round(peakYear + (beta.year || 0)), 1980, new Date().getFullYear());
+
+    if (intent === "calm") { tV = clamp(Math.max(v + 16, 76), 65, 94); tA = clamp(Math.min(a - 32, 42), 20, 48); tAc = clamp(tAc + 28, 50, 96); tInst = clamp(tInst - 18, 15, 48); tPace = clamp(42 + tA * 0.35, 38, 66); }
+    else if (intent === "focus") { tV = clamp(v, 36, 72); tA = clamp(Math.max(a + 10, 68), 58, 86); tInst = clamp(tInst + 34, 65, 98); tPace = clamp(64 + tA * 0.2, 60, 86); }
+    else if (intent === "lift") { tV = clamp(Math.max(v + 28, 84), 76, 96); tA = clamp(Math.max(a + 14, 64), 50, 86); tAc = clamp(tAc + 8, 40, 85); tInst = clamp(tInst - 16, 15, 45); tPace = clamp(62 + tA * 0.2, 55, 82); }
+    else if (intent === "hype_drive") { tV = clamp(Math.max(v + 12, 62), 48, 88); tA = clamp(Math.max(a + 28, 84), 78, 96); tAc = clamp(tAc - 28, 12, 42); tPace = clamp(78 + tA * 0.16, 78, 96); }
+    else if (intent === "let_it_out") { tV = clamp(Math.min(v - 16, 32), 18, 44); tA = clamp(Math.max(a + 24, 80), 72, 94); tAc = clamp(tAc - 22, 16, 46); tInst = clamp(tInst + 18, 60, 92); tPace = clamp(72 + tA * 0.16, 68, 90); }
+    else if (intent === "nostalgia") { tV = clamp(Math.max(v + 14, 78), 64, 94); tA = clamp(a, 42, 74); tAc = clamp(tAc + 18, 50, 90); tYear = clamp(Math.round(peakYear), 1980, 2012); }
+
+    return {
+      tV: Math.round(clamp(tV, 10, 96)),
+      tA: Math.round(clamp(tA, 12, 96)),
+      tAc: Math.round(clamp(tAc, 10, 96)),
+      tInst: Math.round(clamp(tInst, 10, 98)),
+      tPace: Math.round(clamp(tPace, 35, 96)),
+      tYear
+    };
+  }
+
+  function rankCatalog(target, analysis) {
+    const activePlats = new Set(state.profile.platforms || ["netflix", "prime", "iplayer"]);
+    const favGenres = new Set(state.profile.genres || []);
+    const ratings = state.profile.ratingsMap || {};
+    const isNostalgia = state.intent === "nostalgia";
+    const eraWeight = isNostalgia ? 36 : (10 * analysis.decay + 4), eraSigma = isNostalgia ? 10 : 16;
+
+    let pool = CATALOG.filter(s => activePlats.has(s.platform) && (analysis.isCheeky ? true : !s.silly));
+    if (state.formatFilter !== "any") {
+      const fmtFiltered = pool.filter(s => s.format === state.formatFilter);
+      if (fmtFiltered.length >= 3) pool = fmtFiltered;
+    }
+
+    return pool.map(s => {
+      const dV = (s.v - target.tV) * 1.25;
+      const dA = (s.a - target.tA) * 1.30;
+      const dAc = (s.ac - target.tAc) * 0.45;
+      const dInst = (s.inst - target.tInst) * (state.intent === "focus" ? 0.85 : 0.35);
+      const dPace = (s.pace - target.tPace) * (state.intent === "hype_drive" ? 0.35 : 0.18);
+      const yDiff = s.year - target.tYear;
+      const eraBonus = eraWeight * Math.exp(-(yDiff * yDiff) / (2 * eraSigma * eraSigma));
+      const genreBonus = favGenres.has(s.genre) ? 14 : 0;
+      const prevR = ratings[s.id] || 0;
+      const ratingAdj = prevR === 1 ? 65 : prevR === 2 ? 34 : prevR === 4 ? -6 : prevR === 5 ? -11 : 0;
+      const recentPen = state.recentShowIds.includes(s.id) ? 10 : 0;
+      const sillyBoost = (analysis.isCheeky && s.silly) ? -95 : 0;
+      const dist = Math.max(0, Math.sqrt(dV * dV + dA * dA + dAc * dAc + dInst * dInst + dPace * dPace) - eraBonus - genreBonus + ratingAdj + recentPen + sillyBoost);
+      return { ...s, dist, fitPct: Math.round(clamp(99 - dist * 0.48, 72, 99)), userRating: prevR };
+    }).sort((a, b) => a.dist - b.dist);
+  }
+
+  function applyShowRating(show, stars, target) {
+    const p = state.profile, isNew = !p.ratingsMap[show.id];
+    p.ratingsMap[show.id] = stars;
+    if (isNew) p.ratingsCount = (p.ratingsCount || 0) + 1;
+    const s = (stars - 3) / 2, lr = 0.17;
+    p.beta.v = clamp((p.beta.v || 0) + lr * s * ((show.v ?? target.tV) - target.tV), -22, 22);
+    p.beta.a = clamp((p.beta.a || 0) + lr * s * ((show.a ?? target.tA) - target.tA), -22, 22);
+    p.beta.ac = clamp((p.beta.ac || 0) + lr * s * ((show.ac ?? target.tAc) - target.tAc), -26, 26);
+    p.beta.inst = clamp((p.beta.inst || 0) + lr * s * ((show.inst ?? target.tInst) - target.tInst), -24, 24);
+    p.beta.pace = clamp((p.beta.pace || 0) + 0.14 * s * ((show.pace ?? target.tPace) - target.tPace), -24, 24);
+    p.beta.year = clamp((p.beta.year || 0) + 0.22 * s * ((show.year ?? target.tYear) - target.tYear), -24, 24);
+    saveProfile(p);
+    showToast(stars >= 4 ? `Rated ${stars}★ — tuned closer to this vibe` : (stars <= 2 ? `Rated ${stars}★ — steering away from this style` : "Rated 3★"));
+    renderResults(false);
+  }
+
+  /* 9. RENDER RESULTS (3 SHARP PICKS + 9-PICK QUEUE) */
+  function renderResults(recordRecent = true) {
+    const analysis = state.lastAnalysis; if (!analysis) return;
+    const target = computeWatchTarget(analysis, state.intent);
+    el.stateTag.textContent = analysis.tag;
+    el.inputBadge.textContent = analysis.primarySource;
+    el.stateHeading.textContent = analysis.heading;
+    el.stateDesc.textContent = analysis.desc;
+
+    if (state.intent !== "current") {
+      const dest = INTENT_LABELS[state.intent] || state.intent;
+      el.intentShiftNote.textContent = `${analysis.tag} → ${dest}${state.intent === "nostalgia" ? ` (~${target.tYear} era)` : ""}`;
+      el.intentShiftNote.classList.remove("hidden");
+    } else {
+      el.intentShiftNote.classList.add("hidden");
+    }
+
+    refreshInstallUi();
+    el.intentRow.querySelectorAll(".intent-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.intent === state.intent));
+
+    const ranked = rankCatalog(target, analysis);
+    if (!ranked.length) return;
+
+    // 1. The Top Match
+    const safePool = ranked;
+    const safePick = safePool[state.swapOffsets[0] % safePool.length];
+
+    // 2. The Comfort Watch (highest warmth/comfort score excluding safePick)
+    const comfortPool = ranked
+      .filter(s => s.id !== safePick.id)
+      .sort((a, b) => (b.ac + b.v * 0.4 - b.dist * 0.45) - (a.ac + a.v * 0.4 - a.dist * 0.45));
+    const comfortPick = (comfortPool.length ? comfortPool : ranked)[state.swapOffsets[1] % Math.max(1, comfortPool.length)];
+
+    // 3. The Wildcard (prefers a different platform or high-immersion twist)
+    const wildPool = ranked.filter(s => s.id !== safePick.id && s.id !== comfortPick.id);
+    const diffPlatPool = wildPool.filter(s => s.platform !== safePick.platform);
+    const finalWildPool = diffPlatPool.length ? diffPlatPool : (wildPool.length ? wildPool : ranked);
+    const wildPick = finalWildPool[state.swapOffsets[2] % finalWildPool.length];
+
+    const chosen = [
+      { role: "The Top Match", show: safePick, slot: 0 },
+      { role: "The Wildcard", show: wildPick, slot: 2 },
+      { role: "The Comfort Watch", show: comfortPick, slot: 1 }
+    ];
+
+    const pickLookup = {};
+    chosen.forEach(c => { pickLookup[c.show.id] = c.show; });
+
+    el.picksList.innerHTML = chosen.map(({ role, show, slot }) => {
+      const plat = PLATFORMS[show.platform];
+      const posterSrc = state.posterCache[show.id] || FALLBACK_POSTER;
+      const starsHtml = [1, 2, 3, 4, 5].map(n =>
+        `<button type="button" class="star-btn ${show.userRating >= n ? "lit" : ""}" data-show="${escHtml(show.id)}" data-stars="${n}" aria-label="Rate ${n} stars">★</button>`
+      ).join("");
+      return `
+        <article class="pick-card" style="--plat-color:${plat.color};">
+          <div class="pick-top">
+            <span class="role-cluster">
+              <span class="role-badge">${role}</span>
+              <span class="plat-badge">${plat.name}</span>
+            </span>
+            <span class="fit-meta">${show.fitPct}% match</span>
+          </div>
+          <div class="show-main-row">
+            <div class="poster-wrap"><img class="poster-art" src="${posterSrc}" data-poster-id="${escHtml(show.id)}" alt="" loading="lazy" /></div>
+            <div class="show-info">
+              <h3 class="show-title">${escHtml(show.title)}</h3>
+              <p class="show-meta">${show.year} · ${escHtml(show.meta)}</p>
+              <p class="show-pitch">${escHtml(show.pitch)}</p>
+            </div>
+          </div>
+          <a href="${plat.url(show.title)}" target="_blank" rel="noopener noreferrer" class="watch-open-btn">
+            ▶ Watch on ${plat.name}
+          </a>
+          <div class="pick-footer">
+            <div class="star-bar"><span class="star-label">Rate:</span>${starsHtml}</div>
+            <button type="button" class="swap-btn" data-slot="${slot}">↻ Swap</button>
+          </div>
+        </article>`;
+    }).join("");
+
+    const queue = ranked.slice(0, 9);
+    state.queueShows = queue;
+    el.queueList.innerHTML = queue.map((s, idx) => {
+      const plat = PLATFORMS[s.platform];
+      return `
+        <div class="queue-row" style="--plat-color:${plat.color};">
+          <span class="queue-num">${idx + 1}</span>
+          <div class="queue-info">
+            <div class="queue-title">${escHtml(s.title)}</div>
+            <div class="queue-sub">${plat.name} · ${s.year} · ${escHtml(s.meta)}</div>
+          </div>
+          <a href="${plat.url(s.title)}" target="_blank" rel="noopener noreferrer" class="queue-go">Watch ↗</a>
+        </div>`;
+    }).join("");
+
+    if (recordRecent) {
+      state.recentShowIds = [...chosen.map(c => c.show.id), ...state.recentShowIds].slice(0, 18);
+    }
+
+    el.picksList.querySelectorAll(".star-btn").forEach(btn => btn.addEventListener("click", () => {
+      const sh = pickLookup[btn.dataset.show] || CATALOG.find(x => x.id === btn.dataset.show);
+      if (sh) applyShowRating(sh, Number(btn.dataset.stars), target);
+    }));
+
+    el.picksList.querySelectorAll(".swap-btn").forEach(btn => btn.addEventListener("click", () => {
+      const slot = Number(btn.dataset.slot);
+      state.swapOffsets[slot] = (state.swapOffsets[slot] || 0) + 1;
+      renderResults(false);
+    }));
+
+    hydratePosters(chosen.map(c => c.show));
+    state.shareText = `My WatchCue picks tonight (${analysis.tag}):\n` + chosen.map(c => `🎬 ${c.role}: ${c.show.title} (${PLATFORMS[c.show.platform].name})`).join("\n");
+    updateDevDrawer();
+  }
+
+  function updateDevDrawer() {
+    const analysis = state.lastAnalysis; if (!analysis) return;
+    const target = computeWatchTarget(analysis, state.intent), b = analysis.bio;
+    el.devDrawer.innerHTML = `
+      <div><strong>[DEV AUDIT — WatchCue]</strong></div>
+      <div>SW: ${escHtml(swActiveVersion)} | Active Apps: ${(state.profile.platforms || []).join(", ")}</div>
+      <div>Stage 1: V=${analysis.v1}, A=${analysis.a1}, D=${analysis.d}, Load=${analysis.load}</div>
+      <div>Stage 2 (${escHtml(state.intent)}): V=${analysis.v}, A=${analysis.a} → Target V:${target.tV} A:${target.tA} Ac:${target.tAc} Inst:${target.tInst} Pace:${target.tPace} Era:${target.tYear}</div>
+      <div>Biorhythm (t=${b.daysAlive}d): P=${b.P.toFixed(2)} E=${b.E.toFixed(2)} I=${b.I.toFixed(2)} Circ=${b.circadian.toFixed(2)}</div>
+      <div>Prior Decay: ${Math.round(analysis.decay * 100)}% (${state.profile.ratingsCount} ratings) | B0: ${state.profile.b0 ? "Locked" : "None"}</div>`;
+  }
+
+  /* 10. ACTIONS, REROLL, SHARE & FEEDBACK */
+  el.analyzeBtn.addEventListener("click", () => {
+    stopVoiceCapture();
+    const hasText = el.paperTextarea.value.trim().length > 0;
+    const hasInk = (state.inputMode === "write" || state.inputMode === "draw") && getActiveStrokes().length > 0;
+    const hasGame = state.selectedVibes.length > 0 || Boolean(state.pairsResult);
+    if (!hasText && !hasInk && !hasGame) {
+      showToast("Type, speak, write, draw, or try a quick game first");
+      return;
+    }
+    state.lastAnalysis = runTwoStageEngine();
+    state.intent = state.lastAnalysis.recIntent;
+    state.swapOffsets = [0, 0, 0];
+    state.selectedFeedback = null;
+    el.fbChips.querySelectorAll(".fb-chip").forEach(b => b.classList.remove("selected"));
+    el.fbNoteInput.value = "";
+    el.devDrawer.classList.add("hidden");
+    el.queueBody.classList.add("hidden");
+    el.queueArrow.textContent = "▾";
+    renderResults(true);
+    el.paperScreen.classList.add("hidden");
+    el.resultsScreen.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  el.backToPaperBtn.addEventListener("click", () => showPaper());
+
+  el.intentRow.querySelectorAll(".intent-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.intent = btn.dataset.intent;
+      state.swapOffsets = [0, 0, 0];
+      renderResults(false);
+    });
+  });
+
+  el.rerollAllBtn.addEventListener("click", () => {
+    state.swapOffsets = [
+      (state.swapOffsets[0] || 0) + 1,
+      (state.swapOffsets[1] || 0) + 1,
+      (state.swapOffsets[2] || 0) + 1
+    ];
+    renderResults(true);
+    showToast("Fresh 3 picks rolled");
+  });
+
+  el.queueToggleBtn.addEventListener("click", () => {
+    const hidden = el.queueBody.classList.toggle("hidden");
+    el.queueArrow.textContent = hidden ? "▾" : "▴";
+  });
+
+  el.copyQueueBtn.addEventListener("click", () => {
+    if (!state.queueShows.length) return;
+    copyText([`WatchCue — Top 9 Queue (${state.lastAnalysis?.tag || ""})`, ...state.queueShows.map((s, i) => `${i + 1}. ${s.title} (${PLATFORMS[s.platform].name})`)].join("\n"), "Watch queue copied!");
+  });
+
+  el.shareBtn.addEventListener("click", async () => {
+    if (!state.shareText) return;
+    if (navigator.share) {
+      try { await navigator.share({ title: "My WatchCue Picks", text: state.shareText }); return; }
+      catch (e) { if (e?.name === "AbortError") return; }
+    }
+    copyText(state.shareText, "Picks copied to share!");
+  });
+
+  el.fbChips.querySelectorAll(".fb-chip").forEach(btn => btn.addEventListener("click", () => {
+    state.selectedFeedback = btn.dataset.fb;
+    el.fbChips.querySelectorAll(".fb-chip").forEach(b => b.classList.toggle("selected", b === btn));
+  }));
+
+  el.fbSendBtn.addEventListener("click", () => {
+    const note = el.fbNoteInput.value.trim();
+    if (!state.selectedFeedback && !note) { showToast("Tap how close it felt or add a quick note"); return; }
+    const entry = { date: new Date().toISOString().slice(0, 10), rating: state.selectedFeedback || "note", mood: state.lastAnalysis?.tag || "", intent: state.intent, note };
+    state.profile.feedbackLog = (state.profile.feedbackLog || []).concat(entry).slice(-30);
+    saveProfile(state.profile);
+    el.fbNoteInput.value = "";
+    showToast("Saved on your device — thank you!");
+  });
+
+  el.stateTag.addEventListener("click", () => {
+    state.devTapCount++; clearTimeout(state.devTapTimer);
+    if (state.devTapCount >= 3) { el.devDrawer.classList.toggle("hidden"); updateDevDrawer(); state.devTapCount = 0; }
+    else state.devTapTimer = setTimeout(() => { state.devTapCount = 0; }, 500);
+  });
+
+  window.addEventListener("resize", () => {
+    if (state.inputMode === "write" || state.inputMode === "draw") resizeCanvas();
+  });
+
+  setPrompt();
+  refreshInstallUi();
+  if (!state.profile || !state.profile.genres || state.profile.genres.length < 2) openSetup(false);
+  else showPaper();
+})();
+</script>
 </body>
 </html>
