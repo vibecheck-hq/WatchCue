@@ -1640,7 +1640,7 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
       <div class="state-row">
         <span id="stateTag" class="state-tag">—</span>
         <span class="badge-cluster">
-          <span class="engine-pill">⚡ Instant Engine</span>
+          <button id="enginePill" type="button" class="engine-pill" style="cursor:pointer;" title="Inspect live neuroscience telemetry">⚡ Signal Engine ▾</button>
           <span id="inputBadge" class="input-badge">—</span>
         </span>
       </div>
@@ -2022,7 +2022,7 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
     paperMicLabel: $("paperMicLabel"), cheekyToggleBtn: $("cheekyToggleBtn"),
     undoPaperBtn: $("undoPaperBtn"), clearPaperBtn: $("clearPaperBtn"), analyzeBtn: $("analyzeBtn"),
     resultsScreen: $("resultsScreen"), backToPaperBtn: $("backToPaperBtn"), resProfileBtn: $("resProfileBtn"),
-    stateTag: $("stateTag"), inputBadge: $("inputBadge"),
+    stateTag: $("stateTag"), enginePill: $("enginePill"), inputBadge: $("inputBadge"),
     stateHeading: $("stateHeading"), intentShiftNote: $("intentShiftNote"), stateDesc: $("stateDesc"),
     intentRow: $("intentRow"), installBanner: $("installBanner"), bannerInstallBtn: $("bannerInstallBtn"),
     dismissInstallBtn: $("dismissInstallBtn"), picksSubLabel: $("picksSubLabel"), picksList: $("picksList"),
@@ -2748,7 +2748,15 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
 
   function ptFromEvt(e) {
     const r = el.canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp || performance.now(), p: typeof e.pressure === "number" ? e.pressure : 0.5 };
+    return {
+      x: e.clientX - r.left,
+      y: e.clientY - r.top,
+      t: e.timeStamp || performance.now(),
+      p: typeof e.pressure === "number" ? e.pressure : 0.5,
+      tx: typeof e.tiltX === "number" ? e.tiltX : 0,
+      ty: typeof e.tiltY === "number" ? e.tiltY : 0,
+      pt: e.pointerType || "mouse"
+    };
   }
 
   el.canvas.addEventListener("pointerdown", e => {
@@ -2825,18 +2833,31 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
     showToast("Cue cleared");
   });
 
-  /* 8. TWO-STAGE MATHEMATICAL ENGINE */
+  /* 8. EMPIRICAL NEUROSCIENCE & GRAPHONOMICS ENGINE (v3 — Zero Pseudoscience) */
+  function kimJoBurstiness(intervals) {
+    const x = intervals.filter(v => Number.isFinite(v) && v > 0);
+    const n = x.length;
+    if (n < 2) return 0;
+    const mu = mean(x), sd = std(x, mu);
+    if (mu <= 0) return 0;
+    const r = sd / mu;
+    const sp = Math.sqrt(n + 1), sm = Math.sqrt(n - 1);
+    const den = (sp - 2) * r + sm;
+    return Math.abs(den) < 1e-12 ? 0 : clamp((sp * r - sm) / den, -1, 1);
+  }
+
   function computeBiorhythms(dobStr) {
-    const dob = new Date(dobStr + "T00:00:00"), today = new Date(); today.setHours(0, 0, 0, 0);
+    // Clean circadian & era context only (biorhythm sine pseudoscience removed)
+    const dob = new Date((dobStr || "1995-06-15") + "T00:00:00");
+    const today = new Date(); today.setHours(0, 0, 0, 0);
     const daysAlive = Math.max(1, Math.floor((today - dob) / 86400000));
-    const ageYears = Math.max(12, Math.floor(daysAlive / 365.25)), birthYear = dob.getFullYear();
-    const P = Math.sin((2 * Math.PI * daysAlive) / 23);
-    const E = Math.sin((2 * Math.PI * daysAlive) / 28);
-    const I = Math.sin((2 * Math.PI * daysAlive) / 33);
+    const ageYears = Math.max(12, Math.floor(daysAlive / 365.25));
+    const birthYear = Number.isFinite(dob.getFullYear()) ? dob.getFullYear() : 1995;
     const hr = new Date().getHours() + new Date().getMinutes() / 60;
     const chrono = state.profile?.traits?.chrono || "balanced";
     const peakHr = chrono === "early" ? 11.5 : (chrono === "night" ? 20.5 : 16.0);
-    return { daysAlive, ageYears, birthYear, P, E, I, circadian: Math.cos((2 * Math.PI * (hr - peakHr)) / 24) };
+    const circadian = Math.cos((2 * Math.PI * (hr - peakHr)) / 24);
+    return { daysAlive, ageYears, birthYear, P: 0, E: 0, I: 0, circadian };
   }
 
   function channelLexical(rawText) {
@@ -2876,7 +2897,7 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
     return {
       v: clamp(v, 8, 95), a: clamp(a, 8, 95), d: clamp(d, 10, 95),
       load: clamp(35 + frictionHits * 18 + (v < 45 ? 12 : 0), 10, 95),
-      precision: hits > 0 ? clamp(0.45 + hits * 0.14, 0.45, 0.92) : 0.25,
+      precision: hits > 0 ? clamp(0.48 + hits * 0.14, 0.48, 0.92) : 0.28,
       wordCount: tokens.length, hits, explicitGoal
     };
   }
@@ -2884,15 +2905,17 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
   function channelKeystrokes(rawText) {
     if (state.voiceSession !== null || (state.chunkBursts.length >= 2 && state.totalKeys < 5) || state.ikts.length < 3) return null;
     const b0 = state.profile?.b0, baseMu = b0?.muIkt || 215, baseSd = b0?.sdIkt || 68;
-    const mu = mean(state.ikts), sd = std(state.ikts, mu), zSpeed = clamp((baseMu - mu) / Math.max(30, baseSd), -2.2, 2.2);
-    const burst = (sd + mu) > 0 ? (sd - mu) / (sd + mu) : 0;
+    const mu = mean(state.ikts), sd = std(state.ikts, mu);
+    const zSpeed = clamp((baseMu - mu) / Math.max(30, baseSd), -2.2, 2.2);
+    const bn = kimJoBurstiness(state.ikts);
     const delRatio = clamp(state.delKeys / Math.max(state.totalKeys, rawText.length, 1), 0, 0.45);
     return {
-      v: clamp(52 - delRatio * 22 + (zSpeed > 0.3 && burst < 0.25 ? 6 : 0), 20, 82),
-      a: clamp(50 + zSpeed * 16 + burst * 18, 12, 94),
-      d: clamp(55 + zSpeed * 8 - delRatio * 48, 12, 94),
-      load: clamp(28 + delRatio * 80 + Math.max(0, burst) * 32, 10, 95),
-      precision: b0 ? 0.55 : 0.36
+      v: clamp(53 - delRatio * 20 + (zSpeed > 0.3 && bn < 0.2 ? 5 : 0), 22, 82),
+      a: clamp(50 + zSpeed * 14 + bn * 14, 15, 92),
+      d: clamp(55 + zSpeed * 8 - delRatio * 44, 15, 92),
+      load: clamp(28 + delRatio * 75 + Math.max(0, bn) * 28, 10, 95),
+      precision: b0 ? 0.56 : 0.36,
+      metrics: { muIktMs: Math.round(mu), bn: Number(bn.toFixed(2)), delPct: Math.round(delRatio * 100) }
     };
   }
 
@@ -2914,41 +2937,65 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
 
   function channelInk(strokes, mode) {
     if (!strokes.length) return null;
-    const vels = [], jerks = [], angles = [], pauses = [], centroids = [];
-    let tDown = 0, tAir = 0, sharpTurns = 0, totalTurns = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, dxEnergy = 0, dyEnergy = 0;
+    const strokeHeights = [];
+    let tDown = 0, tAir = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    const pauses = [], pressures = [], tilts = [], normVels = [], normJerks = [], tremorAngles = [], centroids = [];
+    let stylusPts = 0, totalPts = 0;
+
+    for (let s = 0; s < strokes.length; s++) {
+      const pts = strokes[s].points; if (pts.length < 2) continue;
+      let sMinY = Infinity, sMaxY = -Infinity;
+      for (const p of pts) {
+        if (p.y < sMinY) sMinY = p.y;
+        if (p.y > sMaxY) sMaxY = p.y;
+        if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+      }
+      const sh = sMaxY - sMinY;
+      if (sh >= 6) strokeHeights.push(sh);
+    }
+
+    // Scale-invariant reference unit (median stroke height in CSS px) — eliminates phone vs. tablet DPI bias
+    strokeHeights.sort((a, b) => a - b);
+    const scaleRef = clamp(strokeHeights.length ? strokeHeights[Math.floor(strokeHeights.length / 2)] : 32, 18, 140);
+
     for (let s = 0; s < strokes.length; s++) {
       const pts = strokes[s].points; if (!pts.length) continue;
-      tDown += Math.max(10, strokes[s].end - strokes[s].start);
+      tDown += Math.max(12, strokes[s].end - strokes[s].start);
       if (s > 0) {
         const gap = strokes[s].start - strokes[s - 1].end;
-        if (gap > 10 && gap < 6000) { tAir += gap; pauses.push(gap); }
+        if (gap > 15 && gap < 6000) { tAir += gap; pauses.push(gap); }
       }
       let prevV = null, prevA = null, prevAng = null, sx = 0, sy = 0;
       for (let i = 0; i < pts.length; i++) {
-        const p = pts[i]; sx += p.x; sy += p.y;
-        if (p.x < minX) minX = p.x; if (p.x > maxX) maxX = p.x;
-        if (p.y < minY) minY = p.y; if (p.y > maxY) maxY = p.y;
+        const p = pts[i];
+        sx += p.x; sy += p.y; totalPts++;
+        if (p.pt === "pen") stylusPts++;
+        if (typeof p.p === "number" && p.p > 0 && p.p < 1 && p.p !== 0.5) pressures.push(p.p);
+        if (typeof p.tx === "number" && typeof p.ty === "number" && (p.tx !== 0 || p.ty !== 0)) {
+          tilts.push(Math.hypot(p.tx, p.ty));
+        }
         if (i > 0) {
           const dx = p.x - pts[i - 1].x, dy = p.y - pts[i - 1].y;
-          dxEnergy += Math.abs(dx); dyEnergy += Math.abs(dy);
-          const dist = Math.hypot(dx, dy), dt = Math.max(1, p.t - pts[i - 1].t), vel = dist / dt;
-          if (vel < 16) vels.push(vel);
+          const dist = Math.hypot(dx, dy);
+          const dtSec = Math.max(0.004, (p.t - pts[i - 1].t) / 1000);
+          const vNorm = (dist / scaleRef) / dtSec; // stroke-heights per second
+          if (vNorm < 65) normVels.push(vNorm);
           if (prevV !== null) {
-            const acc = (vel - prevV) / dt;
+            const acc = (vNorm - prevV) / dtSec;
             if (prevA !== null) {
-              const j = Math.abs((acc - prevA) / dt) * 1000;
-              if (Number.isFinite(j) && j < 420) jerks.push(j);
+              const jNorm = Math.abs((acc - prevA) / dtSec);
+              if (Number.isFinite(jNorm) && jNorm < 25000) normJerks.push(jNorm);
             }
             prevA = acc;
           }
-          prevV = vel;
-          if (dist > 1.5) {
+          prevV = vNorm;
+          if (dist > 2.0) {
             const ang = Math.atan2(dy, dx);
             if (prevAng !== null) {
               let dAng = Math.abs(ang - prevAng);
               if (dAng > Math.PI) dAng = 2 * Math.PI - dAng;
-              angles.push(dAng); totalTurns++;
-              if (dAng > 0.85) sharpTurns++;
+              tremorAngles.push(dAng);
             }
             prevAng = ang;
           }
@@ -2956,13 +3003,26 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
       }
       centroids.push({ x: sx / pts.length, y: sy / pts.length });
     }
-    const avgVel = mean(vels) || 0.42, sdVel = std(vels, avgVel), avgJerk = mean(jerks) || 1.25, tremor = mean(angles) || 0.35;
-    const angularity = totalTurns > 0 ? sharpTurns / totalTurns : 0.12, inkAir = tDown / Math.max(tAir, 1);
+
+    const isLeftHand = state.profile?.hand === "left";
+    const pushDiscount = isLeftHand ? 0.78 : 1.0;
+    const isStylus = stylusPts > totalPts * 0.25;
+    const avgVNorm = mean(normVels) || 5.5;
+    const sdVNorm = std(normVels, avgVNorm);
+    const vCV = clamp(sdVNorm / Math.max(avgVNorm, 0.5), 0.1, 1.8);
+    const medJerk = normJerks.length ? normJerks.slice().sort((a, b) => a - b)[Math.floor(normJerks.length / 2)] : 420;
+    const jerkLog = Math.log10(Math.max(10, medJerk)); // ~2.2 calm, ~3.4+ agitated
+    const pressureSD = pressures.length >= 8 ? std(pressures, mean(pressures)) * pushDiscount : 0;
+    const tiltSD = tilts.length >= 8 ? std(tilts, mean(tilts)) : 0;
+    const inkAirRatio = tDown / Math.max(tAir, 1);
+    const pauseBn = kimJoBurstiness(pauses);
     const coverage = clamp(((maxX - minX) * (maxY - minY)) / Math.max(1, cssW * cssH) * 100, 1, 100);
-    const vertRatio = dyEnergy / Math.max(1, dxEnergy + dyEnergy);
+    const tremor = mean(tremorAngles) || 0.28;
+
+    // Baseline OLS slope across lines
     const lines = [];
     for (const c of centroids) {
-      let ln = lines.find(l => Math.abs(l.my - c.y) < 42);
+      let ln = lines.find(l => Math.abs(l.my - c.y) < scaleRef * 1.4);
       if (!ln) lines.push({ pts: [c], my: c.y });
       else { ln.pts.push(c); ln.my = mean(ln.pts.map(p => p.y)); }
     }
@@ -2974,30 +3034,44 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
       for (const p of ln.pts) { num += (p.x - mx) * (p.y - my); den += (p.x - mx) ** 2; }
       if (den > 220) {
         let deg = -Math.atan(num / den) * (180 / Math.PI);
-        if (state.profile?.hand === "left") deg += 1.2;
-        wSlope += clamp(deg, -16, 16) * ln.pts.length;
+        if (isLeftHand) deg += 1.2;
+        wSlope += clamp(deg, -12, 12) * ln.pts.length;
         wSum += ln.pts.length;
       }
     }
     const slopeDeg = wSum > 0 ? wSlope / wSum : 0;
-    if (mode === "draw") {
-      return {
-        v: clamp(56 - angularity * 52 + (coverage > 22 && angularity < 0.16 ? 12 : 0) - Math.max(0, avgJerk - 1.8) * 6, 12, 92),
-        a: clamp(44 + (avgVel / 0.48 - 1) * 22 + angularity * 58 + (vertRatio - 0.45) * 32, 10, 95),
-        d: clamp(48 + coverage * 0.42 + (avgVel / 0.48 - 1) * 14, 15, 92),
-        load: clamp(25 + angularity * 85 + sdVel * 24, 10, 95),
-        precision: 0.65
-      };
-    }
-    const meanPause = mean(pauses) || 210;
-    const esi = Math.pow(clamp(meanPause / 240, 0.35, 2.8), 1.618) * (1 + clamp(sdVel / Math.max(avgVel, 0.2) * 0.25, 0.05, 0.6));
-    return {
-      v: clamp(54 + slopeDeg * 3.0 - (esi - 1.1) * 12 - Math.max(0, tremor - 0.42) * 16, 12, 92),
-      a: clamp(48 + (avgVel / 0.42 - 1) * 26 + (avgJerk / 1.3 - 1) * 16 + sdVel * 14, 10, 95),
-      d: clamp(52 + clamp((inkAir - 1) * 12, -16, 20) + (coverage > 15 ? 6 : 0), 14, 92),
-      load: clamp(26 + (esi - 0.85) * 24 + tremor * 22, 10, 95),
-      precision: 0.68
+
+    // Tension index from empirically validated EMOTHAW features (PressureSD, TiltSD, Normalized Jerk, Air-pause hesitation)
+    const motorTension = clamp((jerkLog - 2.65) * 14 + pressureSD * 65 + tiltSD * 0.45 + Math.max(0, vCV - 0.72) * 18, -14, 34);
+    const hesitationLoad = clamp((tAir > tDown * 1.35 ? 16 : 0) + Math.max(0, pauseBn) * 20 + Math.max(0, tremor - 0.55) * 16, 0, 42);
+
+    const metrics = {
+      tAirMs: Math.round(tAir),
+      tDownMs: Math.round(tDown),
+      inkAirRatio: Number(inkAirRatio.toFixed(2)),
+      pressureSD: Number(pressureSD.toFixed(3)),
+      tiltSD: Number(tiltSD.toFixed(1)),
+      jerkLog: Number(jerkLog.toFixed(2)),
+      pauseBn: Number(pauseBn.toFixed(2)),
+      scaleRefPx: Math.round(scaleRef),
+      isStylus
     };
+
+    if (mode === "draw") {
+      // Expressive doodle kinematics: openness + smooth flow = positive; do NOT penalize geometric shapes/sun rays
+      const v = clamp(56 + (coverage > 18 ? 8 : 0) - Math.max(0, motorTension - 8) * 0.85, 24, 88);
+      const a = clamp(48 + (avgVNorm - 6.0) * 1.8 + Math.max(0, motorTension) * 0.55, 18, 90);
+      const d = clamp(52 + coverage * 0.25 + clamp((inkAirRatio - 0.8) * 6, -10, 14), 20, 90);
+      const load = clamp(28 + Math.max(0, motorTension) * 0.9 + hesitationLoad * 0.6, 10, 92);
+      return { v, a, d, load, precision: isStylus ? 0.64 : 0.52, metrics };
+    }
+
+    // Write mode: calm natural handwriting stays balanced (~V:54, A:48) unless genuine jerk/pressure/hesitation spikes occur
+    const v = clamp(54 + slopeDeg * 1.4 - Math.max(0, motorTension - 6) * 0.8 - hesitationLoad * 0.28, 18, 88);
+    const a = clamp(48 + (avgVNorm - 6.5) * 1.6 + motorTension * 0.75, 16, 92);
+    const d = clamp(54 + clamp((inkAirRatio - 1.0) * 8, -14, 16) + (coverage > 14 ? 4 : 0), 18, 90);
+    const load = clamp(28 + Math.max(0, motorTension) + hesitationLoad * 0.85, 10, 94);
+    return { v, a, d, load, precision: isStylus ? 0.72 : 0.58, metrics };
   }
 
   function runTwoStageEngine() {
@@ -3026,7 +3100,7 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
     if (lex) channels.push({ name: "lex", ...lex });
     if (keys) channels.push({ name: "keys", ...keys });
     if (voice) { channels.push({ name: "voice", ...voice }); primarySource = "Voice + Text"; }
-    if (ink) { channels.push({ name: state.inputMode, ...ink }); primarySource = state.inputMode === "draw" ? "Drawing" : "Handwriting"; }
+    if (ink) { channels.push({ name: state.inputMode, ...ink }); primarySource = state.inputMode === "draw" ? "Drawing" : (ink.metrics.isStylus ? "S-Pen Handwriting" : "Handwriting"); }
     if (vibeCh) channels.push(vibeCh);
     if (pairsCh) channels.push(pairsCh);
 
@@ -3036,7 +3110,8 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
     if (!voice && lex && keys) primarySource = "Typing + Words";
 
     const isCheekyDoodle = state.inputMode === "draw" && (state.cheekyMode || detectCheekyDoodle(activeInk));
-    channels.push({ name: "bio", v: 52 + 16 * bio.E + 6 * bio.circadian, a: 50 + 18 * bio.P + 10 * bio.circadian, d: 52 + 12 * bio.I, load: 38 - 10 * bio.E, precision: 0.22 });
+    // Lightweight circadian context prior only (0.10 weight — zero biorhythm/demographic bias)
+    channels.push({ name: "circadian", v: 52 + 4 * bio.circadian, a: 50 + 6 * bio.circadian, d: 52, load: 35, precision: 0.10 });
 
     let wTotal = 0, v1 = 0, a1 = 0, d1 = 0, l1 = 0;
     for (const c of channels) {
@@ -3046,13 +3121,9 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
 
     const peakYear = clamp(bio.birthYear + 19, 1980, new Date().getFullYear() - 2);
     const decay = 1 / (1 + 0.30 * (p.ratingsCount || 0));
-    let priorV = 0, priorA = 0, priorAc = 0, priorInst = 0;
-    if (bio.ageYears < 26) { priorA += 5; priorAc -= 5; } else if (bio.ageYears > 44) { priorA -= 4; priorAc += 6; }
-    if (p.gender === "female") { priorV += 2; priorAc += 3; } else if (p.gender === "male") { priorA += 3; priorAc -= 2; }
-
     const beta = p.beta || { v: 0, a: 0, ac: 0, inst: 0, pace: 0, year: 0 };
-    const v2 = Math.round(clamp(v1 + priorV * decay + beta.v, 8, 95));
-    const a2 = Math.round(clamp(a1 + priorA * decay + beta.a, 8, 95));
+    const v2 = Math.round(clamp(v1 + beta.v, 8, 95));
+    const a2 = Math.round(clamp(a1 + beta.a, 8, 95));
     const d2 = Math.round(clamp(d1, 10, 95)), load2 = Math.round(clamp(l1, 8, 95));
     const explicitGoal = lex?.explicitGoal || null;
 
@@ -3064,24 +3135,30 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
     else if (explicitGoal === "hype_drive") { tag = "Adrenaline Rush"; heading = "Fast Pacing & Big Momentum"; desc = "High-velocity action, heists, and fast-cut thrillers locked in for tonight."; recIntent = "hype_drive"; }
     else if (explicitGoal === "calm") { tag = "Switch Off"; heading = "Brain Fried — Time to Exhale"; desc = "Low-load, warm, zero-stress picks tuned so you can switch off completely."; recIntent = "calm"; }
     else if (explicitGoal === "focus") { tag = "Hook Me In"; heading = "Dialled In for Deep Immersion"; desc = "Gripping, layered storytelling and clever mysteries that hold your full attention."; recIntent = "focus"; }
-    else if (v2 < 46 && a2 >= 58) { tag = "Wired / Tense"; heading = "High Energy & Built-Up Tension"; desc = "Your pace carries edge — stay with it, tap Dark & Gritty, or tap Switch Off to decompress."; recIntent = "current"; }
+    else if (v2 < 44 && a2 >= 62) { tag = "Wired / Tense"; heading = "High Energy & Built-Up Tension"; desc = "Your pace carries edge — stay with it, tap Dark & Gritty, or tap Switch Off to decompress."; recIntent = "current"; }
     else if (v2 >= 56 && a2 >= 58) { tag = "Energised"; heading = "Bright Energy & Fast Pace"; desc = "Upbeat cadence and forward drive — crisp comedies and high-momentum picks ready."; recIntent = "current"; }
     else if (v2 < 46 && a2 < 46) { tag = "Low Battery"; heading = "Quiet Weight & Slower Pace"; desc = "Easy, comforting watches without fake hype — tap Make Me Laugh anytime for a lift."; recIntent = "current"; }
     else if (v2 >= 56 && a2 < 46) { tag = "Grounded"; heading = "Cosy, Steady Headspace"; desc = "Balanced and unhurried. Warm, easy-flowing picks across your streaming apps."; recIntent = "current"; }
     else { tag = "Steady Flow"; heading = "Balanced Tonight"; desc = "Even cadence and clear tone — 3 sharp picks ready so you skip the 40-minute scroll."; recIntent = "current"; }
 
     return {
-      primarySource, bio, decay, peakYear, priorAc: priorAc * decay, priorInst: priorInst * decay,
+      primarySource, bio, decay, peakYear, priorAc: 0, priorInst: 0,
       v1: Math.round(v1), a1: Math.round(a1), v: v2, a: a2, d: d2, load: load2,
-      tag, heading, desc, recIntent, isCheeky: isCheekyDoodle
+      tag, heading, desc, recIntent, isCheeky: isCheekyDoodle,
+      telemetry: {
+        channels: channels.map(c => ({ name: c.name, w: Number(c.precision.toFixed(2)), v: Math.round(c.v), a: Math.round(c.a) })),
+        ink: ink?.metrics || null,
+        keys: keys?.metrics || null,
+        lexHits: lex?.hits || 0
+      }
     };
   }
 
   function computeWatchTarget(analysis, intent) {
     const beta = state.profile.beta || { v: 0, a: 0, ac: 0, inst: 0, pace: 0, year: 0 };
-    const { v, a, bio, peakYear, priorAc, priorInst } = analysis;
-    let tV = v, tA = a, tAc = 48 + priorAc + (beta.ac || 0) - 8 * bio.circadian;
-    let tInst = 42 + priorInst + 10 * bio.I + (beta.inst || 0), tPace = 45 + a * 0.52 + (beta.pace || 0);
+    const { v, a, bio, peakYear } = analysis;
+    let tV = v, tA = a, tAc = 48 + (beta.ac || 0) - 6 * bio.circadian;
+    let tInst = 44 + (beta.inst || 0), tPace = 45 + a * 0.52 + (beta.pace || 0);
     let tYear = clamp(Math.round(peakYear + (beta.year || 0)), 1980, new Date().getFullYear());
 
     if (intent === "calm") { tV = clamp(Math.max(v + 16, 76), 65, 94); tA = clamp(Math.min(a - 32, 42), 20, 48); tAc = clamp(tAc + 28, 50, 96); tInst = clamp(tInst - 18, 15, 48); tPace = clamp(42 + tA * 0.35, 38, 66); }
@@ -3266,15 +3343,26 @@ textarea:focus, select:focus, input[type="text"]:focus, input[type="date"]:focus
 
   function updateDevDrawer() {
     const analysis = state.lastAnalysis; if (!analysis) return;
-    const target = computeWatchTarget(analysis, state.intent), b = analysis.bio;
+    const target = computeWatchTarget(analysis, state.intent), t = analysis.telemetry || {};
+    const inkLine = t.ink
+      ? `<div>Graphonomics (${t.ink.isStylus ? "S-Pen" : "Touch"}): T_air=${t.ink.tAirMs}ms | T_down=${t.ink.tDownMs}ms | R_ink/air=${t.ink.inkAirRatio} | σ_press=${t.ink.pressureSD} | σ_tilt=${t.ink.tiltSD}° | Jerk=${t.ink.jerkLog} | Scale=${t.ink.scaleRefPx}px</div>`
+      : "";
+    const keyLine = t.keys
+      ? `<div>Keystrokes: IKI=${t.keys.muIktMs}ms | Kim-Jo B_n=${t.keys.bn} | Self-Edit=${t.keys.delPct}%</div>`
+      : "";
+    const chLine = (t.channels || []).map(c => `${c.name}(${c.w})`).join(" + ");
     el.devDrawer.innerHTML = `
-      <div><strong>[DEV AUDIT — WatchCue]</strong></div>
-      <div>SW: ${escHtml(swActiveVersion)} | Active Apps: ${(state.profile.platforms || []).join(", ")}</div>
-      <div>Stage 1: V=${analysis.v1}, A=${analysis.a1}, D=${analysis.d}, Load=${analysis.load}</div>
-      <div>Stage 2 (${escHtml(state.intent)}): V=${analysis.v}, A=${analysis.a} → Target V:${target.tV} A:${target.tA} Ac:${target.tAc} Inst:${target.tInst} Pace:${target.tPace} Era:${target.tYear}</div>
-      <div>Biorhythm (t=${b.daysAlive}d): P=${b.P.toFixed(2)} E=${b.E.toFixed(2)} I=${b.I.toFixed(2)} Circ=${b.circadian.toFixed(2)}</div>
-      <div>Prior Decay: ${Math.round(analysis.decay * 100)}% (${state.profile.ratingsCount} ratings) | B0: ${state.profile.b0 ? "Locked" : "None"}</div>`;
+      <div><strong>[LIVE SIGNAL BREAKDOWN — WatchCue v3]</strong></div>
+      <div>Channels: ${escHtml(chLine)} | Lexical Hits: ${t.lexHits || 0}</div>
+      ${inkLine}${keyLine}
+      <div>Russell VAD: Valence=${analysis.v} | Arousal=${analysis.a} | Dominance=${analysis.d} | Load=${analysis.load}</div>
+      <div>Target (${escHtml(state.intent)}): V:${target.tV} A:${target.tA} Comfort:${target.tAc} Immersion:${target.tInst} Pace:${target.tPace} Era:${target.tYear}</div>
+      <div>Adaptation: ${state.profile.ratingsCount || 0} ratings | B0 Baseline: ${state.profile.b0 ? "Locked" : "Uncalibrated"}</div>`;
   }
+  el.enginePill?.addEventListener("click", () => {
+    el.devDrawer.classList.toggle("hidden");
+    updateDevDrawer();
+  });
 
   /* 10. ACTIONS, REROLL, SHARE & FEEDBACK */
   el.analyzeBtn.addEventListener("click", () => {
